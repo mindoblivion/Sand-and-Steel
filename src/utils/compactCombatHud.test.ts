@@ -59,6 +59,47 @@ describe('portrait-phone combat HUD (models must stay visible)', () => {
   test('48px floors survive: utility, tactic cards and movement buttons', () => {
     expect(hud).toContain('min-h-[48px] min-w-[48px]');
     expect(panel.match(/tactic-card min-h-\[48px\]/g)?.length).toBe(6);
-    expect(panel.match(/min-h-\[48px\] px-3/g)?.length).toBe(4);
+    expect(panel.match(/min-h-\[48px\] min-w-0 px-1\.5/g)?.length).toBe(4);
+  });
+});
+
+describe('menu text fit (settings + combat, Dec 12 screenshot)', () => {
+  const settings = readFileSync('src/components/hub/SettingsModal.tsx', 'utf8');
+  const coach = readFileSync('src/components/ui/CoachCard.tsx', 'utf8');
+
+  test('settings scroll column never shrinks cards below their content', () => {
+    // Root cause of the overlap: flex-column children default to shrink,
+    // so each card was squeezed and its segmented row spilled under the
+    // next card. Children are pinned shrink-0 and the column scrolls.
+    expect(settings).toContain('[&>*]:shrink-0');
+    expect(settings).toContain('overflow-y-auto overscroll-contain');
+    expect(settings).toContain('flex-1 min-h-0 min-w-0 overflow-y-auto');
+  });
+
+  test('settings tabs wrap inside the panel instead of overflowing right', () => {
+    expect(settings).toContain('flex flex-wrap sm:flex-nowrap sm:flex-col');
+    expect(settings).not.toContain('overflow-x-auto');
+    expect(settings).not.toContain('whitespace-nowrap');
+    expect(settings).toContain('basis-[30%] min-w-0');
+  });
+
+  test('segmented choice labels fit their boxes', () => {
+    expect(settings).toContain('min-w-0 min-h-[48px] px-1 py-2');
+    expect(settings).toContain('leading-tight break-words');
+  });
+
+  test('coach toast sits below modal dialogs', () => {
+    expect(coach).toContain('fixed z-40');
+    expect(coach).not.toContain('z-[60]');
+    expect(settings).toContain('fixed inset-0 z-50');
+  });
+
+  test('combat text wraps inside its boxes, portrait and landscape', () => {
+    expect(css).toContain('.combat-hud .tactic-title');
+    expect(css).toContain('overflow-wrap: break-word;');
+    expect(css).not.toContain('white-space: nowrap;\n  }\n}\n\n.scrollbar-none');
+    expect(panel).toContain('tactic-head');
+    expect(panel).toContain('tactic-foot flex flex-wrap');
+    expect(panel).toContain('tactic-cost shrink-0 whitespace-nowrap');
   });
 });

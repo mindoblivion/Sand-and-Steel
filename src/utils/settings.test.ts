@@ -534,7 +534,7 @@ describe('E. The wiring — every consumer, read out of the shipped sources', ()
     // target this assertion has always pinned: the shape lives in one place now.
     expect(modal).toContain('CLOSE_BUTTON_CLASS');
     expect(source('src/components/ui/controlStyles.ts')).toContain('w-12 h-12');
-    expect(modal).toContain("width: 'min(940px, 94vw)'");
+    expect(modal).toContain("width: 'min(940px, 100%)'");
     expect(modal).toMatch(/sm:flex-row/);
     expect(modalCode.match(/text-\[\d+px\]/g) ?? []).toEqual([]);
     // The gear mark is static: the undefined animate-spin-slow class is gone.
