@@ -58,7 +58,7 @@ single event can start both, and only one of them can ever sign.
 
 | job | starts on | signing | artifact |
 |---|---|---|---|
-| `rehearsal` | `workflow_dispatch` with `mode: rehearsal` — from **any** branch | stable rehearsal-only RSA key by default; temporary one-run key only when explicitly selected | `rehearsal-aab-do-not-upload` — signed AAB + directly installable APK (7-day retention) |
+| `rehearsal` | relevant code/assets push to `main`, OR `workflow_dispatch` with `mode: rehearsal` from **any** branch | main push = one-run temporary key; manual dispatch = stable rehearsal-only RSA key by default (or explicitly selected temporary key) | `rehearsal-aab-do-not-upload` — signed AAB + directly installable APK (7-day retention) |
 | `release` | a `push` of an approved **`v*` tag**, or `workflow_dispatch` with `mode: release` **from `main`** | your upload keystore, and only if the bundle's signer certificate matches the configured fingerprint | `sand-and-steel-aab` |
 
 ### Trigger matrix
@@ -68,7 +68,8 @@ single event can start both, and only one of them can ever sign.
 | push of tag `v1.0.0` | — | **runs** | suite + typecheck + build, then a signed, fingerprint-verified bundle — **only if the tagged commit is on `main`** |
 | push of tag `v1.0.0-alpha.1` | — | **runs** | same; any tag whose name starts with `v` |
 | push of tag `release-1.0.0` | — | — | the workflow does not start: `push` matches `v*` tags only |
-| push of a branch (including `main`) | — | — | the workflow does not start: there is no `branches:` filter |
+| push to `main` touching app/web/Android/asset/workflow paths | **runs** | — | automatic one-run temporary-key rehearsal; production upload secrets are not exposed |
+| push to any other branch | — | — | the workflow does not start: only `main` code pushes are rehearsed |
 | dispatch, `mode: rehearsal`, any ref | **runs** | — | stable rehearsal-only key by default (or temporary key when explicitly selected); production upload key is never touched |
 | dispatch, `mode: release`, `main` | — | **runs** | signed, fingerprint-verified bundle |
 | dispatch, `mode: release`, any other ref | — | — | refused: the release job's `if:` requires `refs/heads/main` |
@@ -101,9 +102,11 @@ needs no provenance step because its guard already pins `refs/heads/main`.
 
 ### Running a safe rehearsal
 
-Actions → **Build Android bundle (rehearsal or release)** → **Run workflow** → pick the branch
-containing the candidate. Leave `mode` at `rehearsal`. Leave `rehearsal_signing` at its default,
-`stable`, for normal device testing and in-place APK updates.
+Relevant pushes to `main` automatically build a temporary-key rehearsal AAB + APK; this is a quick
+fresh-install smoke artifact and cannot update a previous rehearsal install. For normal device
+testing and in-place APK updates, use Actions → **Build Android bundle (rehearsal or release)** →
+**Run workflow** → pick the candidate branch, leave `mode` at `rehearsal`, and keep
+`rehearsal_signing` at its default `stable`.
 
 The rehearsal job:
 
