@@ -18,9 +18,7 @@ targetSdk 36, versionCode 1, versionName 1.0.
   submission). The Drive backup file (game save, Files/docs) is uploaded
   only on user tap to the player's own Drive — purpose: app functionality.
   Not for marketing/tracking.
-- **Shares data:** No. Firebase (auth) and the player's own Google Drive
-  (user-initiated backup) are processors / the player's own account —
-  re-confirm against the Firebase Play SDK Index at submission time.
+- **Shares data:** **Provisional — do not submit until reviewed.** Firebase Auth processes sign-in identity. The app also creates and reads a save-backup file in the user's own Google Drive when the user taps Backup/Restore. This is an off-device transfer to Google; confirm whether the exact Drive API implementation qualifies for a Play Data Safety user-initiated-transfer/service-provider exception. Do not assume that “the user's own Drive” automatically means No sharing. Re-check Firebase SDK disclosures too.
 - **Encrypted in transit:** Yes (Firebase/HTTPS).
 - **Deletion:** Yes — in-app Settings → Game → Delete account
   (src/components/hub/DeleteAccountModal.tsx) plus the live public deletion
@@ -33,6 +31,12 @@ targetSdk 36, versionCode 1, versionName 1.0.
   (live, updated December 11, 2026; mirrors `docs/play/privacy-policy.md` and
   `src/data/privacyPolicy.ts` / `/privacy`). Developer Phatass, contact
   phatass731@gmail.com — paste the URL into Play Console.
+
+## Drive backup disclosure review (required before submission)
+
+The app accesses the save data to serialize it, uploads it to the player's own Google Drive only after a user tap, and reads it back only after Restore. Google Play's Data Safety help distinguishes user-initiated transfers from ordinary app collection/sharing, but its Drive-backup example is conditional on the app not collecting/accessing the data. This app does access the save contents to create and restore the backup, so the owner must verify the correct classification for the actual Drive API flow. If no exception applies, declare the appropriate app-activity/files data and sharing purpose; do not guess. The current “Shares data: No” line is a draft, not an approved answer.
+
+Official reference: https://support.google.com/googleplay/android-developer/answer/10787469
 
 ## Declarations
 
