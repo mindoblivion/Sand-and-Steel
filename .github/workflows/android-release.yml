@@ -1,10 +1,10 @@
 # Sand & Steel — the ONE workflow that can build Android bundles.
 #
 # TWO JOBS, MUTUALLY EXCLUSIVE BY TRIGGER
-#   `rehearsal` — `workflow_dispatch` with `mode: rehearsal`, from ANY ref. Suite, typecheck, web
-#                 build, `cap sync`, then a release Gradle build signed with a stable rehearsal-only
-#                 key by default (or an explicitly selected throwaway key). It never sees production
-#                 signing secrets, its artifact is named as a rehearsal, and it CANNOT start release.
+#   `rehearsal` — a relevant push to `main`, OR `workflow_dispatch` with `mode: rehearsal` from ANY ref.
+#                 Main pushes use a one-run temporary key automatically; manual rehearsal uses the
+#                 stable rehearsal-only key by default (or an explicitly selected temporary key).
+#                 It never sees production signing secrets and its artifact is never a release candidate.
 #   `release`   — a `push` of an approved `v*` tag, or `workflow_dispatch` with `mode: release` from
 #                 `refs/heads/main` only. It is the only job that may see the upload keystore; it
 #                 proves a tag is an approved commit on `main`, runs the same gates itself, signs,
@@ -18,8 +18,8 @@
 #   that job's secrets into a runner. A shell test inside a job would run after the secrets were
 #   already in that runner's environment, which is too late.
 #
-#   rehearsal: dispatch AND mode == rehearsal
-#              → false for every tag push, for mode release, and for any other mode.
+#   rehearsal: (push AND refs/heads/main) OR (dispatch AND mode == rehearsal)
+#              → false for tag pushes, mode release, and any other branch push.
 #   release:   (push AND refs/tags/v*)
 #              OR (dispatch AND mode == release AND refs/heads/main)
 #              → false for a feature-branch dispatch, a non-v tag, a pull-request ref, a dispatch
