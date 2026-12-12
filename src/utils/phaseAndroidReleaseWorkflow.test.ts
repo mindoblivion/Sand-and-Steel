@@ -17,11 +17,10 @@
  *   F. keystore handling                   — no shell heredoc; the escaping script is used
  *   G. cleanup                             — signing material removed unconditionally
  *
- * Phase AR-3 made the two jobs MUTUALLY EXCLUSIVE by trigger: a `v*` tag push runs the release path
- * alone, a rehearsal dispatch runs the rehearsal path alone. This file's assertions that described
- * the old `needs:` dependency and the old single-clause ref guard were REBASED to that structure
- * (not weakened); the full trigger matrix, the tag-provenance step and the signer-identity pin are
- * pinned in `phaseAndroidReleaseSeparation.test.ts`.
+ * Phase AR-4 adds a safe automatic main-branch rehearsal. A relevant main push uses a one-run
+ * temporary key; a `v*` tag push runs the production release path alone; manual rehearsal from any
+ * ref remains available with the stable rehearsal-only key by default. The trigger matrix and
+ * signer-identity boundaries are pinned in `phaseAndroidReleaseSeparation.test.ts`.
  *
  * The workflow YAML is parsed with Bun's own parser (`Bun.YAML.parse`), so the assertions read the
  * structure GitHub reads, not a text match on the file.
