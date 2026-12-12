@@ -2,7 +2,7 @@
 
 **Snapshot:** 2026-12-12  
 **Cleanup baseline:** `v0.1-cleanup` → `b4faedeb92131fd10392989360a850cc310cda8e`  
-**Current branch heads:** `main` at `f4a2447191e0eb888eb8e502bb46ab8ffd9722a6`; `main` is authoritative. The old `release/colosseum-60d` ref is absent from the current branch list; `main` is the only active release source.  
+**Current branch heads:** `main` is authoritative; always read its live SHA from GitHub before building. The old `release/colosseum-60d` ref is absent from the current branch list; `main` is the only active release source.  
 **Product target:** *Sand & Steel: Rival of the Arena* — Android-first, Colosseum-only career vertical slice  
 **Stack:** React 19, Vite 6, Three.js 0.174, React Three Fiber 9, Capacitor 8.6  
 **Primary development environment:** Google AI Studio  
@@ -91,7 +91,7 @@ The latest verified mainline commit is `6efe2b39d7c332a3b4160645feb91402650b8b30
 
 ## Current-main reconciliation — 2026-12-12
 
-This dated addendum supersedes earlier snapshot claims where they conflict with live main. Current main is `f4a2447191e0eb888eb8e502bb46ab8ffd9722a6`.
+This dated addendum supersedes earlier snapshot claims where they conflict with live main. The live `main` ref is authoritative; do not rely on a hard-coded SHA from this document.
 
 - The current release target remains the Android-first Colosseum career vertical slice. Existing chariot-racing prototype remains in the repository, but further racing expansion is deferred; do not use the older broad v1.0 design in `SHIP.md` as a new release scope without reconciling it against this current scope.
 - Main has the Colosseum foundation, character creation, duel flow, Rival Schools, Trial of Endurance, save-backed results/progression and Ludi Phase A. Physical end-to-end acceptance is still outstanding.
