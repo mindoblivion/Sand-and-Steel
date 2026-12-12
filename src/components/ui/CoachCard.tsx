@@ -70,16 +70,16 @@ export const CoachCard: React.FC<CoachCardProps> = ({
     <div
       data-coach-card={id}
       role="status"
-      className={`fixed z-[60] w-[min(92vw,22rem)] pointer-events-none flex flex-col ${PLACEMENT_CLASS[placement]} ${EDGE_INSET_CLASS[placement]}`}
+      className={`fixed z-40 w-[min(92vw,22rem)] pointer-events-none flex flex-col ${PLACEMENT_CLASS[placement]} ${EDGE_INSET_CLASS[placement]}`}
     >
       <div className="pointer-events-auto rounded-2xl border border-amber-800/60 bg-neutral-950/95 backdrop-blur-sm px-4 py-3 shadow-2xl text-amber-100">
         <div className="flex items-start gap-3">
-          <div className="flex-1">
+          <div className="flex-1 min-w-0">
             {card.speaker && (
               <p className="font-serif text-sm text-amber-200">{card.speaker}</p>
             )}
             <p
-              className={`text-[11px] text-neutral-200 leading-relaxed${
+              className={`text-[11px] text-neutral-200 leading-relaxed break-words${
                 card.speaker ? ' mt-1' : ''
               }`}
             >

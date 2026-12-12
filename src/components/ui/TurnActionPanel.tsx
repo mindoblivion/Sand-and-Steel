@@ -334,7 +334,7 @@ export const TurnActionPanel: React.FC<TurnActionPanelProps> = ({
             combatLog.slice(-5).map((log) => (
               <div
                 key={log.id}
-                className={`p-1 rounded border leading-tight ${
+                className={`p-1 rounded border leading-tight break-words ${
                   log.type === 'player'
                     ? 'bg-amber-950/40 border-amber-700/40 text-amber-200'
                     : log.type === 'opponent'
@@ -375,7 +375,7 @@ export const TurnActionPanel: React.FC<TurnActionPanelProps> = ({
                 isPlayerTurn ? 'bg-emerald-400 animate-pulse shadow-[0_0_8px_#34d399]' : 'bg-red-500 animate-ping'
               }`}
             ></span>
-            <span className="font-serif font-black text-xs sm:text-sm tracking-wider uppercase text-amber-100">
+            <span className="font-serif font-black text-xs sm:text-sm tracking-wide sm:tracking-wider uppercase text-amber-100 leading-tight break-words min-w-0">
               {playerRecovering
                 ? 'RECOVERING — REELING FROM THE BLOW'
                 : isPlayerTurn
@@ -403,7 +403,7 @@ export const TurnActionPanel: React.FC<TurnActionPanelProps> = ({
                 data-beast-target="master"
                 aria-pressed={!targetingBeast}
                 onClick={() => setTarget('master')}
-                className={`min-h-[48px] min-w-[48px] px-2 rounded-lg border text-[10px] font-serif font-black uppercase tracking-wide transition-all active:scale-95 cursor-pointer ${
+                className={`min-h-[48px] min-w-[48px] max-w-[40vw] px-2 py-1 rounded-lg border text-[10px] font-serif font-black uppercase tracking-wide leading-tight break-words transition-all active:scale-95 cursor-pointer ${
                   !targetingBeast
                     ? 'bg-red-900/80 border-red-400 text-red-100'
                     : 'bg-neutral-900/80 border-neutral-700 text-neutral-400 hover:text-red-200'
@@ -416,7 +416,7 @@ export const TurnActionPanel: React.FC<TurnActionPanelProps> = ({
                 data-beast-target="beast"
                 aria-pressed={targetingBeast}
                 onClick={() => setTarget('beast')}
-                className={`min-h-[48px] min-w-[48px] px-2 rounded-lg border text-[10px] font-serif font-black uppercase tracking-wide transition-all active:scale-95 cursor-pointer ${
+                className={`min-h-[48px] min-w-[48px] max-w-[40vw] px-2 py-1 rounded-lg border text-[10px] font-serif font-black uppercase tracking-wide leading-tight break-words transition-all active:scale-95 cursor-pointer ${
                   targetingBeast
                     ? 'bg-amber-700/90 border-amber-300 text-amber-50'
                     : 'bg-neutral-900/80 border-neutral-700 text-neutral-400 hover:text-amber-200'
@@ -464,12 +464,12 @@ export const TurnActionPanel: React.FC<TurnActionPanelProps> = ({
                 : 'bg-gradient-to-br from-amber-950 via-neutral-900 to-amber-900/60 border-amber-500 hover:border-amber-300 text-amber-100 shadow-lg hover:shadow-amber-500/20'
             }`}
           >
-            <div className="flex items-center justify-between mb-1">
-              <span className="font-serif font-black text-xs sm:text-sm text-amber-200 flex items-center gap-1">
+            <div className="tactic-head flex items-center justify-between gap-1 mb-1 min-w-0">
+              <span className="tactic-title font-serif font-black text-xs sm:text-sm text-amber-200 flex items-center gap-1 min-w-0">
                 <Swords className="w-3.5 h-3.5 text-amber-400" />
                 <span>Quick Strike</span>
               </span>
-              <span className="text-[9px] font-mono bg-amber-950/80 border border-amber-700/60 px-1 py-0.2 rounded text-amber-300">
+              <span className="tactic-cost shrink-0 whitespace-nowrap text-[9px] font-mono bg-amber-950/80 border border-amber-700/60 px-1 py-0.2 rounded text-amber-300">
                 {quickStaminaCost} SP
               </span>
             </div>
@@ -478,7 +478,7 @@ export const TurnActionPanel: React.FC<TurnActionPanelProps> = ({
               Fast, reliable attack with high precision.
             </div>
 
-            <div className="flex items-center justify-between text-[10px] font-mono pt-1 border-t border-amber-900/40">
+            <div className="tactic-foot flex flex-wrap items-center justify-between gap-x-1 gap-y-0.5 text-[10px] font-mono pt-1 border-t border-amber-900/40">
               <span className="text-emerald-400 font-bold">{quickDisplayHitPct}% Hit</span>
               <span className="text-amber-300 font-bold">
                 {targetingBeast ? '1 WOUND' : `${quickDmgMin}-${quickDmgMax} Dmg`}
@@ -505,12 +505,12 @@ export const TurnActionPanel: React.FC<TurnActionPanelProps> = ({
                 : 'bg-gradient-to-br from-red-950 via-neutral-900 to-rose-950 border-red-500 hover:border-rose-300 text-rose-100 shadow-lg hover:shadow-red-500/20'
             }`}
           >
-            <div className="flex items-center justify-between mb-1">
-              <span className="font-serif font-black text-xs sm:text-sm text-rose-200 flex items-center gap-1">
+            <div className="tactic-head flex items-center justify-between gap-1 mb-1 min-w-0">
+              <span className="tactic-title font-serif font-black text-xs sm:text-sm text-rose-200 flex items-center gap-1 min-w-0">
                 <Zap className="w-3.5 h-3.5 text-yellow-400" />
                 <span>Power Slash</span>
               </span>
-              <span className="text-[9px] font-mono bg-red-950/80 border border-red-700/60 px-1 py-0.2 rounded text-red-300">
+              <span className="tactic-cost shrink-0 whitespace-nowrap text-[9px] font-mono bg-red-950/80 border border-red-700/60 px-1 py-0.2 rounded text-red-300">
                 {powerStaminaCost} SP
               </span>
             </div>
@@ -519,7 +519,7 @@ export const TurnActionPanel: React.FC<TurnActionPanelProps> = ({
               Brutal blow with high critical strike potential.
             </div>
 
-            <div className="flex items-center justify-between text-[10px] font-mono pt-1 border-t border-red-900/40">
+            <div className="tactic-foot flex flex-wrap items-center justify-between gap-x-1 gap-y-0.5 text-[10px] font-mono pt-1 border-t border-red-900/40">
               <span className="text-yellow-400 font-bold">{powerDisplayHitPct}% Hit</span>
               <span className="text-rose-300 font-bold">
                 {targetingBeast ? '1 WOUND' : `${powerDmgMin}-${powerDmgMax} Dmg`}
@@ -544,12 +544,12 @@ export const TurnActionPanel: React.FC<TurnActionPanelProps> = ({
                 : 'bg-gradient-to-br from-blue-950 via-neutral-900 to-slate-900 border-cyan-500 hover:border-cyan-300 text-cyan-100 shadow-lg'
             }`}
           >
-            <div className="flex items-center justify-between mb-1">
-              <span className="font-serif font-black text-xs sm:text-sm text-cyan-200 flex items-center gap-1">
+            <div className="tactic-head flex items-center justify-between gap-1 mb-1 min-w-0">
+              <span className="tactic-title font-serif font-black text-xs sm:text-sm text-cyan-200 flex items-center gap-1 min-w-0">
                 <Shield className="w-3.5 h-3.5 text-cyan-400" />
                 <span>{bracePresentation.title}</span>
               </span>
-              <span className="text-[9px] font-mono bg-cyan-950/80 border border-cyan-700/60 px-1 py-0.2 rounded text-cyan-300">
+              <span className="tactic-cost shrink-0 whitespace-nowrap text-[9px] font-mono bg-cyan-950/80 border border-cyan-700/60 px-1 py-0.2 rounded text-cyan-300">
                 +{shieldRecovery} SP
               </span>
             </div>
@@ -558,7 +558,7 @@ export const TurnActionPanel: React.FC<TurnActionPanelProps> = ({
               {bracePresentation.description} Absorbs {blockAbsorbPct}% of incoming damage.
             </div>
 
-            <div className="flex items-center justify-between text-[10px] font-mono pt-1 border-t border-cyan-900/40">
+            <div className="tactic-foot flex flex-wrap items-center justify-between gap-x-1 gap-y-0.5 text-[10px] font-mono pt-1 border-t border-cyan-900/40">
               <span className="text-cyan-300 font-bold">{blockAbsorbPct}% Absorb</span>
               <span className="text-emerald-300 font-bold">+{shieldRecovery} SP</span>
             </div>
@@ -575,12 +575,12 @@ export const TurnActionPanel: React.FC<TurnActionPanelProps> = ({
                 : 'bg-gradient-to-br from-teal-950 via-neutral-900 to-emerald-950 border-teal-500 hover:border-teal-300 text-teal-100 shadow-lg'
             }`}
           >
-            <div className="flex items-center justify-between mb-1">
-              <span className="font-serif font-black text-xs sm:text-sm text-teal-200 flex items-center gap-1">
+            <div className="tactic-head flex items-center justify-between gap-1 mb-1 min-w-0">
+              <span className="tactic-title font-serif font-black text-xs sm:text-sm text-teal-200 flex items-center gap-1 min-w-0">
                 <Wind className="w-3.5 h-3.5 text-teal-400" />
                 <span>Dodge</span>
               </span>
-              <span className="text-[9px] font-mono bg-teal-950/80 border border-teal-700/60 px-1 py-0.2 rounded text-teal-300">
+              <span className="tactic-cost shrink-0 whitespace-nowrap text-[9px] font-mono bg-teal-950/80 border border-teal-700/60 px-1 py-0.2 rounded text-teal-300">
                 {fateDodgeCost} SP
               </span>
             </div>
@@ -589,7 +589,7 @@ export const TurnActionPanel: React.FC<TurnActionPanelProps> = ({
               Enter an evasion stance — 75% chance to evade the next strike.
             </div>
 
-            <div className="flex items-center justify-between text-[10px] font-mono pt-1 border-t border-teal-900/40">
+            <div className="tactic-foot flex flex-wrap items-center justify-between gap-x-1 gap-y-0.5 text-[10px] font-mono pt-1 border-t border-teal-900/40">
               <span className="text-teal-300 font-bold">75% Evade</span>
               <span className="text-rose-300 font-bold">−{fateDodgeCost} SP</span>
             </div>
@@ -607,12 +607,12 @@ export const TurnActionPanel: React.FC<TurnActionPanelProps> = ({
                   : 'bg-gradient-to-br from-stone-900 via-neutral-900 to-amber-950 border-amber-400 hover:border-amber-200 text-amber-100 shadow-lg hover:shadow-amber-500/20'
               }`}
             >
-              <div className="flex items-center justify-between mb-1">
-                <span className="font-serif font-black text-xs sm:text-sm text-amber-100 flex items-center gap-1">
+              <div className="tactic-head flex items-center justify-between gap-1 mb-1 min-w-0">
+                <span className="tactic-title font-serif font-black text-xs sm:text-sm text-amber-100 flex items-center gap-1 min-w-0">
                   <Grid3x3 className="w-3.5 h-3.5 text-amber-300" />
                   <span>Cast the Net</span>
                 </span>
-                <span className="text-[9px] font-mono bg-amber-950/80 border border-amber-700/60 px-1 py-0.2 rounded text-amber-300">
+                <span className="tactic-cost shrink-0 whitespace-nowrap text-[9px] font-mono bg-amber-950/80 border border-amber-700/60 px-1 py-0.2 rounded text-amber-300">
                   {netReady ? 'ONCE' : 'SPENT'}
                 </span>
               </div>
@@ -625,7 +625,7 @@ export const TurnActionPanel: React.FC<TurnActionPanelProps> = ({
                   : 'Hurl the net — entangle them for two turns. Secutors are immune.'}
               </div>
 
-              <div className="flex items-center justify-between text-[10px] font-mono pt-1 border-t border-amber-900/40">
+              <div className="tactic-foot flex flex-wrap items-center justify-between gap-x-1 gap-y-0.5 text-[10px] font-mono pt-1 border-t border-amber-900/40">
                 <span className="text-amber-300 font-bold">
                   {Math.round(NET_LAND_CHANCE * 100)}% Entangle
                 </span>
@@ -645,12 +645,12 @@ export const TurnActionPanel: React.FC<TurnActionPanelProps> = ({
                 : 'bg-gradient-to-br from-purple-950 via-neutral-900 to-amber-950 border-purple-500 hover:border-purple-300 text-purple-100 shadow-lg'
             }`}
           >
-            <div className="flex items-center justify-between mb-1">
-              <span className="font-serif font-black text-xs sm:text-sm text-purple-200 flex items-center gap-1">
+            <div className="tactic-head flex items-center justify-between gap-1 mb-1 min-w-0">
+              <span className="tactic-title font-serif font-black text-xs sm:text-sm text-purple-200 flex items-center gap-1 min-w-0">
                 <Flame className="w-3.5 h-3.5 text-orange-400" />
                 <span>Arena Taunt</span>
               </span>
-              <span className="text-[9px] font-mono bg-purple-950/80 border border-purple-700/60 px-1 py-0.2 rounded text-purple-300">
+              <span className="tactic-cost shrink-0 whitespace-nowrap text-[9px] font-mono bg-purple-950/80 border border-purple-700/60 px-1 py-0.2 rounded text-purple-300">
                 +25 SP
               </span>
             </div>
@@ -659,7 +659,7 @@ export const TurnActionPanel: React.FC<TurnActionPanelProps> = ({
               Rally the crowd! Restores stamina &amp; hype.
             </div>
 
-            <div className="flex items-center justify-between text-[10px] font-mono pt-1 border-t border-purple-900/40">
+            <div className="tactic-foot flex flex-wrap items-center justify-between gap-x-1 gap-y-0.5 text-[10px] font-mono pt-1 border-t border-purple-900/40">
               <span className="text-purple-300 font-bold">+20% Hype</span>
               <span className="text-yellow-300 font-bold">+25 Stamina</span>
             </div>
@@ -673,7 +673,7 @@ export const TurnActionPanel: React.FC<TurnActionPanelProps> = ({
             <button
               onClick={() => onExecuteAction('advance')}
               disabled={!isPlayerTurn || isExecuting || playerRecovering || isInWeaponRange}
-              className={`min-h-[48px] px-3 py-1.5 rounded-lg border text-xs font-serif font-bold flex items-center gap-1 transition-all cursor-pointer active:scale-95 ${
+              className={`min-h-[48px] min-w-0 px-1.5 sm:px-3 py-1.5 rounded-lg border text-xs font-serif font-bold leading-tight text-center flex items-center justify-center gap-1 transition-all cursor-pointer active:scale-95 ${
                 !isPlayerTurn || isExecuting || isInWeaponRange
                   ? 'bg-neutral-900/50 border-neutral-800 text-neutral-500 opacity-50 pointer-events-none'
                   : 'bg-amber-950/80 hover:bg-amber-900 border-amber-600 text-amber-200'
@@ -688,7 +688,7 @@ export const TurnActionPanel: React.FC<TurnActionPanelProps> = ({
             <button
               onClick={() => onExecuteAction('retreat')}
               disabled={!isPlayerTurn || isExecuting || playerRecovering || distance >= 9.0}
-              className={`min-h-[48px] px-3 py-1.5 rounded-lg border text-xs font-serif font-bold flex items-center gap-1 transition-all cursor-pointer active:scale-95 ${
+              className={`min-h-[48px] min-w-0 px-1.5 sm:px-3 py-1.5 rounded-lg border text-xs font-serif font-bold leading-tight text-center flex items-center justify-center gap-1 transition-all cursor-pointer active:scale-95 ${
                 !isPlayerTurn || isExecuting || distance >= 9.0
                   ? 'bg-neutral-900/50 border-neutral-800 text-neutral-500 opacity-50 pointer-events-none'
                   : 'bg-neutral-900 hover:bg-neutral-800 border-neutral-700 text-neutral-300'
@@ -705,7 +705,7 @@ export const TurnActionPanel: React.FC<TurnActionPanelProps> = ({
             <button
               onClick={() => onExecuteAction('sidestep')}
               disabled={!isPlayerTurn || isExecuting || playerRecovering || !heavyTelegraphLive}
-              className={`min-h-[48px] px-3 py-1.5 rounded-lg border text-xs font-serif font-bold flex items-center gap-1 transition-all cursor-pointer active:scale-95 ${
+              className={`min-h-[48px] min-w-0 px-1.5 sm:px-3 py-1.5 rounded-lg border text-xs font-serif font-bold leading-tight text-center flex items-center justify-center gap-1 transition-all cursor-pointer active:scale-95 ${
                 !isPlayerTurn || isExecuting || !heavyTelegraphLive
                   ? 'bg-neutral-900/50 border-neutral-800 text-neutral-500 opacity-50 pointer-events-none'
                   : 'bg-amber-950/80 hover:bg-amber-900 border-amber-600 text-amber-200'
@@ -721,7 +721,7 @@ export const TurnActionPanel: React.FC<TurnActionPanelProps> = ({
           <button
             onClick={() => onExecuteAction('rest')}
             disabled={!isPlayerTurn || isExecuting || playerRecovering || player.stamina >= player.stats.staminaMax}
-            className={`min-h-[48px] px-3 py-1.5 rounded-lg border text-xs font-serif font-bold flex items-center gap-1 transition-all cursor-pointer active:scale-95 ${
+            className={`min-h-[48px] min-w-0 px-1.5 sm:px-3 py-1.5 rounded-lg border text-xs font-serif font-bold leading-tight text-center flex items-center justify-center gap-1 transition-all cursor-pointer active:scale-95 ${
               !isPlayerTurn || isExecuting || player.stamina >= player.stats.staminaMax
                 ? 'bg-neutral-900/50 border-neutral-800 text-neutral-500 opacity-50 pointer-events-none'
                 : 'bg-emerald-950/80 hover:bg-emerald-900 border-emerald-600 text-emerald-200'

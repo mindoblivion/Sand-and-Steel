@@ -267,7 +267,7 @@ export const CombatHUD: React.FC<CombatHUDProps> = ({
             <div className="flex justify-between items-center mb-1">
               <div className="flex items-center gap-1 sm:gap-1.5 min-w-0">
                 <span className="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-cyan-400 shadow-sm shadow-cyan-400/50 shrink-0"></span>
-                <span className="font-serif font-black tracking-wider text-[11px] sm:text-sm text-amber-100 uppercase truncate">
+                <span className="font-serif font-black tracking-wide sm:tracking-wider text-[11px] sm:text-sm text-amber-100 uppercase truncate min-w-0">
                   {player.name}
                 </span>
                 {comboCount > 0 && (
@@ -292,7 +292,7 @@ export const CombatHUD: React.FC<CombatHUDProps> = ({
             <div className="flex justify-between items-center mb-1 flex-row-reverse">
               <div className="flex items-center gap-1 sm:gap-1.5 min-w-0">
                 <span className="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-red-500 shadow-sm shadow-red-500/50 shrink-0"></span>
-                <span className="font-serif font-black tracking-wider text-[11px] sm:text-sm text-red-200 uppercase truncate">
+                <span className="font-serif font-black tracking-wide sm:tracking-wider text-[11px] sm:text-sm text-red-200 uppercase truncate min-w-0">
                   {opponent.name}
                 </span>
                 {/* D-2 — the beast's wounds, beside the boss's name: one pip per
@@ -465,7 +465,7 @@ export const CombatHUD: React.FC<CombatHUDProps> = ({
         <div className="w-full flex justify-center mt-1 sm:mt-2 pointer-events-none z-10">
           <div className="bg-red-950/90 border-2 border-red-500 rounded-xl px-4 py-2 shadow-2xl backdrop-blur-md animate-pulse flex items-center gap-2">
             <AlertCircle className="w-5 h-5 text-red-400 shrink-0" />
-            <span className="font-serif font-black text-sm sm:text-base text-red-200 tracking-wider uppercase">
+            <span className="font-serif font-black text-sm sm:text-base text-red-200 tracking-wide sm:tracking-wider uppercase leading-tight break-words min-w-0 text-center">
               {opponent.telegraphText}
             </span>
           </div>
