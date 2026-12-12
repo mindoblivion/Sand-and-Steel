@@ -4,10 +4,9 @@
  * Run with: bun test src/utils/phaseAndroidReleaseSeparation.test.ts
  *
  * ── WHAT THIS PINS, AND WHY IT IS A TEST RATHER THAN A REVIEW ────────────────────────────────
- * AR-2 hardened the workflow so a *feature branch* could not sign. It still let the two paths
- * overlap: the `rehearsal` job ran for EVERY trigger — including a `v*` tag push — so a tagged
- * release built a rehearsal artifact as well, and the signing job was gated on that rehearsal
- * through `needs:`. AR-3 makes the two paths mutually exclusive and adds tag provenance:
+ * AR-2 hardened the workflow so a *feature branch* could not sign. AR-3 separated the rehearsal
+ * and release jobs and added tag provenance. AR-4 now also runs a disposable-key rehearsal on
+ * relevant `main` pushes while keeping production signing isolated to tags/manual release dispatch:
  *
  *   A. the trigger matrix                — each job's `if:` admits only its own event, and no
  *                                          event starts both (evaluated, not text-matched)
