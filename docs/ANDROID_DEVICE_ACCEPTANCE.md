@@ -7,7 +7,7 @@ Status: **not yet device-tested**. This checklist is the acceptance record for a
 Record these values before installation:
 
 - GitHub branch: `main`
-- Commit SHA: `f4a2447191e0eb888eb8e502bb46ab8ffd9722a6` (refresh to the exact commit used for the rehearsal run)
+- Commit SHA: record the exact SHA shown on the selected rehearsal workflow run
 - Workflow run URL / run ID:
 - Artifact: `rehearsal-aab-do-not-upload`
 - APK path inside extracted artifact: `apk/release/app-release.apk`
