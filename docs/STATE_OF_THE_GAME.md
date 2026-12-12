@@ -1,8 +1,8 @@
 # STATE OF THE GAME
 
-**Snapshot:** 2026-11-20  
+**Snapshot:** 2026-12-12  
 **Cleanup baseline:** `v0.1-cleanup` → `b4faedeb92131fd10392989360a850cc310cda8e`  
-**Current branch heads:** `main` at `6efe2b39d7c332a3b4160645feb91402650b8b30`; `release/colosseum-60d` is divergent (3 commits ahead, 211 behind at this snapshot). `main` is authoritative; do not merge the release branch wholesale.  
+**Current branch heads:** `main` at `f4a2447191e0eb888eb8e502bb46ab8ffd9722a6`; `main` is authoritative. The release branch divergence recorded below is historical; re-compare live refs before any branch action.  
 **Product target:** *Sand & Steel: Rival of the Arena* — Android-first, Colosseum-only career vertical slice  
 **Stack:** React 19, Vite 6, Three.js 0.174, React Three Fiber 9, Capacitor 8.6  
 **Primary development environment:** Google AI Studio  
@@ -87,3 +87,15 @@ No new Samsung S24 test, measured FPS result, or complete fresh-career playthrou
 ## Mainline reconciliation — 2026-11-20 (after PRs #522–#524)
 
 The latest verified mainline commit is `6efe2b39d7c332a3b4160645feb91402650b8b30`. PR #522 reconciled the backlog and state-of-game baseline. Current active implementation PRs are #523 (race rival clocks), #524 (Ferrum retreat), and #496 (startup image signature validation). #523 passed main quality gate #791, environment gate #1285, and race-profiler APK build #37 on its exact head; #524 passed main quality gate #792 and environment gate #1286 on its exact head. Both remain draft pending visual/Samsung acceptance. #496 remains blocked until genuine WebP/PNG loading assets are committed and signature checks pass. Superseded PRs #515 and #516 are closed. Android device acceptance remains open in issue #329. This documentation reconciliation does not claim any new device, visual, or gameplay testing.
+
+
+## Current-main reconciliation — 2026-12-12
+
+This dated addendum supersedes earlier snapshot claims where they conflict with live main. Current main is `f4a2447191e0eb888eb8e502bb46ab8ffd9722a6`.
+
+- The current release target remains the Android-first Colosseum career vertical slice. Existing chariot-racing prototype remains in the repository, but further racing expansion is deferred; do not use the older broad v1.0 design in `SHIP.md` as a new release scope without reconciling it against this current scope.
+- Main has the Colosseum foundation, character creation, duel flow, Rival Schools, Trial of Endurance, save-backed results/progression and Ludi Phase A. Physical end-to-end acceptance is still outstanding.
+- Mainline automated verification has a dedicated `environment.yml` workflow on every push to main and PR. It runs Bun install, TypeScript lint, promoted Biome checks, unit tests, collision harness, combat harness and production build/startup asset validation. The main quality-checks workflow is a secondary recovery-branch / PR gate; it is not the canonical main-push gate.
+- The Android release workflow is manual rehearsal or approved tag/main release only. The rehearsal path uses rehearsal-only credentials and must never be uploaded to Play. The release path alone can use the production upload key and verifies signer identity.
+- The current physical-device acceptance checklist now names `main` as the candidate source. No physical-device acceptance, measured FPS, 15-minute thermal run, or Play Console upload is claimed by this source update.
+- Do not merge `release/colosseum-60d` wholesale. The 2026-11-20 divergence numbers are stale; compare the current refs and inspect unique commits before any branch reconciliation.
