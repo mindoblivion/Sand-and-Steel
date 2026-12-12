@@ -1,6 +1,6 @@
 # Android device acceptance — Colosseum / Rival Schools
 
-Status: **not yet device-tested**. This checklist is the acceptance record for a rehearsal APK built from the authoritative `main` branch. The old `release/colosseum-60d` branch is absent from the current GitHub branch list; use `main` only. A green CI run is not a substitute for these checks.
+Status: **not yet device-tested**. Latest rehearsal passed: [run 49040465599](https://github.com/mindoblivion/Sand-and-Steel/actions/runs/49040465599), commit `8b665d4c`. [Download the `rehearsal-aab-do-not-upload` artifact](https://github.com/mindoblivion/Sand-and-Steel/actions/runs/49040465599/artifacts/16644674038) for disposable device QA. It is signed with a rehearsal key and must never be uploaded to Play. This checklist is the acceptance record for a rehearsal APK built from authoritative `main`. The old `release/colosseum-60d` branch is absent from the current GitHub branch list; use `main` only. A green CI run is not a substitute for these checks.
 
 ## Candidate identity
 
