@@ -10,18 +10,34 @@ Walter's name; nothing here is submitted until he approves it verbatim.
 - **Tags:** gladiator, arena, RPG, chariot racing
 - **Contact / developer name:** Phatass / phatass731@gmail.com (matches the live privacy policy)
 
-## Full description (draft, ≤4,000 chars)
+## Full description (draft, ≤4,000 characters)
 
-Sand & Steel is a single-player gladiator RPG. Create your fighter, swear the
-oath, and climb from wooden training weapons to steel in a Roman city that
-learns your name. Duel named rivals and mechanically distinct bosses in the
-Colosseum, train, heal real injuries, earn and spend gold across shops with a
-purpose, and race chariots — Biga, Triga or Quadra — against rival drivers
-for purses on a measured circuit. Seven fighting classes, fate cards on
-level-up, keeper-run buildings, and a day that advances as you play.
+Enter the Colosseum in Sand & Steel, a single-player gladiator RPG built
+around deliberate duels, named rivals and a career forged one fight at a
+time.
 
-Play as guest with no account, or sign in to back up your save to your own
-Google Drive. No ads. No in-app purchases. No gambling.
+Create your fighter, choose a combat style, and step into the arena. Read
+your opponent's wind-up, manage stamina, and decide when to attack, guard
+or dodge. Build your record through ordinary bouts, then test yourself in
+the separate Rival Schools challenge and the three-round Trial of
+Endurance.
+
+Between fights, return to a Roman-inspired 3D hub, prepare your fighter and
+follow your career progress. Wins, defeats and challenge results are saved
+locally so your choices and rivalries carry forward.
+
+**Features**
+- Gladiator character creation and class-based combat styles.
+- Tactical Colosseum duels with readable attack wind-ups and defensive
+  choices.
+- Named rival encounters with loss tracking, retry and saved completion.
+- Trial of Endurance: a separate multi-round challenge.
+- Single-player career progression and local save data.
+- Play as Guest; optional sign-in supports user-initiated Google Drive
+  save backup.
+
+No ads. No in-app purchases. Sand & Steel is a fictional Roman-inspired
+gladiator game.
 
 ## Assets
 
