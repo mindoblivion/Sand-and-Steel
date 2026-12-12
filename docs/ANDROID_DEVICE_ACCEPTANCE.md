@@ -1,6 +1,6 @@
 # Android device acceptance — Colosseum / Rival Schools
 
-Status: **not yet device-tested**. This checklist is the acceptance record for a rehearsal APK built from the authoritative `main` branch. Do not use the divergent `release/colosseum-60d` branch without a fresh branch comparison and explicit reconciliation. A green CI run is not a substitute for these checks.
+Status: **not yet device-tested**. This checklist is the acceptance record for a rehearsal APK built from the authoritative `main` branch. The old `release/colosseum-60d` branch is absent from the current GitHub branch list; use `main` only. A green CI run is not a substitute for these checks.
 
 ## Candidate identity
 
