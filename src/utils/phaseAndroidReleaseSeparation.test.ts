@@ -11,7 +11,7 @@
  *
  *   A. the trigger matrix                — each job's `if:` admits only its own event, and no
  *                                          event starts both (evaluated, not text-matched)
- *   B. the trigger filters               — `v*` tags only, no branch push, mode defaults to safe
+ *   B. the trigger filters               — `v*` tags and main source pushes only, mode defaults to safe
  *   C. secret isolation                  — production secrets appear in the release job alone
  *   D. tag provenance                    — a tag must be reachable from `main`, checked before any
  *                                          secret-bearing step, failing closed
@@ -161,7 +161,8 @@ const MATRIX: MatrixRow[] = [
   { name: 'push of an approved v* tag', context: { eventName: 'push', ref: 'refs/tags/v1.0.0' }, rehearsal: false, release: true },
   { name: 'push of an approved v* pre-release tag', context: { eventName: 'push', ref: 'refs/tags/v1.0.0-alpha.1' }, rehearsal: false, release: true },
   { name: 'push of a non-v tag', context: { eventName: 'push', ref: 'refs/tags/release-1.0.0' }, rehearsal: false, release: false },
-  { name: 'push of a branch', context: { eventName: 'push', ref: 'refs/heads/main' }, rehearsal: false, release: false },
+  { name: 'push of main source branch', context: { eventName: 'push', ref: 'refs/heads/main' }, rehearsal: true, release: false },
+  { name: 'push of a feature branch', context: { eventName: 'push', ref: 'refs/heads/feature/x' }, rehearsal: false, release: false },
   { name: 'push of a branch whose name starts with v', context: { eventName: 'push', ref: 'refs/heads/v-feature' }, rehearsal: false, release: false },
   // manual rehearsal — the rehearsal path ALONE, from any ref
   { name: 'rehearsal dispatch from a feature branch', context: { eventName: 'workflow_dispatch', ref: 'refs/heads/development-focus-strategy', mode: 'rehearsal' }, rehearsal: true, release: false },
@@ -284,10 +285,13 @@ describe('B. the trigger filters match the guard', () => {
     expect(Object.keys(triggers()).sort()).toEqual(['push', 'workflow_dispatch']);
   });
 
-  test('the tag trigger is `v*` and has no branch filter that could widen it', () => {
-    const push = triggers().push as { tags?: string[]; branches?: string[] };
+  test('push triggers include v* tags and only the main branch for source rehearsals', () => {
+    const push = triggers().push as { tags?: string[]; branches?: string[]; paths?: string[] };
     expect(push.tags).toEqual(['v*']);
-    expect(push.branches).toBeUndefined();
+    expect(push.branches).toEqual(['main']);
+    expect(push.paths).toContain('src/**');
+    expect(push.paths).toContain('android/**');
+    expect(push.paths).toContain('.github/workflows/android-release.yml');
   });
 
   test('workflow_dispatch requires an explicit mode, defaulting to the safe rehearsal', () => {
@@ -332,9 +336,12 @@ describe('C. rehearsal signing is isolated from production signing material', ()
     expect(fingerprintHolders[0].name).toContain('Verify the release bundle signature');
   });
 
-  test('no secret is lifted into a job-level env, so a skipped job cannot resolve one', () => {
+  test('the only rehearsal job-level env is a non-secret signing-mode selector', () => {
     expect(job('release').env).toBeUndefined();
-    expect(job('rehearsal').env).toBeUndefined();
+    expect(job('rehearsal').env).toEqual({
+      REHEARSAL_SIGNING_MODE: "${{ github.event_name == 'push' && 'temporary' || inputs.rehearsal_signing }}",
+    });
+    expect(JSON.stringify(job('rehearsal').env)).not.toContain('secrets.');
     expect(job('release').environment).toBeUndefined();
   });
 
@@ -347,17 +354,17 @@ describe('C. rehearsal signing is isolated from production signing material', ()
 
   test('stable rehearsal secrets are confined to the dedicated restore and verification steps', () => {
     const restore = stepNamed('rehearsal', 'Restore the stable rehearsal signing key');
-    expect(restore.step.if).toBe("inputs.rehearsal_signing == 'stable'");
+    expect(restore.step.if).toBe("env.REHEARSAL_SIGNING_MODE == 'stable'");
     for (const name of REHEARSAL_KEYSTORE_SECRETS) expect(JSON.stringify(restore.step)).toContain(name);
 
     const verify = stepNamed('rehearsal', 'Verify the stable rehearsal bundle signer');
-    expect(verify.step.if).toBe("inputs.rehearsal_signing == 'stable'");
+    expect(verify.step.if).toBe("env.REHEARSAL_SIGNING_MODE == 'stable'");
     expect(verify.step.env?.['EXPECTED_SIGNER_SHA256']).toBe(`\${{ secrets.${REHEARSAL_FINGERPRINT_SECRET} }}`);
   });
 
   test('temporary rehearsal signing is an explicit fallback, not the default', () => {
     const step = stepNamed('rehearsal', 'throwaway signing key').step;
-    expect(step.if).toBe("inputs.rehearsal_signing == 'temporary'");
+    expect(step.if).toBe("env.REHEARSAL_SIGNING_MODE == 'temporary'");
     expect(step.run).toContain('openssl rand -hex');
   });
 });
@@ -540,7 +547,7 @@ describe('G. the release verification is pinned to a signer certificate', () => 
 
     const temporary = stepNamed('rehearsal', 'Verify the temporary rehearsal bundle signature').step;
     expect(temporary.run).toContain('--signature-only');
-    expect(temporary.if).toBe("inputs.rehearsal_signing == 'temporary'");
+    expect(temporary.if).toBe("env.REHEARSAL_SIGNING_MODE == 'temporary'");
   });
 
   test('release runs the same script WITHOUT the opt-out, with the fingerprint configured', () => {
