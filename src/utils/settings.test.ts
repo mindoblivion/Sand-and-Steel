@@ -42,6 +42,8 @@ import {
   getBrightnessExposure,
   getCameraSensitivityScale,
   getCameraShakeMultiplier,
+  isCheapDevice,
+  resolveQualityPreset,
   getEffectiveScreenMotion,
   getSettings,
   loadSettings,
@@ -167,6 +169,29 @@ describe('A. resolveSettings — pure and total', () => {
     expect(resolveSettings({ screenMotion: 'reduced' }).screenMotion).toBe('reduced');
     // …and anything else stays absent, which is what lets the OS decide.
     expect('screenMotion' in resolveSettings({ screenMotion: 'purple' })).toBe(false);
+  });
+});
+
+describe('A2. First-run quality preset and hardware detection', () => {
+  test('low RAM independently selects Swift, regardless of display density', () => {
+    expect(isCheapDevice({ deviceMemory: 4, devicePixelRatio: 1 })).toBe(true);
+    expect(resolveQualityPreset(undefined, { deviceMemory: 4, devicePixelRatio: 1 })).toBe('swift');
+  });
+
+  test('low logical core count independently selects Swift when RAM is unavailable', () => {
+    expect(isCheapDevice({ hardwareConcurrency: 4, devicePixelRatio: 1 })).toBe(true);
+    expect(resolveQualityPreset(undefined, { hardwareConcurrency: 4, devicePixelRatio: 1 })).toBe('swift');
+  });
+
+  test('high display density alone never marks a device as cheap', () => {
+    expect(isCheapDevice({ devicePixelRatio: 3.5, hardwareConcurrency: 8, deviceMemory: 8 })).toBe(false);
+    expect(resolveQualityPreset(undefined, { devicePixelRatio: 3.5, hardwareConcurrency: 8, deviceMemory: 8 })).toBe('balanced');
+  });
+
+  test('missing hardware signals preserve Balanced and explicit player presets win', () => {
+    expect(isCheapDevice({ devicePixelRatio: 3.5 })).toBe(false);
+    expect(resolveQualityPreset(undefined, { devicePixelRatio: 3.5 })).toBe('balanced');
+    expect(resolveQualityPreset('cinematic', { hardwareConcurrency: 2, deviceMemory: 2 })).toBe('cinematic');
   });
 });
 
