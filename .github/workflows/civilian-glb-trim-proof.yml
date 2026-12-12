@@ -26,7 +26,7 @@ jobs:
     timeout-minutes: 20
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Install Bun
         uses: oven-sh/setup-bun@v2
@@ -40,7 +40,7 @@ jobs:
         run: node scripts/compress-assets.mjs --only civilian --out /tmp/compression-proof
 
       - name: Upload proof output for inspection
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: civilian-compression-candidate
           path: /tmp/compression-proof/**
