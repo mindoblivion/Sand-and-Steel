@@ -205,6 +205,98 @@
   }
 }
 
+
+/* PORTRAIT-PHONE COMBAT HUD — Walter, Dec 12 2026: "during combat the ui takes
+   up too much of the screen you can't see the models fighting." The compaction
+   above only covered short landscape; a portrait phone stacked the full
+   utility bar (wrapped to two rows), vital cards, hype meter, a five-line
+   chronicle, three rows of tactic cards and a wrapped movement strip —
+   roughly 700px of an ~840px viewport, leaving the fighters a slit.
+   Portrait compaction keeps every control and every combat-critical number:
+   icon-only utility buttons (48px targets and aria-labels untouched), thin
+   vital/hype strips, the chronicle reduced to its latest line, tactic cards
+   without their blurbs, and one movement row. Panels go translucent so the
+   arena reads through them. While a strike executes or the opponent acts
+   (data-panel-state="watching") the chronicle collapses entirely — that is
+   the moment the models must be visible; the turn banner stays. */
+@media (orientation: portrait) and (max-width: 640px) {
+  .combat-hud {
+    padding: 0.4rem;
+    padding-bottom: max(0.4rem, env(safe-area-inset-bottom));
+  }
+  .combat-hud .combat-top {
+    gap: 0.3rem;
+  }
+  .combat-hud .combat-utility-label,
+  .combat-hud .combat-weapon-label,
+  .combat-hud .combat-match-timer {
+    display: none;
+  }
+  .combat-hud .combat-top button {
+    gap: 0;
+    padding-inline: 0.35rem;
+  }
+  .combat-hud .combat-top [data-combat-weapon-badge="true"] {
+    padding: 0.25rem 0.4rem;
+  }
+  .combat-hud .vital-card {
+    padding: 0.35rem 0.5rem;
+    background-color: rgb(10 10 10 / 0.55);
+  }
+  .combat-hud .hype-meter {
+    padding: 0.2rem 0.6rem;
+    background-color: rgb(10 10 10 / 0.6);
+  }
+  .combat-hud .tactic-desc {
+    display: none;
+  }
+  .combat-hud .combat-log-panel {
+    padding: 0.4rem 0.6rem;
+    background-color: rgb(10 10 10 / 0.62);
+  }
+  .combat-hud .combat-log-items {
+    max-height: none;
+    overflow: hidden;
+  }
+  .combat-hud .combat-log-items > *:not(:last-child) {
+    display: none;
+  }
+  .combat-hud .combat-range-badge {
+    display: none;
+  }
+  .combat-hud [data-panel-state="watching"] .combat-log-panel {
+    display: none;
+  }
+  .combat-hud .tactic-dashboard {
+    padding: 0.5rem;
+    gap: 0.4rem;
+    background-color: rgb(10 10 10 / 0.72);
+  }
+  .combat-hud .turn-banner {
+    padding: 0.3rem 0.5rem;
+  }
+  .combat-hud .action-grid {
+    gap: 0.35rem;
+  }
+  .combat-hud .tactic-card {
+    padding: 0.45rem 0.55rem;
+  }
+  .combat-hud .movement-strip {
+    gap: 0.35rem;
+  }
+  .combat-hud .movement-buttons {
+    flex: 1;
+    gap: 0.35rem;
+  }
+  .combat-hud .movement-strip button {
+    flex: 1;
+    justify-content: center;
+    padding-inline: 0.25rem;
+    font-size: 11px;
+    white-space: nowrap;
+  }
+}
+
 .scrollbar-none::-webkit-scrollbar {
   display: none;
 }
