@@ -3,7 +3,9 @@ name: Main quality gate
 on:
   push:
     branches:
-      - main
+      # This workflow is the secondary recovery-branch / PR gate.
+      # Pushes to main are covered by environment.yml, which runs the full
+      # typecheck, unit, collision, combat and production-build contract.
       - recovery-main-gold-guards
   pull_request:
     branches:
