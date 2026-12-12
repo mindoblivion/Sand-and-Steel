@@ -102,7 +102,7 @@ const CATEGORIES: ReadonlyArray<{ id: SettingsCategory; label: string; icon: Rea
 
 /** One full-row card.  Every row is at least 56dp tall, whatever it holds. */
 const RowCard: React.FC<{ children: React.ReactNode; className?: string }> = ({ children, className = '' }) => (
-  <div className={`min-h-[56px] rounded-2xl bg-neutral-950/90 border border-amber-600/40 px-4 py-3 shadow-lg ${className}`}>
+  <div className={`shrink-0 min-h-[56px] rounded-2xl bg-neutral-950/90 border border-amber-600/40 px-3 sm:px-4 py-3 shadow-lg ${className}`}>
     {children}
   </div>
 );
@@ -120,8 +120,8 @@ const RowLabel: React.FC<{ label: string; description?: string; icon?: React.Rea
       </span>
     )}
     <span className="min-w-0">
-      <span className="block font-serif font-bold text-sm sm:text-base text-amber-100">{label}</span>
-      {description && <span className="block text-xs text-neutral-400 mt-0.5">{description}</span>}
+      <span className="block font-serif font-bold text-sm sm:text-base text-amber-100 leading-tight break-words">{label}</span>
+      {description && <span className="block text-xs text-neutral-400 mt-0.5 leading-snug break-words">{description}</span>}
     </span>
   </div>
 );
@@ -141,13 +141,13 @@ const ToggleRow: React.FC<{
     role="switch"
     aria-checked={checked}
     onClick={() => onChange(!checked)}
-    className={`w-full min-h-[56px] text-left rounded-2xl border px-4 py-3 shadow-lg cursor-pointer transition-colors flex items-center justify-between gap-3 ${
+    className={`w-full shrink-0 min-h-[56px] text-left rounded-2xl border px-3 sm:px-4 py-3 shadow-lg cursor-pointer transition-colors flex items-center justify-between gap-3 ${
       checked ? 'bg-amber-500/15 border-amber-400/70' : 'bg-neutral-950/90 border-neutral-700 hover:border-amber-600/50'
     }`}
   >
     <RowLabel label={label} description={description} icon={icon} />
     <span
-      className={`shrink-0 min-w-[64px] min-h-[40px] flex items-center justify-center rounded-xl border font-serif font-bold text-sm uppercase tracking-wider ${
+      className={`shrink-0 min-w-[56px] min-h-[44px] px-2 flex items-center justify-center text-center leading-tight break-words rounded-xl border font-serif font-bold text-xs sm:text-sm uppercase tracking-wide ${
         checked ? 'bg-amber-500 text-neutral-950 border-amber-300' : 'bg-neutral-800 text-neutral-300 border-neutral-600'
       }`}
     >
@@ -190,7 +190,7 @@ function ChoiceRow<T extends string>({
               type="button"
               onClick={() => onChange(option.value)}
               aria-pressed={active}
-              className={`min-h-[48px] rounded-xl border font-serif font-bold text-xs sm:text-sm uppercase tracking-wider cursor-pointer transition-colors ${
+              className={`min-w-0 min-h-[48px] px-1 py-2 rounded-xl border font-serif font-bold text-xs sm:text-sm uppercase tracking-normal sm:tracking-wider leading-tight break-words cursor-pointer transition-colors ${
                 active
                   ? 'bg-amber-500 text-neutral-950 border-amber-300'
                   : 'bg-neutral-900 text-neutral-300 border-neutral-700 hover:border-amber-600/60'
@@ -391,7 +391,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
     >
       <div
         className="w-full bg-neutral-900 border-2 border-amber-500/80 rounded-3xl shadow-2xl text-amber-100 flex flex-col max-h-[94dvh]"
-        style={{ width: 'min(940px, 94vw)' }}
+        style={{ width: 'min(940px, 100%)' }}
         role="dialog"
         aria-modal="true"
         aria-label="Settings"
@@ -427,7 +427,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
         <div className="flex-1 min-h-0 flex flex-col sm:flex-row gap-3 p-3 sm:p-5">
           <nav
             aria-label="Settings sections"
-            className="shrink-0 flex sm:flex-col gap-2 overflow-x-auto sm:overflow-visible pb-1 sm:pb-0"
+            className="shrink-0 flex flex-wrap sm:flex-nowrap sm:flex-col gap-2"
           >
             {CATEGORIES.map(({ id, label, icon: Icon }) => {
               const active = id === category;
@@ -437,20 +437,20 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                   type="button"
                   onClick={() => setCategory(id)}
                   aria-pressed={active}
-                  className={`shrink-0 min-h-[48px] sm:w-[168px] flex items-center gap-2 px-3 rounded-xl border font-serif font-bold text-xs sm:text-sm uppercase tracking-wider cursor-pointer transition-colors ${
+                  className={`flex-1 basis-[30%] min-w-0 sm:flex-none sm:basis-auto min-h-[48px] sm:w-[168px] flex items-center justify-center sm:justify-start gap-1.5 sm:gap-2 px-2 sm:px-3 py-1.5 rounded-xl border font-serif font-bold text-xs sm:text-sm uppercase tracking-normal sm:tracking-wider leading-tight cursor-pointer transition-colors ${
                     active
                       ? 'bg-amber-500/25 border-amber-400 text-amber-100'
                       : 'bg-neutral-950/80 border-neutral-800 text-neutral-400 hover:text-amber-200 hover:border-amber-700/60'
                   }`}
                 >
-                  <Icon className="w-5 h-5 shrink-0" />
-                  <span className="whitespace-nowrap">{label}</span>
+                  <Icon className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" />
+                  <span className="min-w-0 text-center sm:text-left break-words">{label}</span>
                 </button>
               );
             })}
           </nav>
 
-          <div className="flex-1 min-w-0 overflow-y-auto flex flex-col gap-3 pr-1">
+          <div className="flex-1 min-h-0 min-w-0 overflow-y-auto overscroll-contain flex flex-col gap-3 pr-1 pb-1 [&>*]:shrink-0">
             {category === 'picture' && (
               <>
                 {/* SF-1 — the governor: it sets the city's DPR band and its dust
