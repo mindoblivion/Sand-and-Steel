@@ -9,10 +9,10 @@
  * `push: tags: ['v*']` accepted any v-tag, and the four signing secrets were injected into the
  * single job that every ref ran. A comment cannot fail a build; these assertions can.
  *
- *   A. triggers and release refs           — dispatch + `v*` tags, nothing branch-scoped
+ *   A. triggers and release refs           — main source pushes, `v*` tags, and manual dispatch
  *   B. the job-level guard                 — `main` or `v*` only, dispatch cannot bypass it
  *   C. secret isolation                    — production `secrets.*` appear in the release job ONLY
- *   D. rehearsal safety                    — stable rehearsal key by default, no upload-key path, own artifact name
+ *   D. rehearsal safety                    — main pushes use a temporary key; manual rehearsal defaults to a stable rehearsal key
  *   E. verify-before-upload                — signature verification precedes the upload step
  *   F. keystore handling                   — no shell heredoc; the escaping script is used
  *   G. cleanup                             — signing material removed unconditionally
@@ -50,6 +50,7 @@ interface WorkflowJob {
   if?: string;
   runsOn?: string;
   environment?: unknown;
+  env?: Record<string, string>;
   steps?: WorkflowStep[];
 }
 
@@ -127,10 +128,13 @@ describe('A. permitted triggers', () => {
     expect(Object.keys(triggers()).sort()).toEqual(['push', 'workflow_dispatch']);
   });
 
-  test('the tag trigger is `v*` and carries no branch filter that could widen it', () => {
-    const push = triggers().push as { tags?: string[]; branches?: string[] };
+  test('push triggers are limited to main source changes and v* release tags', () => {
+    const push = triggers().push as { tags?: string[]; branches?: string[]; paths?: string[] };
     expect(push.tags).toEqual(['v*']);
-    expect(push.branches).toBeUndefined();
+    expect(push.branches).toEqual(['main']);
+    expect(push.paths).toContain('src/**');
+    expect(push.paths).toContain('android/**');
+    expect(push.paths).toContain('.github/workflows/android-release.yml');
   });
 
   test('workflow_dispatch requires an explicit mode, defaulting to the safe rehearsal', () => {
@@ -185,13 +189,11 @@ describe('B. the release guard is job-level and ref-based', () => {
     expect(job('release').if ?? '').not.toContain('always()');
   });
 
-  test('the rehearsal job is the safe path for every REF, and only for a manual rehearsal run', () => {
-    // It carries no ref term at all — any branch may rehearse — but AR-3 gates it to a manual
-    // `mode: rehearsal` dispatch so a tag push runs the release path alone.
+  test('the rehearsal job runs for main pushes and manual rehearsal dispatches from any ref', () => {
     expect(job('rehearsal').if).toBe(
-      "github.event_name == 'workflow_dispatch' && inputs.mode == 'rehearsal'",
+      "(github.event_name == 'workflow_dispatch' && inputs.mode == 'rehearsal') || (github.event_name == 'push' && github.ref == 'refs/heads/main')",
     );
-    expect(job('rehearsal').if ?? '').not.toContain('github.ref');
+    expect(job('rehearsal').if ?? '').toContain("github.ref == 'refs/heads/main'");
   });
 });
 
@@ -208,9 +210,12 @@ describe('C. rehearsal and production signing secrets remain isolated', () => {
     expect(secretNamesIn('release')).toEqual([...RELEASE_SECRETS, 'ANDROID_UPLOAD_CERT_SHA256'].sort());
   });
 
-  test('no secret is lifted into a job-level env, so a skipped job cannot resolve one', () => {
-    expect((job('release') as { env?: unknown }).env).toBeUndefined();
-    expect((job('rehearsal') as { env?: unknown }).env).toBeUndefined();
+  test('the only rehearsal job-level env is a non-secret signing-mode selector', () => {
+    expect(job('release').env).toBeUndefined();
+    expect(job('rehearsal').env).toEqual({
+      REHEARSAL_SIGNING_MODE: "${{ github.event_name == 'push' && 'temporary' || inputs.rehearsal_signing }}",
+    });
+    expect(JSON.stringify(job('rehearsal').env)).not.toContain('secrets.');
   });
 
   test('the keystore secrets are confined to the one restore step', () => {
@@ -241,7 +246,7 @@ describe('C. rehearsal and production signing secrets remain isolated', () => {
 describe('D. the rehearsal path cannot produce or masquerade as a release', () => {
   test('stable signing is the default and restores a dedicated rehearsal-only key', () => {
     const { step } = stepNamed('rehearsal', 'Restore the stable rehearsal signing key');
-    expect(step.if).toBe("inputs.rehearsal_signing == 'stable'");
+    expect(step.if).toBe("env.REHEARSAL_SIGNING_MODE == 'stable'");
     expect(step.env?.['KEYSTORE_BASE64']).toBe('${{ secrets.ANDROID_REHEARSAL_KEYSTORE_BASE64 }}');
     expect(step.run).toContain('base64 --decode');
     expect(step.run).toContain('scripts/writeKeystoreProperties.ts');
@@ -250,7 +255,7 @@ describe('D. the rehearsal path cannot produce or masquerade as a release', () =
 
   test('temporary signing is explicit and remains available as a one-run fallback', () => {
     const { step } = stepNamed('rehearsal', 'throwaway signing key');
-    expect(step.if).toBe("inputs.rehearsal_signing == 'temporary'");
+    expect(step.if).toBe("env.REHEARSAL_SIGNING_MODE == 'temporary'");
     expect(step.run).toContain('keytool -genkeypair');
     expect(step.run).toContain('rehearsal.keystore');
     expect(step.run).toContain('openssl rand -hex');
