@@ -1,13 +1,13 @@
 # Android device acceptance — Colosseum / Rival Schools
 
-Status: **not yet device-tested**. This checklist is the acceptance record for the rehearsal APK built from the exact `release/colosseum-60d` commit under test. A green CI run is not a substitute for these checks.
+Status: **not yet device-tested**. This checklist is the acceptance record for a rehearsal APK built from the authoritative `main` branch. Do not use the divergent `release/colosseum-60d` branch without a fresh branch comparison and explicit reconciliation. A green CI run is not a substitute for these checks.
 
 ## Candidate identity
 
 Record these values before installation:
 
-- GitHub branch: `release/colosseum-60d`
-- Commit SHA: exact SHA shown in the successful Android rehearsal workflow's checkout step
+- GitHub branch: `main`
+- Commit SHA: `f4a2447191e0eb888eb8e502bb46ab8ffd9722a6` (refresh to the exact commit used for the rehearsal run)
 - Workflow run URL / run ID:
 - Artifact: `rehearsal-aab-do-not-upload`
 - APK path inside extracted artifact: `apk/release/app-release.apk`
