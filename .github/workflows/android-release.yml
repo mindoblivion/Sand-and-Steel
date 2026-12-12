@@ -58,13 +58,28 @@ on:
         default: stable
   push:
     tags: ['v*']
+    branches: [main]
+    paths:
+      - "src/**"
+      - "public/**"
+      - "android/**"
+      - "scripts/**"
+      - "package.json"
+      - "bun.lock"
+      - "capacitor.config.ts"
+      - "vite.config.ts"
+      - "tsconfig.json"
+      - "biome.json"
+      - "index.html"
+      - "metadata.json"
+      - ".github/workflows/android-release.yml"
 
 permissions:
   contents: read
 
 concurrency:
-  group: android-release
-  cancel-in-progress: false
+  group: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && 'android-release-rehearsal-main' || format('android-release-{0}', github.ref) }}
+  cancel-in-progress: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
 
 jobs:
   # ── REHEARSAL ──────────────────────────────────────────────────────────�[...]
@@ -74,8 +89,10 @@ jobs:
   # without exposing or reusing the Play upload key.
   rehearsal:
     name: Rehearsal — validate the Android build (no production secrets)
-    if: github.event_name == 'workflow_dispatch' && inputs.mode == 'rehearsal'
+    if: (github.event_name == 'workflow_dispatch' && inputs.mode == 'rehearsal') || (github.event_name == 'push' && github.ref == 'refs/heads/main')
     runs-on: ubuntu-24.04
+    env:
+      REHEARSAL_SIGNING_MODE: ${{ github.event_name == 'push' && 'temporary' || inputs.rehearsal_signing }}
     steps:
       - uses: actions/checkout@v7
 
@@ -106,7 +123,7 @@ jobs:
         run: bun run cap:sync
 
       - name: Restore the stable rehearsal signing key
-        if: inputs.rehearsal_signing == 'stable'
+        if: env.REHEARSAL_SIGNING_MODE == 'stable'
         env:
           KEYSTORE_BASE64: ${{ secrets.ANDROID_REHEARSAL_KEYSTORE_BASE64 }}
           KEYSTORE_STORE_FILE: rehearsal.keystore
@@ -126,7 +143,7 @@ jobs:
           bun run scripts/writeKeystoreProperties.ts android/keystore.properties
 
       - name: Generate a throwaway signing key (temporary rehearsal only)
-        if: inputs.rehearsal_signing == 'temporary'
+        if: env.REHEARSAL_SIGNING_MODE == 'temporary'
         run: |
           set -euo pipefail
           umask 077
@@ -153,13 +170,13 @@ jobs:
       # Stable rehearsal mode pins the dedicated rehearsal certificate. Temporary mode
       # explicitly skips identity pinning because its key exists for one run only.
       - name: Verify the stable rehearsal bundle signer
-        if: inputs.rehearsal_signing == 'stable'
+        if: env.REHEARSAL_SIGNING_MODE == 'stable'
         env:
           EXPECTED_SIGNER_SHA256: ${{ secrets.ANDROID_REHEARSAL_CERT_SHA256 }}
         run: bun run scripts/verifyBundleSignature.ts android/app/build/outputs/bundle/release/app-release.aab
 
       - name: Verify the temporary rehearsal bundle signature
-        if: inputs.rehearsal_signing == 'temporary'
+        if: env.REHEARSAL_SIGNING_MODE == 'temporary'
         run: bun run scripts/verifyBundleSignature.ts android/app/build/outputs/bundle/release/app-release.aab --signature-only
 
       # AABs are not directly installable by tapping on a phone. Build a single APK with the
@@ -172,7 +189,7 @@ jobs:
         shell: bash
         env:
           EXPECTED_SIGNER_SHA256: ${{ secrets.ANDROID_REHEARSAL_CERT_SHA256 }}
-          REHEARSAL_SIGNING_MODE: ${{ inputs.rehearsal_signing }}
+          REHEARSAL_SIGNING_MODE: ${{ env.REHEARSAL_SIGNING_MODE }}
         run: |
           set -euo pipefail
           APK="android/app/build/outputs/apk/release/app-release.apk"
