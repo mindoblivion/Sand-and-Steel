@@ -77,18 +77,18 @@ jobs:
     if: github.event_name == 'workflow_dispatch' && inputs.mode == 'rehearsal'
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: 1.4.4
 
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: '21'
 
-      - uses: gradle/actions/setup-gradle@v4
+      - uses: gradle/actions/setup-gradle@v6
 
       - name: Install from the committed lockfile
         run: bun install --frozen-lockfile
@@ -195,7 +195,7 @@ jobs:
           fi
 
       - name: Upload the REHEARSAL bundle and installable APK (never a release candidate)
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: rehearsal-aab-do-not-upload
           path: |
@@ -221,7 +221,7 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       # Full history: tag provenance compares the tagged commit against `main`.
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
@@ -250,12 +250,12 @@ jobs:
         with:
           bun-version: 1.4.4
 
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: '21'
 
-      - uses: gradle/actions/setup-gradle@v4
+      - uses: gradle/actions/setup-gradle@v6
 
       - name: Install from the committed lockfile
         run: bun install --frozen-lockfile
@@ -310,7 +310,7 @@ jobs:
         run: bun run scripts/verifyBundleSignature.ts android/app/build/outputs/bundle/release/app-release.aab
 
       - name: Upload the signed .aab
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: sand-and-steel-aab
           path: android/app/build/outputs/bundle/release/app-release.aab
