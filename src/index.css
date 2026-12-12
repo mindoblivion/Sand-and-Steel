@@ -289,11 +289,83 @@
     gap: 0.35rem;
   }
   .combat-hud .movement-strip button {
-    flex: 1;
+    flex: 1 1 0;
+    min-width: 0;
     justify-content: center;
     padding-inline: 0.25rem;
     font-size: 11px;
-    white-space: nowrap;
+    line-height: 1.1;
+    white-space: normal;
+    overflow-wrap: break-word;
+  }
+  .combat-hud .movement-strip button svg {
+    flex-shrink: 0;
+  }
+}
+
+
+/* COMBAT MENU TEXT FIT — Walter, Dec 12 2026: "The menu is still not correct.
+   Needs size adjustments. Correctly fitting text inside the boxes." Every
+   combat box sizes to its text instead of clipping it: cards/buttons may
+   grow (min-height floors stay), titles and footers wrap inside their card,
+   cost badges never squeeze, and no label is forced onto one line wider
+   than its box. Applies at every size; the portrait/landscape compaction
+   blocks above still govern how much chrome shows. */
+.combat-hud .tactic-card {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+.combat-hud .tactic-title {
+  min-width: 0;
+  line-height: 1.1;
+  overflow-wrap: break-word;
+}
+.combat-hud .tactic-title svg {
+  flex-shrink: 0;
+}
+.combat-hud .tactic-cost {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+.combat-hud .tactic-foot > * {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+.combat-hud .movement-strip button {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+.combat-hud .turn-banner,
+.combat-hud .riposte-banner,
+.combat-hud .combat-log-panel,
+.combat-hud .vital-card,
+.combat-hud .hype-meter {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  /* Four tactic columns beside the chronicle are ~120px wide: shrink the
+     title a step and let the footer stack its two numbers if needed. */
+  .combat-hud .tactic-card {
+    padding: 0.4rem 0.5rem;
+  }
+  .combat-hud .tactic-title {
+    font-size: 11px;
+  }
+  .combat-hud .movement-strip button {
+    padding-inline: 0.4rem;
+    font-size: 11px;
+    line-height: 1.1;
+    white-space: normal;
+  }
+}
+@media (orientation: portrait) and (max-width: 640px) {
+  .combat-hud .tactic-title {
+    font-size: 12px;
+  }
+  .combat-hud .tactic-foot {
+    font-size: 10px;
+    line-height: 1.15;
   }
 }
 
