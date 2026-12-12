@@ -2,7 +2,7 @@
 
 **Snapshot:** 2026-12-12  
 **Cleanup baseline:** `v0.1-cleanup` → `b4faedeb92131fd10392989360a850cc310cda8e`  
-**Current branch heads:** `main` at `f4a2447191e0eb888eb8e502bb46ab8ffd9722a6`; `main` is authoritative. The release branch divergence recorded below is historical; re-compare live refs before any branch action.  
+**Current branch heads:** `main` at `f4a2447191e0eb888eb8e502bb46ab8ffd9722a6`; `main` is authoritative. The old `release/colosseum-60d` ref is absent from the current branch list; `main` is the only active release source.  
 **Product target:** *Sand & Steel: Rival of the Arena* — Android-first, Colosseum-only career vertical slice  
 **Stack:** React 19, Vite 6, Three.js 0.174, React Three Fiber 9, Capacitor 8.6  
 **Primary development environment:** Google AI Studio  
@@ -98,4 +98,4 @@ This dated addendum supersedes earlier snapshot claims where they conflict with 
 - Mainline automated verification has a dedicated `environment.yml` workflow on every push to main and PR. It runs Bun install, TypeScript lint, promoted Biome checks, unit tests, collision harness, combat harness and production build/startup asset validation. The main quality-checks workflow is a secondary recovery-branch / PR gate; it is not the canonical main-push gate.
 - The Android release workflow is manual rehearsal or approved tag/main release only. The rehearsal path uses rehearsal-only credentials and must never be uploaded to Play. The release path alone can use the production upload key and verifies signer identity.
 - The current physical-device acceptance checklist now names `main` as the candidate source. No physical-device acceptance, measured FPS, 15-minute thermal run, or Play Console upload is claimed by this source update.
-- Do not merge `release/colosseum-60d` wholesale. The 2026-11-20 divergence numbers are stale; compare the current refs and inspect unique commits before any branch reconciliation.
+- The old `release/colosseum-60d` branch no longer exists in the current GitHub branch list. Use `main` as the only active source; do not recreate the old branch from a stale commit.
