@@ -411,7 +411,7 @@ export const CombatHUD: React.FC<CombatHUDProps> = ({
 
         {/* CROWD HYPE METER */}
         <div className="hype-meter w-full max-w-md mx-auto bg-neutral-950/80 border border-amber-600/40 rounded-xl p-1.5 px-3 shadow-xl backdrop-blur-md flex flex-col gap-0.5">
-          <div className="flex justify-between items-center text-[11px] font-serif font-bold text-amber-300">
+          <div className="hype-header flex justify-between items-center text-[11px] font-serif font-bold text-amber-300">
             <span className="flex items-center gap-1">
               <Flame className={`w-3.5 h-3.5 ${crowdHype > 50 ? 'text-orange-500 animate-bounce' : 'text-amber-500'}`} />
               CROWD HYPE

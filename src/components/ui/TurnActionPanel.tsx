@@ -307,12 +307,13 @@ export const TurnActionPanel: React.FC<TurnActionPanelProps> = ({
   return (
     <div
       data-duel-panel={isLeftyMode ? 'lefty' : 'righty'}
+      data-panel-state={isExecuting || !isPlayerTurn ? 'watching' : 'choosing'}
       className={`w-full max-w-5xl mx-auto pointer-events-auto flex flex-col ${
         isLeftyMode ? 'md:flex-row-reverse' : 'md:flex-row'
       } gap-2.5 items-stretch z-20 select-none pb-2 sm:pb-4`}
     >
       {/* COMBAT LOG FEED (LEFT / TOP) */}
-      <div className="w-full md:w-64 bg-neutral-950/85 border border-amber-600/40 rounded-2xl p-2.5 backdrop-blur-md shadow-2xl flex flex-col justify-between shrink-0">
+      <div className="combat-log-panel w-full md:w-64 bg-neutral-950/85 border border-amber-600/40 rounded-2xl p-2.5 backdrop-blur-md shadow-2xl flex flex-col justify-between shrink-0">
         <div className="flex items-center justify-between pb-1.5 border-b border-amber-900/40 mb-1.5">
           <span className="font-serif font-bold text-xs text-amber-300 flex items-center gap-1.5">
             <Flame className="w-3.5 h-3.5 text-amber-500" />
@@ -350,7 +351,7 @@ export const TurnActionPanel: React.FC<TurnActionPanelProps> = ({
         </div>
 
         {/* DISTANCE RANGE BADGE */}
-        <div className="mt-2 pt-1.5 border-t border-amber-900/40 flex items-center justify-between text-[10px] font-mono">
+        <div className="combat-range-badge mt-2 pt-1.5 border-t border-amber-900/40 flex items-center justify-between text-[10px] font-mono">
           <span className="text-neutral-400">Range Status:</span>
           <span
             className={`font-bold px-1.5 py-0.5 rounded border ${
@@ -365,7 +366,7 @@ export const TurnActionPanel: React.FC<TurnActionPanelProps> = ({
       </div>
 
       {/* TACTICAL COMMAND DASHBOARD (CENTER / RIGHT) */}
-      <div className="flex-1 bg-neutral-950/90 border-2 border-amber-600/60 rounded-2xl p-2.5 sm:p-3.5 backdrop-blur-md shadow-2xl flex flex-col justify-between gap-2.5">
+      <div className="tactic-dashboard flex-1 bg-neutral-950/90 border-2 border-amber-600/60 rounded-2xl p-2.5 sm:p-3.5 backdrop-blur-md shadow-2xl flex flex-col justify-between gap-2.5">
         {/* TURN STATE BANNER */}
         <div className={`turn-banner flex flex-wrap items-center justify-between gap-1 bg-neutral-900/90 border border-amber-700/50 px-3 py-1.5 rounded-xl ${mirror}`}>
           <div className="flex items-center gap-2">
@@ -446,7 +447,7 @@ export const TurnActionPanel: React.FC<TurnActionPanelProps> = ({
 
         {/* COMMAND ACTION BUTTONS GRID */}
         <div
-          className={`grid grid-cols-2 sm:grid-cols-4 gap-1.5 sm:gap-2 ${
+          className={`action-grid grid grid-cols-2 sm:grid-cols-4 gap-1.5 sm:gap-2 ${
             isLeftyMode ? '[direction:rtl]' : ''
           }`}
         >
@@ -455,7 +456,7 @@ export const TurnActionPanel: React.FC<TurnActionPanelProps> = ({
             dir="ltr"
             onClick={() => onExecuteAction('quick_attack', attackTarget)}
             disabled={!isPlayerTurn || isExecuting || playerRecovering || player.stamina < quickStaminaCost || strikeOutOfRange}
-            className={`group relative min-h-[48px] p-2 sm:p-2.5 rounded-xl border flex flex-col justify-between transition-all cursor-pointer active:scale-95 text-left ${
+            className={`group relative tactic-card min-h-[48px] p-2 sm:p-2.5 rounded-xl border flex flex-col justify-between transition-all cursor-pointer active:scale-95 text-left ${
               !isPlayerTurn || isExecuting || player.stamina < quickStaminaCost
                 ? 'bg-neutral-900/50 border-neutral-800 opacity-50 pointer-events-none'
                 : strikeOutOfRange
@@ -496,7 +497,7 @@ export const TurnActionPanel: React.FC<TurnActionPanelProps> = ({
             dir="ltr"
             onClick={() => onExecuteAction('power_attack', attackTarget)}
             disabled={!isPlayerTurn || isExecuting || playerRecovering || player.stamina < powerStaminaCost || strikeOutOfRange}
-            className={`group relative min-h-[48px] p-2 sm:p-2.5 rounded-xl border flex flex-col justify-between transition-all cursor-pointer active:scale-95 text-left ${
+            className={`group relative tactic-card min-h-[48px] p-2 sm:p-2.5 rounded-xl border flex flex-col justify-between transition-all cursor-pointer active:scale-95 text-left ${
               !isPlayerTurn || isExecuting || player.stamina < powerStaminaCost
                 ? 'bg-neutral-900/50 border-neutral-800 opacity-50 pointer-events-none'
                 : strikeOutOfRange
@@ -537,7 +538,7 @@ export const TurnActionPanel: React.FC<TurnActionPanelProps> = ({
             dir="ltr"
             onClick={() => onExecuteAction('shield_block')}
             disabled={!isPlayerTurn || isExecuting || playerRecovering}
-            className={`min-h-[48px] p-2 sm:p-2.5 rounded-xl border flex flex-col justify-between transition-all cursor-pointer active:scale-95 text-left ${
+            className={`tactic-card min-h-[48px] p-2 sm:p-2.5 rounded-xl border flex flex-col justify-between transition-all cursor-pointer active:scale-95 text-left ${
               !isPlayerTurn || isExecuting
                 ? 'bg-neutral-900/50 border-neutral-800 opacity-50 pointer-events-none'
                 : 'bg-gradient-to-br from-blue-950 via-neutral-900 to-slate-900 border-cyan-500 hover:border-cyan-300 text-cyan-100 shadow-lg'
@@ -568,7 +569,7 @@ export const TurnActionPanel: React.FC<TurnActionPanelProps> = ({
             dir="ltr"
             onClick={() => onExecuteAction('dodge')}
             disabled={!isPlayerTurn || isExecuting || playerRecovering || player.stamina < fateDodgeCost}
-            className={`min-h-[48px] p-2 sm:p-2.5 rounded-xl border flex flex-col justify-between transition-all cursor-pointer active:scale-95 text-left ${
+            className={`tactic-card min-h-[48px] p-2 sm:p-2.5 rounded-xl border flex flex-col justify-between transition-all cursor-pointer active:scale-95 text-left ${
               !isPlayerTurn || isExecuting || player.stamina < fateDodgeCost
                 ? 'bg-neutral-900/50 border-neutral-800 opacity-50 pointer-events-none'
                 : 'bg-gradient-to-br from-teal-950 via-neutral-900 to-emerald-950 border-teal-500 hover:border-teal-300 text-teal-100 shadow-lg'
@@ -600,7 +601,7 @@ export const TurnActionPanel: React.FC<TurnActionPanelProps> = ({
               dir="ltr"
               onClick={() => onExecuteAction('cast_net', attackTarget)}
               disabled={!isPlayerTurn || isExecuting || playerRecovering || !netReady}
-              className={`group relative min-h-[48px] p-2 sm:p-2.5 rounded-xl border flex flex-col justify-between transition-all cursor-pointer active:scale-95 text-left ${
+              className={`group relative tactic-card min-h-[48px] p-2 sm:p-2.5 rounded-xl border flex flex-col justify-between transition-all cursor-pointer active:scale-95 text-left ${
                 !isPlayerTurn || isExecuting || !netReady
                   ? 'bg-neutral-900/50 border-neutral-800 opacity-50 pointer-events-none'
                   : 'bg-gradient-to-br from-stone-900 via-neutral-900 to-amber-950 border-amber-400 hover:border-amber-200 text-amber-100 shadow-lg hover:shadow-amber-500/20'
@@ -638,7 +639,7 @@ export const TurnActionPanel: React.FC<TurnActionPanelProps> = ({
             dir="ltr"
             onClick={() => onExecuteAction('taunt')}
             disabled={!isPlayerTurn || isExecuting || playerRecovering}
-            className={`min-h-[48px] p-2 sm:p-2.5 rounded-xl border flex flex-col justify-between transition-all cursor-pointer active:scale-95 text-left ${
+            className={`tactic-card min-h-[48px] p-2 sm:p-2.5 rounded-xl border flex flex-col justify-between transition-all cursor-pointer active:scale-95 text-left ${
               !isPlayerTurn || isExecuting
                 ? 'bg-neutral-900/50 border-neutral-800 opacity-50 pointer-events-none'
                 : 'bg-gradient-to-br from-purple-950 via-neutral-900 to-amber-950 border-purple-500 hover:border-purple-300 text-purple-100 shadow-lg'
@@ -666,8 +667,8 @@ export const TurnActionPanel: React.FC<TurnActionPanelProps> = ({
         </div>
 
         {/* MOVEMENT & UTILITY SECONDARY STRIP */}
-        <div className={`flex items-center justify-between gap-2 pt-1 border-t border-amber-900/40 ${mirror}`}>
-          <div className="flex items-center gap-1.5">
+        <div className={`movement-strip flex items-center justify-between gap-2 pt-1 border-t border-amber-900/40 ${mirror}`}>
+          <div className="movement-buttons flex items-center gap-1.5">
             {/* ADVANCE */}
             <button
               onClick={() => onExecuteAction('advance')}
