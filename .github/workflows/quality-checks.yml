@@ -3,6 +3,7 @@ name: Main quality gate
 on:
   push:
     branches:
+      - main
       - recovery-main-gold-guards
   pull_request:
     branches:
