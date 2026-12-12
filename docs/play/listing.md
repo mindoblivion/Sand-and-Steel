@@ -1,13 +1,13 @@
 # Sand & Steel — Play listing copy (DRAFT — Walter approves exact text before publishing)
 
-Status Dec 8 2026, verified against origin/main ccbd9ba6. Publishes under
+Status reviewed Dec 12 2026 against the current Colosseum vertical-slice scope. Publishes under
 Walter's name; nothing here is submitted until he approves it verbatim.
 
 - **App ID:** `com.phatass.sandandsteel` (capacitor.config.ts + android/app/build.gradle agree)
 - **Title (27/30 chars):** Sand & Steel: Gladiator RPG
-- **Short description (75/80 chars):** Forge a gladiator, duel named rivals, race chariots in a living Roman city.
+- **Short description (75/80 chars):** Create a gladiator, face named rivals and survive Colosseum challenges.
 - **Category:** Game / Role Playing
-- **Tags:** gladiator, arena, RPG, chariot racing
+- **Tags:** gladiator, arena, role-playing, duels
 - **Contact / developer name:** Phatass / phatass731@gmail.com (matches the live privacy policy)
 
 ## Full description (draft, ≤4,000 characters)
@@ -47,8 +47,10 @@ gladiator game.
   791,536 B). Ready; upload from that file. Canva custom-license output —
   commercial use permitted, may not be unique, do not build a trademark on it.
 - **Screenshots:** NONE yet — BLOCKER. Need ≥2 (aim 4–8) real captures from
-  Walter's S24: title, city, duel mid-combo, workshop, race. Rendered/Canva
-  art must not be passed off as gameplay.
+  the final rehearsal/release build: title, Roman-inspired hub, duel mid-combo,
+  Rival Schools encounter and Trial of Endurance. Do not use chariot-racing
+  or workshop screenshots unless those features are confirmed in the final
+  Colosseum release scope. Rendered/Canva art must not be passed off as gameplay.
 
 ## Reviewer notes (Play Console "App access")
 
