@@ -116,7 +116,7 @@ The rehearsal job:
    the run's commit);
 4. restores the dedicated rehearsal keystore from rehearsal-only Actions secrets, writes
    `android/keystore.properties`, and builds the signed AAB;
-5. verifies both the AAB signature and its pinned rehearsal certificate fingerprint;
+5. verifies the AAB signature, its pinned rehearsal certificate fingerprint (stable mode), and 16 KB native-library alignment;
 6. builds and verifies a directly installable APK with that same stable certificate;
 7. uploads both outputs as **`rehearsal-aab-do-not-upload`**, then deletes the keystore and
    properties file from the runner.
@@ -320,8 +320,7 @@ backslash, `$`, a backtick, a newline or a leading space.
 
 **The rehearsal job references none of the five production upload secrets.** It uses a separate
 set of dedicated rehearsal-only secrets when stable signing is selected; the Play upload keystore
-and its fingerprint remain confined to the release job. Its job-level `if:` refuses every trigger
-except a manual `mode: rehearsal` run, so it never starts a runner on a tag push.
+and its fingerprint remain confined to the release job. Its job-level `if:` allows relevant `main` source pushes and manual `mode: rehearsal` dispatches only; tag pushes never start the rehearsal runner.
 
 ## Native assets (Play Console "Configure assets and build")
 
