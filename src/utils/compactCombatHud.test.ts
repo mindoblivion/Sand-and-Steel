@@ -41,3 +41,24 @@ describe('compact combat HUD on short landscape phones', () => {
     expect(grid.match(/min-h-\[48px\]/g)?.length).toBe(6);
   });
 });
+
+describe('portrait-phone combat HUD (models must stay visible)', () => {
+  test('portrait compaction exists and drops blurbs, labels and old log lines', () => {
+    expect(css).toContain('@media (orientation: portrait) and (max-width: 640px)');
+    expect(css).toContain('.combat-hud .combat-log-items > *:not(:last-child)');
+    expect(panel).toContain('combat-log-panel');
+    expect(panel).toContain('tactic-dashboard');
+    expect(panel).toContain('movement-strip');
+  });
+
+  test('chronicle collapses while a strike executes or the opponent acts', () => {
+    expect(panel).toContain("data-panel-state={isExecuting || !isPlayerTurn ? 'watching' : 'choosing'}");
+    expect(css).toContain('[data-panel-state="watching"] .combat-log-panel');
+  });
+
+  test('48px floors survive: utility, tactic cards and movement buttons', () => {
+    expect(hud).toContain('min-h-[48px] min-w-[48px]');
+    expect(panel.match(/tactic-card min-h-\[48px\]/g)?.length).toBe(6);
+    expect(panel.match(/min-h-\[48px\] px-3/g)?.length).toBe(4);
+  });
+});
