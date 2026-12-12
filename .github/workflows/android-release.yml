@@ -179,6 +179,9 @@ jobs:
         if: env.REHEARSAL_SIGNING_MODE == 'temporary'
         run: bun run scripts/verifyBundleSignature.ts android/app/build/outputs/bundle/release/app-release.aab --signature-only
 
+      - name: Verify 16 KB native-library compatibility (rehearsal AAB)
+        run: python3 scripts/check_16kb.py android/app/build/outputs/bundle/release/app-release.aab
+
       # AABs are not directly installable by tapping on a phone. Build a single APK with the
       # same selected rehearsal key so physical-device acceptance does not require Bundletool.
       - name: Build the practice APK (rehearsal)
@@ -325,6 +328,9 @@ jobs:
         env:
           EXPECTED_SIGNER_SHA256: ${{ secrets.ANDROID_UPLOAD_CERT_SHA256 }}
         run: bun run scripts/verifyBundleSignature.ts android/app/build/outputs/bundle/release/app-release.aab
+
+      - name: Verify 16 KB native-library compatibility (release AAB)
+        run: python3 scripts/check_16kb.py android/app/build/outputs/bundle/release/app-release.aab
 
       - name: Upload the signed .aab
         uses: actions/upload-artifact@v7
