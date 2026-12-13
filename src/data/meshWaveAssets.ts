@@ -79,6 +79,33 @@ export const ARENA_PROP_MODELS: ArenaPropModel[] = [
 ];
 
 /**
+ * KENNEY-CC0 (Dec 13 2026) — 7 curated Kenney props (CC0, verified in each
+ * pack's License.txt; ledger: docs/license-ledger.md). Meshopt-optimized
+ * with the pack colormap embedded (111,020 bytes total, inside the
+ * assetPayload pins — no pin raise). Kenney units are ~0.5-1 m, so each
+ * entry carries the metre scale its placements use; banner_red is a wall
+ * hanging (origin at its lower edge), the rest are ground-origin.
+ */
+export interface KenneyPropModel {
+  id: string;
+  path: string;
+  /** Source pack + model, for the license ledger trail. */
+  source: string;
+  defaultScale: number;
+  placedIn: string;
+}
+
+export const KENNEY_PROP_MODELS: KenneyPropModel[] = [
+  { id: 'kenney_banner_red', path: '/models/kenney/prp_kenney_banner_red.glb', source: 'Mini Dungeon banner', defaultScale: 2.2, placedIn: 'ColosseumInterior + BountyHallInterior' },
+  { id: 'kenney_lantern_post', path: '/models/kenney/prp_kenney_lantern_post.glb', source: 'Fantasy Town Kit lantern', defaultScale: 1.4, placedIn: 'TavernInterior + BathhouseInterior' },
+  { id: 'kenney_urn_round', path: '/models/kenney/prp_kenney_urn_round.glb', source: 'Graveyard Kit urn-round', defaultScale: 3, placedIn: 'ColosseumInterior' },
+  { id: 'kenney_chalice', path: '/models/kenney/prp_kenney_chalice.glb', source: 'Graveyard Kit detail-chalice', defaultScale: 2.5, placedIn: 'BountyHallInterior' },
+  { id: 'kenney_altar_stone', path: '/models/kenney/prp_kenney_altar_stone.glb', source: 'Graveyard Kit altar-stone', defaultScale: 1.6, placedIn: 'BountyHallInterior' },
+  { id: 'kenney_obelisk', path: '/models/kenney/prp_kenney_obelisk.glb', source: 'Nature Kit statue_obelisk', defaultScale: 2.4, placedIn: 'ColosseumInterior + BathhouseInterior' },
+  { id: 'kenney_bush', path: '/models/kenney/prp_kenney_bush.glb', source: 'Nature Kit plant_bushDetailed', defaultScale: 2, placedIn: 'TavernInterior + BathhouseInterior' },
+];
+
+/**
  * Horse tiers — FLAGGED, NOT WIRED. `wired: false` is load-bearing: the
  * pale-coat defect must be fixed (re-bake from the procedural materials, or
  * the de-pale override below applied in-engine) and Walter must make the
