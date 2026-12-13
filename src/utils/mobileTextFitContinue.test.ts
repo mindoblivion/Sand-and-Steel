@@ -14,7 +14,12 @@
  *   §D PreFight/PreRace label/value rows keep a gap and right-align a
  *      wrapping value instead of colliding with the label;
  *   §E README no longer instructs a Gemini key no shipped code reads,
- *      and names Bun (the test/CI runner) instead of npm-only steps.
+ *      and names Bun (the test/CI runner) instead of npm-only steps;
+ *   §F play-readiness (Dec 13 2026): shipped panels cap in dvh (not vh,
+ *      which overruns phone browser chrome), the city consumable button
+ *      meets the 48dp floor with a wrapping label, and .env.example asks
+ *      for no key no shipped code reads while local .env files stay
+ *      git-ignored.
  */
 
 // @ts-ignore — bun:test is available at runtime via bun test
@@ -92,5 +97,36 @@ describe('catalog-continue §E README matches the shipped code', () => {
     expect(s).toContain('bun run dev');
     expect(s).toContain('bun test');
     expect(s).toContain('docs/STATE_OF_THE_GAME.md');
+  });
+});
+
+describe('play-readiness §F dvh caps, 48dp floor, env hygiene', () => {
+  test('shipped panels cap height in dvh, never vh', () => {
+    const panels: Array<[string, string]> = [
+      ['src/components/3d/city/CityHubScene.tsx', 'max-h-[80dvh]'],
+      ['src/components/3d/city/CityHubScene.tsx', 'max-h-[52dvh]'],
+      ['src/components/hub/BountyBoardPanel.tsx', 'max-h-[54dvh]'],
+      ['src/components/hub/GoogleDriveSyncModal.tsx', 'max-h-[90dvh]'],
+      ['src/components/hub/HelpModal.tsx', 'max-h-[85dvh]'],
+      ['src/components/hub/LegendStopPanel.tsx', 'max-h-[70dvh]'],
+    ];
+    for (const [file, cls] of panels) {
+      const src = read(file);
+      expect(src).toContain(cls);
+      expect(src).not.toMatch(/max-h-\[\d+vh\]/);
+    }
+  });
+  test('city consumable button meets the 48dp floor and wraps its label', () => {
+    const src = read('src/components/3d/city/CityHubScene.tsx');
+    expect(src).not.toContain('min-h-[42px]');
+    expect(src).toContain('min-w-0 break-words text-center leading-tight');
+  });
+  test('.env.example asks for no unread key; local env files are ignored', () => {
+    const example = read('.env.example');
+    expect(example).not.toContain('GEMINI_API_KEY');
+    expect(example).not.toContain('VITE_APP_TITLE');
+    const ignore = read('.gitignore');
+    expect(ignore).toContain('.env.*');
+    expect(ignore).toContain('!.env.example');
   });
 });
