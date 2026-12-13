@@ -191,21 +191,22 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
             readers get it as the page's single level-one heading. */}
         <h1 className="sr-only">Sand &amp; Steel: 3D Gladiator Arena RPG</h1>
         {/* Subtle darkening for readability — the same layer the boot shell paints. */}
-        <div className="absolute inset-0 bg-black/20"></div>
+        <div className="absolute inset-0 bg-black/20" aria-hidden="true"></div>
 
         {/* ── Path A atmospheric overlays (pointer-events: none, CSS-only) ── */}
 
         {/* The phase's own light. Dawn today; START-1b swaps in the resolved phase. */}
-        <div className="absolute inset-0 pointer-events-none" style={{ background: phase.tint }} />
+        <div className="absolute inset-0 pointer-events-none" style={{ background: phase.tint }} aria-hidden="true" />
 
         {/* Warm light pulse — slow radial glow, like sunlight through the Colosseum */}
         <div
           className="title-warm-light absolute inset-0 pointer-events-none"
           style={{ background: phase.warmLightGradient }}
+          aria-hidden="true"
         />
 
         {/* Fluttering flag banners — positioned along upper Colosseum structure */}
-        <div className="absolute inset-0 pointer-events-none">
+        <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
           <FlagBanner
             className="title-flag absolute"
             style={{ left: '11%', top: '5%', '--flag-dur': '5s' } as React.CSSProperties}
@@ -224,7 +225,7 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
         </div>
 
         {/* Drifting dust particles — tiny, behind controls, non-interactive */}
-        <div className="absolute inset-0 pointer-events-none overflow-hidden">
+        <div className="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
           {DUST_PARTICLES.map((p, i) => (
             <div
               key={i}
@@ -260,7 +261,7 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
             data-title-action="settings"
             className="absolute top-[max(0.75rem,env(safe-area-inset-top))] right-[max(0.75rem,env(safe-area-inset-right))] z-10 min-h-[48px] px-3 rounded-full flex items-center gap-2 bg-black/45 border border-amber-800/50 hover:border-amber-600/70 text-amber-100/90 hover:text-amber-50 font-serif font-bold text-xs uppercase tracking-widest backdrop-blur-sm transition-colors cursor-pointer"
           >
-            <SettingsIcon className="w-5 h-5" />
+            <SettingsIcon className="w-5 h-5" aria-hidden="true" />
             <span>Settings</span>
           </button>
         )}
@@ -299,7 +300,7 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
             style={{ bottom: '30%' }}
           >
             <div className="flex items-start gap-3">
-              <AlertTriangle className="w-4 h-4 mt-0.5 text-amber-400 shrink-0" />
+              <AlertTriangle className="w-4 h-4 mt-0.5 text-amber-400 shrink-0" aria-hidden="true" />
               <div className="flex-1">
                 <p className="font-serif text-sm text-amber-200">A saved gladiator couldn&rsquo;t be read</p>
                 <p className="mt-1 text-[11px] text-neutral-300 leading-relaxed">
@@ -314,7 +315,7 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
                 onClick={() => setQuarantineNoticeDismissed(true)}
                 className="shrink-0 min-h-[48px] min-w-[48px] -m-3 flex items-center justify-center text-amber-700/80 hover:text-amber-300 cursor-pointer"
               >
-                <X className="w-4 h-4" />
+                <X className="w-4 h-4" aria-hidden="true" />
               </button>
             </div>
           </div>
