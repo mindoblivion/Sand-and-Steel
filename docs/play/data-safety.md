@@ -1,6 +1,6 @@
 # Sand & Steel — Data safety + declarations (DRAFT — Walter enters/confirms in Play Console)
 
-Code truth at origin/main ccbd9ba6 (Dec 8 2026): optional Firebase Auth
+Code truth rechecked against current `main` (`9b07f59c`, Dec 12 2026): optional Firebase Auth
 sign-in (email/password, Google, Facebook, Apple, Microsoft); saves in
 localStorage; Drive backup only on user tap into the player's own Google
 Drive; no analytics, no ads SDK, no IAP/Play Billing, no chat/UGC, no
@@ -66,3 +66,16 @@ analytics, encrypted in transit. No user ID is set and no save data is sent.
 Until the flag ships, collection is disabled in the manifest
 (`firebase_crashlytics_collection_enabled=false`) and these rows stay OUT
 of the form.
+
+## Current Google Play definitions — reviewed December 13, 2026
+
+Google's current Data safety help defines **collection** as transmitting data off the user's device. This includes data sent by libraries/SDKs, even to a third-party server; purely local processing is not collection. **Sharing** is a transfer to a third party, but the listed exceptions include service providers processing data for the developer and transfers caused by a specific user-initiated action that the user reasonably expects. See the official definitions: https://support.google.com/googleplay/android-developer/answer/10787469 (sections “Data collection” and “Data sharing”).
+
+Apply those definitions to the current implementation:
+
+- **Firebase Auth:** sign-in is optional and guest play remains available. The email address, display name, provider user ID and optional profile-photo URL are transmitted to Firebase for account management. Treat these as collected/optional unless the final Android build removes or disables sign-in. Firebase acts as the authentication service provider, so do not mark this as shared merely because Firebase processes it. The policy also says Firebase sees IP address and browser/device user-agent during sign-in; review the Firebase SDK's current Play disclosure for any IP-derived approximate-location or device-data rows before submitting.
+- **Google Drive backup:** the player must tap Backup; the app then reads/serializes its local save and uploads the backup to that player's own Drive. Because the app accesses the save and transmits it off-device, do **not** use the “direct upload without app access” example to claim that no data is collected. The user-initiated-action exception may mean the transfer is not “shared” for Data safety purposes, because the user explicitly requests the backup to their own account. The exact data type for an app-generated gameplay save (App activity → Other actions versus Files and docs) still needs owner review against the final payload; do not guess or submit the provisional answer.
+- **Crashlytics:** the Android manifest currently disables collection (`firebase_crashlytics_collection_enabled=false`). Keep Crash logs, Diagnostics and Device or other IDs out of the form unless a build with `VITE_CRASHLYTICS=1` is actually shipped; re-check the merged manifest and SDK inventory for the release candidate.
+- **Android sign-in scope:** the web Firebase popup/redirect flow is not expected to complete inside the installed Capacitor WebView. The owner still needs to decide whether the first Android release is guest-only or will include a supported native-auth path. Data safety must describe the shipped Android binary, not the web build or planned functionality.
+
+This section is a source-and-policy analysis, not a submitted declaration. Walter must confirm the final binary, exact Drive payload and Play Console answers before submission. Google explicitly places responsibility for complete and accurate declarations on the developer.
