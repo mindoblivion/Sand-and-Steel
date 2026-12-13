@@ -36,7 +36,7 @@ import * as THREE from 'three';
 import { applyDeadZone } from '../../utils/joystickDeadZone';
 import { useInteriorInput } from '../../hooks/useInteriorInput';
 import { getKeeper } from '../../data/keepers';
-import { ArenaProp, KeeperFigure } from './KeeperFigure';
+import { ArenaProp, BlenderProp, KeeperFigure } from './KeeperFigure';
 import { TRAINING_ACTIONS } from '../../data/training';
 import { isTrainingActionScheduled } from '../../utils/trainingSchedule';
 import { canDebitGold } from '../../utils/goldTransactions';
@@ -817,6 +817,10 @@ export function GladiatorAcademyInterior({
         <KeeperFigure keeperId="aulus_galerius_rufus" position={[10, 0, 2.0]} rotationY={-Math.PI / 2} />
         <ArenaProp propId="training_dummy" position={[3, 0, -3]} rotationY={Math.PI} />
         <ArenaProp propId="brazier_arena_lit" position={[-10.5, 0, -4]} />
+        {/* BLENDER-REFINE: legion banner by the brazier wall, shield
+            display at Rufus's end of the hall */}
+        <BlenderProp propId="blender_banner_stand" position={[-10.5, 0, 3]} rotationY={Math.PI / 2} />
+        <BlenderProp propId="blender_shield_display" position={[10.5, 0, -2.5]} rotationY={-Math.PI / 2} />
         <DrillLanes />
         <Mirror position={[-4, 1.4, -4.7]} />
         <Mirror position={[2, 1.4, -4.7]} />

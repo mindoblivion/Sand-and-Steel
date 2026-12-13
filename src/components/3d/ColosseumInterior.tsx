@@ -15,7 +15,7 @@ import {
 import { applyDeadZone } from '../../utils/joystickDeadZone';
 import { useInteriorInput } from '../../hooks/useInteriorInput';
 import { CanvasWebGLMonitor } from '../ui/CanvasWebGLMonitor';
-import { ArenaProp, KeeperFigure, Cc0Prop, KenneyProp } from './KeeperFigure';
+import { ArenaProp, BlenderProp, KeeperFigure, Cc0Prop, KenneyProp } from './KeeperFigure';
 import { WebGLContextErrorBoundary } from '../ui/WebGLContextErrorBoundary';
 import { WebGLReadyGuard } from '../ui/WebGLReadyGuard';
 
@@ -710,6 +710,11 @@ export const ColosseumInterior: React.FC<ColosseumInteriorProps> = ({ onExit, on
             {/* CC0-PACKS: KayKit pedestals flanking the gate approach */}
             <Cc0Prop propId="kaykit_column" position={[15.5, 0, 3.5]} />
             <Cc0Prop propId="kaykit_column" position={[15.5, 0, -7.5]} />
+            {/* BLENDER-REFINE: trophy cup between the gate pedestals,
+                legion banner stands flanking the approach */}
+            <BlenderProp propId="blender_trophy_cup" position={[15.5, 0, -2]} rotationY={Math.PI / 2} />
+            <BlenderProp propId="blender_banner_stand" position={[12, 0, 6]} rotationY={Math.PI / 2} />
+            <BlenderProp propId="blender_banner_stand" position={[12, 0, -10]} rotationY={Math.PI / 2} />
             <NigerNPC />
             <ColosseumPlayerRig
               onExitRef={onExitRef}

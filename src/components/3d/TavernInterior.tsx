@@ -6,7 +6,7 @@ import { applyDeadZone } from '../../utils/joystickDeadZone';
 import { useInteriorInput } from '../../hooks/useInteriorInput';
 import { ROMAN_SURFACE_PATHS, useRomanTexture } from '../../utils/romanSurfaces';
 import { ContactShadow, GlowHalo, InteriorVignette } from './interiorAtmosphere';
-import { KeeperFigure, Cc0Prop, KenneyProp } from './KeeperFigure';
+import { BlenderProp, KeeperFigure, Cc0Prop, KenneyProp } from './KeeperFigure';
 
 /* ------------------------------------------------------------------ */
 /* DOM-free tavern math (mirrors ForgeInterior — unit-testable).        */
@@ -900,6 +900,9 @@ export function TavernInterior({ onExit, onOpenServices, onRecordKeeperVisit }: 
         {/* CC0-PACKS: KayKit kegs by the counter corners */}
         <Cc0Prop propId="kaykit_keg" position={[-6.2, 0, -3.2]} rotationY={0.6} />
         <Cc0Prop propId="kaykit_keg" position={[6.2, 0, -3.2]} rotationY={-0.6} />
+        {/* BLENDER-REFINE: amphora clusters along the side walls */}
+        <BlenderProp propId="blender_amphora_cluster" position={[-6.2, 0, 0.5]} rotationY={0.4} />
+        <BlenderProp propId="blender_amphora_cluster" position={[6.2, 0, 0.5]} rotationY={-0.4} />
         <TavernPlayerRig
           onExitRef={onExitRef}
           keysRef={keysPressed}

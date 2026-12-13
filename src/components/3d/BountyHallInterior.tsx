@@ -4,7 +4,7 @@ import { Canvas, useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import { applyDeadZone } from '../../utils/joystickDeadZone';
 import { useInteriorInput } from '../../hooks/useInteriorInput';
-import { ArenaProp, KeeperFigure, Cc0Prop, KenneyProp } from './KeeperFigure';
+import { ArenaProp, BlenderProp, KeeperFigure, Cc0Prop, KenneyProp } from './KeeperFigure';
 
 /* ------------------------------------------------------------------ */
 /* DOM-free bounty hall math (mirrors ForgeInterior — unit-testable).   */
@@ -897,6 +897,8 @@ export function BountyHallInterior({ onExit, onOpenServices, onRecordKeeperVisit
         <Cc0Prop propId="kaykit_sword_shield" position={[-9.4, 2.6, -1.5]} rotationY={Math.PI / 2} />
         <Cc0Prop propId="kaykit_torch_lit" position={[-5.2, 0.55, 4.2]} />
         <Cc0Prop propId="kaykit_torch_lit" position={[-2, 0.55, 4.2]} />
+        {/* BLENDER-REFINE: original trophy cup on the memorial row */}
+        <BlenderProp propId="blender_trophy_cup" position={[-3.6, 0, 0.6]} rotationY={-Math.PI / 2} />
         <Torch position={[-8.5, 0, -5.8]} />
         <Torch position={[8.5, 0, -5.8]} />
         <ContractBoard position={[-5.5, 0, -5.9]} />
