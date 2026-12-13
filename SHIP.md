@@ -6,7 +6,17 @@
 
 **How it changes:** cutting or adding a line is a one-line edit plus a dated entry in the Amendment Log (§6). After the feature freeze (§4), the freeze rule governs. Lines marked **[DIRECTOR TO RATIFY]** are genuine judgment calls the drafting office has decided provisionally so the document is complete — they stand until the Director strikes or confirms them *in this file*. They are flagged, never hidden. **All six lines flagged at creation were confirmed by the Director on Oct 19 2026 and now read [RATIFIED — Director, Oct 19 2026]; the drafting rulings stand as written (Amendment Log, §6).**
 
-**Status key:** BUILT = merged and in the game · BUILDING = in a Base Code run now · DESIGNED = full ladder/design written, not yet built · QUEUED = commissioned on an asset bench.
+**Status key:** BUILT = merged and in the game · BUILDING = implementation in progress · DESIGNED = design written, not yet built · QUEUED = commissioned but not integrated.
+
+## Current release-scope amendment — Dec 13, 2026
+
+The October 19 broad v1.0 definition below is superseded for current release planning by the owner's November 14 Colosseum-only reset, recorded in `docs/COLOSSEUM_60_DAY_RESET.md` and reconciled against live main in `docs/STATE_OF_THE_GAME.md`.
+
+**Active release target:** an Android-first Colosseum gladiator career vertical slice. The release loop is character creation → Colosseum entry → complete duels and tournament milestones → rewards and essential preparation/upgrades → Rival Schools escalation and resolution → reliable results, progression and save/reload. Mobile controls, loading, accessibility, audio/presentation, performance, privacy, signing and Google Play acceptance remain part of release readiness.
+
+**Deferred from this release:** circus/chariot racing and further racing expansion; full living-city expansion and optional city activities; tavern/gambling and unrelated economy expansion; dynasty/inheritance; hidden luck/happiness systems; large-scale dismemberment/body simulation; broad engine migration or renderer rewrite. Existing city and chariot prototypes are preserved in the repository; deferral is not a direction to delete them. Do not treat the historical racing, keeper, city, shop or progression ladders below as current v1.0 launch blockers or use them to expand the release scope. Any change to this boundary requires a new dated owner decision.
+
+For current implementation status, acceptance evidence and release blockers, `docs/STATE_OF_THE_GAME.md` is authoritative. This amendment changes the active launch boundary; it does not erase the original October design history.
 
 ---
 
@@ -203,6 +213,7 @@ Sand & Steel v1.0 is the complete gladiator game the North Star describes: a fir
 | Oct 20 2026 | The Rudis endgame choice moves IN (from Wave C, §3): the campaign's closing beat per story-design.md §7.2 (both branches, choice on derived state only). Wave C's wider staging apparatus remains OUT. Director ruling on story-design Q1 under Walter's finishing directive (his countermand right, §4); the v1.0 ending (statue + Hall of Legends) is complete with or without the choice | story-design.md §13 Q1 + §14 Director's rulings |
 
 | Dec 8 2026 | §1/§2.9/§5 packaging amended TWA/Bubblewrap/assetlinks → Capacitor reality: Capacitor 8.6.0, targetSdk 36, `android-release.yml` workflow, 5 production + 5 rehearsal signing-secret names (Walter-only). Gate lines unchanged in force; only stale mechanism wording replaced | Repo reality since packaging landed (verified origin/main 379590b3, PRs #601–#603); ship-gate sweep Dec 8 2026 flagged §5 wording stale |
+| Dec 13 2026 | Active v1.0 launch boundary narrowed to the Android-first Colosseum career vertical slice; chariot racing expansion, broad city activities and other deferred systems are not release blockers. Historical October scope remains preserved below for context. | Owner's Nov 14 Colosseum-only reset (`docs/COLOSSEUM_60_DAY_RESET.md`) and Dec 12 current-main reconciliation (`docs/STATE_OF_THE_GAME.md`) supersede the older broad scope. |
 
 ---
 
