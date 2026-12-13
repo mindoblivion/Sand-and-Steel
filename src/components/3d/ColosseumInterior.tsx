@@ -15,7 +15,7 @@ import {
 import { applyDeadZone } from '../../utils/joystickDeadZone';
 import { useInteriorInput } from '../../hooks/useInteriorInput';
 import { CanvasWebGLMonitor } from '../ui/CanvasWebGLMonitor';
-import { ArenaProp, KeeperFigure, KenneyProp } from './KeeperFigure';
+import { ArenaProp, KeeperFigure, Cc0Prop, KenneyProp } from './KeeperFigure';
 import { WebGLContextErrorBoundary } from '../ui/WebGLContextErrorBoundary';
 import { WebGLReadyGuard } from '../ui/WebGLReadyGuard';
 
@@ -707,6 +707,9 @@ export const ColosseumInterior: React.FC<ColosseumInteriorProps> = ({ onExit, on
             <KenneyProp propId="kenney_urn_round" position={[15.5, 0, 6]} />
             <KenneyProp propId="kenney_urn_round" position={[15.5, 0, -10]} />
             <KenneyProp propId="kenney_obelisk" position={[12, 0, -2]} />
+            {/* CC0-PACKS: KayKit pedestals flanking the gate approach */}
+            <Cc0Prop propId="kaykit_column" position={[15.5, 0, 3.5]} />
+            <Cc0Prop propId="kaykit_column" position={[15.5, 0, -7.5]} />
             <NigerNPC />
             <ColosseumPlayerRig
               onExitRef={onExitRef}

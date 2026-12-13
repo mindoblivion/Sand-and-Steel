@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { useFrame } from '@react-three/fiber';
 import { SkeletonUtils } from 'three-stdlib';
 import { useGameGLTF } from '../../utils/gameGLTF';
-import { ARENA_PROP_MODELS, KENNEY_PROP_MODELS, keeperModelPath } from '../../data/meshWaveAssets';
+import { ARENA_PROP_MODELS, CC0_PROP_MODELS, KENNEY_PROP_MODELS, keeperModelPath } from '../../data/meshWaveAssets';
 
 /**
  * MESH-WIRING — rigged keeper figures + arena props from the Dec 11 mesh
@@ -85,6 +85,27 @@ export const KenneyProp: React.FC<{
   scale?: number;
 }> = ({ propId, position, rotationY, scale }) => {
   const model = KENNEY_PROP_MODELS.find((m) => m.id === propId);
+  if (!model) return null;
+  return (
+    <Suspense fallback={null}>
+      <AnimatedGLB
+        path={model.path}
+        position={position}
+        rotationY={rotationY}
+        scale={scale ?? model.defaultScale}
+      />
+    </Suspense>
+  );
+};
+
+/** A CC0-pack prop by registry id (KayKit; registry default metre scale). */
+export const Cc0Prop: React.FC<{
+  propId: string;
+  position: [number, number, number];
+  rotationY?: number;
+  scale?: number;
+}> = ({ propId, position, rotationY, scale }) => {
+  const model = CC0_PROP_MODELS.find((m) => m.id === propId);
   if (!model) return null;
   return (
     <Suspense fallback={null}>
