@@ -927,6 +927,50 @@
       "sourceSha256": "00191bb9766b4b9036592a222d284767958aaa087472c8e919a5e4a24c2136b3",
       "outputSha256": "00191bb9766b4b9036592a222d284767958aaa087472c8e919a5e4a24c2136b3",
       "outputBytes": 21784
+    },
+    {
+      "path": "public/models/cc0/prp_kaykit_column.glb",
+      "class": "static-tail",
+      "slice": "cc0-packs",
+      "texture": null,
+      "meshoptLevel": "high",
+      "sourceBytes": 4436,
+      "sourceSha256": "bb517331b7747f9ba191ecf7c05b39a8f59f2b8444c58d0f3d32fbf5103ab35d",
+      "outputSha256": "bb517331b7747f9ba191ecf7c05b39a8f59f2b8444c58d0f3d32fbf5103ab35d",
+      "outputBytes": 4436
+    },
+    {
+      "path": "public/models/cc0/prp_kaykit_keg.glb",
+      "class": "static-tail",
+      "slice": "cc0-packs",
+      "texture": null,
+      "meshoptLevel": "high",
+      "sourceBytes": 15452,
+      "sourceSha256": "683a94ec63562a7342ceb5edd7b00f823414b2adaa2a4b73155f94b6bb5f09fa",
+      "outputSha256": "683a94ec63562a7342ceb5edd7b00f823414b2adaa2a4b73155f94b6bb5f09fa",
+      "outputBytes": 15452
+    },
+    {
+      "path": "public/models/cc0/prp_kaykit_sword_shield.glb",
+      "class": "static-tail",
+      "slice": "cc0-packs",
+      "texture": null,
+      "meshoptLevel": "high",
+      "sourceBytes": 13048,
+      "sourceSha256": "286911a5433c8f18e804729a8d5613890d53fe2aaf706e6b3f91112f0920e9bd",
+      "outputSha256": "286911a5433c8f18e804729a8d5613890d53fe2aaf706e6b3f91112f0920e9bd",
+      "outputBytes": 13048
+    },
+    {
+      "path": "public/models/cc0/prp_kaykit_torch_lit.glb",
+      "class": "static-tail",
+      "slice": "cc0-packs",
+      "texture": null,
+      "meshoptLevel": "high",
+      "sourceBytes": 7332,
+      "sourceSha256": "7ee7e48b10111924b0fbff6b9ceef9238a992fa172770b925e0773369a977a01",
+      "outputSha256": "7ee7e48b10111924b0fbff6b9ceef9238a992fa172770b925e0773369a977a01",
+      "outputBytes": 7332
     }
   ]
 }
