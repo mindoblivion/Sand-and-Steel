@@ -49,6 +49,14 @@
  * +~180KB headroom: public 33,300,000 / GLBs 19,050,000 / models
  * 17,900,000. Horse tiers NOT shipped (pale-coat defect, +8.78MB raw).
  *
+ * BLENDER-REFINE (Dec 13 2026): 4 original Blender hero props
+ * (trophy cup, shield display, banner stand, amphora cluster;
+ * 53,348 bytes, meshopt, no textures) wired into six interiors.
+ * Headroom before the set was 29,240 public / 35,328 GLB / 51,832
+ * models, so all three pins rise deliberately to measured + ~16 KB:
+ * public 33,340,000 (measured 33,324,108) / GLBs 19,085,000
+ * (measured 19,068,020) / models 17,920,000 (measured 17,901,516).
+ *
  * Run with: bun test src/utils/assetPayload.test.ts
  */
 // @ts-ignore — bun:test is available at runtime via bun test
@@ -108,15 +116,15 @@ describe('COMPRESSION-1B shipping payload pins', () => {
 
   test('shipping GLBs stay within the 1B pin', () => {
     expect(payload.glbCount).toBeGreaterThan(0);
-    expect(payload.glbBytes).toBeLessThanOrEqual(19_050_000);
+    expect(payload.glbBytes).toBeLessThanOrEqual(19_085_000);
   });
 
   test('shipping public/ stays within the 1B pin', () => {
-    expect(payload.publicBytes).toBeLessThanOrEqual(33_300_000);
+    expect(payload.publicBytes).toBeLessThanOrEqual(33_340_000);
   });
 
   test('public/models/ stays within the 1B pin', () => {
-    expect(payload.modelsBytes).toBeLessThanOrEqual(17_900_000);
+    expect(payload.modelsBytes).toBeLessThanOrEqual(17_920_000);
   });
 
   // MUSIC-OPUS: music was the largest non-GLB payload (11,404,407 bytes).

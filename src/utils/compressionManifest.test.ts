@@ -87,7 +87,7 @@ describe('COMPRESSION-1A-1 — manifest fence', () => {
     for (const entry of manifest.assets) {
       expect(entry.meshoptLevel, entry.path).toBe('high');
       expect(entry.sourceSha256, entry.path).toMatch(/^[0-9a-f]{64}$/);
-      expect(['1a', '1b', 'kaykit-1', 'mesh-wave-1', 'kenney-cc0', 'cc0-packs'], entry.path).toContain(entry.slice);
+      expect(['1a', '1b', 'kaykit-1', 'mesh-wave-1', 'kenney-cc0', 'cc0-packs', 'blender-refine'], entry.path).toContain(entry.slice);
     }
     expect(manifest.assets.filter((a) => a.slice === '1a')).toHaveLength(10);
     // Mesh-wave (Dec 11 2026): 23 keeper figures + 5 arena props, meshopt high.
@@ -96,6 +96,8 @@ describe('COMPRESSION-1A-1 — manifest fence', () => {
     expect(manifest.assets.filter((a) => a.slice === 'kenney-cc0')).toHaveLength(7);
     // CC0 packs (Dec 13 2026): 4 KayKit Dungeon Remastered props, meshopt high.
     expect(manifest.assets.filter((a) => a.slice === 'cc0-packs')).toHaveLength(4);
+    // Blender-refine (Dec 13 2026): 4 original hero props, meshopt high.
+    expect(manifest.assets.filter((a) => a.slice === 'blender-refine')).toHaveLength(4);
   });
 
   test('no Draco-default or in-place script survives; package scripts repointed', () => {
