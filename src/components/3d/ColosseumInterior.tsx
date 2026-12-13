@@ -15,7 +15,7 @@ import {
 import { applyDeadZone } from '../../utils/joystickDeadZone';
 import { useInteriorInput } from '../../hooks/useInteriorInput';
 import { CanvasWebGLMonitor } from '../ui/CanvasWebGLMonitor';
-import { ArenaProp, KeeperFigure } from './KeeperFigure';
+import { ArenaProp, KeeperFigure, KenneyProp } from './KeeperFigure';
 import { WebGLContextErrorBoundary } from '../ui/WebGLContextErrorBoundary';
 import { WebGLReadyGuard } from '../ui/WebGLReadyGuard';
 
@@ -700,6 +700,13 @@ export const ColosseumInterior: React.FC<ColosseumInteriorProps> = ({ onExit, on
             <ArenaProp propId="brazier_arena_lit" position={[14, 0, -7.5]} />
             <ArenaProp propId="laurel_wreath_stand" position={[18, 0, -2.8]} rotationY={-Math.PI / 2} />
             <ArenaProp propId="chariot_wheel_spare" position={[18, 0, 2.8]} rotationY={-Math.PI / 2} />
+            {/* KENNEY-CC0: red wall banners + memorial urns flanking the gate
+                approach, obelisk marking the turn (registry: meshWaveAssets) */}
+            <KenneyProp propId="kenney_banner_red" position={[18, 1.8, 6.5]} rotationY={-Math.PI / 2} />
+            <KenneyProp propId="kenney_banner_red" position={[18, 1.8, -10.5]} rotationY={-Math.PI / 2} />
+            <KenneyProp propId="kenney_urn_round" position={[15.5, 0, 6]} />
+            <KenneyProp propId="kenney_urn_round" position={[15.5, 0, -10]} />
+            <KenneyProp propId="kenney_obelisk" position={[12, 0, -2]} />
             <NigerNPC />
             <ColosseumPlayerRig
               onExitRef={onExitRef}

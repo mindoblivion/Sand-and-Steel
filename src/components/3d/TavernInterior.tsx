@@ -6,7 +6,7 @@ import { applyDeadZone } from '../../utils/joystickDeadZone';
 import { useInteriorInput } from '../../hooks/useInteriorInput';
 import { ROMAN_SURFACE_PATHS, useRomanTexture } from '../../utils/romanSurfaces';
 import { ContactShadow, GlowHalo, InteriorVignette } from './interiorAtmosphere';
-import { KeeperFigure } from './KeeperFigure';
+import { KeeperFigure, KenneyProp } from './KeeperFigure';
 
 /* ------------------------------------------------------------------ */
 /* DOM-free tavern math (mirrors ForgeInterior — unit-testable).        */
@@ -891,6 +891,12 @@ export function TavernInterior({ onExit, onOpenServices, onRecordKeeperVisit }: 
         <KeeperFigure keeperId="chloe_server" position={[-2.6, 0, 1.2]} rotationY={Math.PI * 0.85} />
         <KeeperFigure keeperId="flavia_server" position={[2.6, 0, 0.4]} rotationY={Math.PI * 1.1} />
         <KeeperFigure keeperId="myrrha_server" position={[3.6, 0, -2.6]} rotationY={Math.PI} />
+        {/* KENNEY-CC0: lantern posts flanking the counter, potted greenery
+            by the door corners */}
+        <KenneyProp propId="kenney_lantern_post" position={[-5.5, 0, -5.5]} />
+        <KenneyProp propId="kenney_lantern_post" position={[5.5, 0, -5.5]} />
+        <KenneyProp propId="kenney_bush" position={[-6, 0, 4]} />
+        <KenneyProp propId="kenney_bush" position={[6, 0, 4]} />
         <TavernPlayerRig
           onExitRef={onExitRef}
           keysRef={keysPressed}
