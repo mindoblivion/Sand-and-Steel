@@ -181,3 +181,20 @@ voluntarily in-game (`src/data/credits.ts`) and `public/CREDITS.md`.
 | torch_lit (prp_kaykit_torch_lit.glb, 7,332 B) | KayKit Dungeon Remastered 1.0 torch_lit | CC0 | Optional; credited voluntarily | BountyHallInterior altar torches x2 |
 | keg (prp_kaykit_keg.glb, 15,452 B) | KayKit Dungeon Remastered 1.0 keg | CC0 | Optional; credited voluntarily | TavernInterior counter kegs x2 |
 | sword_shield (prp_kaykit_sword_shield.glb, 13,048 B) | KayKit Dungeon Remastered 1.0 sword_shield | CC0 | Optional; credited voluntarily | BountyHallInterior west-wall trophy |
+
+## BLENDER-REFINE (Dec 13 2026)
+
+4 original hero props modelled in Blender 5.2.3 (procedural geometry,
+flat Principled materials, no textures; registry
+`src/data/meshWaveAssets.ts` BLENDER_PROP_MODELS, component
+`BlenderProp`). Original work created for Sand & Steel; no external
+assets, no attribution required. Meshopt-optimized (53,348 bytes
+total); payload pins raised deliberately for the set
+(`src/utils/assetPayload.test.ts`).
+
+| Piece | Source | License | Attribution / NOTICE | Where used |
+|---|---|---|---|---|
+| trophy cup on marble pedestal (prp_blender_trophy_cup.glb, 11,528 B, 808 tris) | Original Blender model | Original work | — | Bounty Hall memorial row + Colosseum gate approach |
+| bronze shield + crossed gladii stand (prp_blender_shield_display.glb, 14,856 B, 1,072 tris) | Original Blender model | Original work | — | Forge racks wall + Gladiator Academy |
+| legion banner stand (prp_blender_banner_stand.glb, 11,664 B, 818 tris) | Original Blender model | Original work | — | Colosseum gate approach x2 + Gladiator Academy |
+| terracotta amphora cluster (prp_blender_amphora_cluster.glb, 15,300 B, 1,476 tris) | Original Blender model | Original work | — | Tavern side walls x2 + Bathhouse pool end |
