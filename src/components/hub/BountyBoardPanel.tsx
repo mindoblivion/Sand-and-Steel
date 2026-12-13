@@ -208,7 +208,7 @@ export const BountyBoardPanel: React.FC<BountyBoardPanelProps> = ({
         </p>
       )}
 
-      <div className="mt-3 flex flex-col gap-2 max-h-[54vh] overflow-y-auto pr-1">
+      <div className="mt-3 flex flex-col gap-2 max-h-[54dvh] overflow-y-auto pr-1">
         {board.rungs.map((entry) => (
           <div
             key={entry.rung.opponentId}

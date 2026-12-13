@@ -293,7 +293,7 @@ export const GoogleDriveSyncModal: React.FC<GoogleDriveSyncModalProps> = ({
 
   return (
     <div className="fixed inset-0 bg-neutral-950/85 backdrop-blur-md z-50 flex items-center justify-center p-4">
-      <div role="dialog" aria-modal="true" aria-label="Google Drive Cloud Saves" className="bg-neutral-900 border-2 border-amber-500/80 rounded-3xl p-6 sm:p-8 max-w-lg w-full shadow-2xl animate-fadeIn text-amber-100 flex flex-col max-h-[90vh] overflow-y-auto">
+      <div role="dialog" aria-modal="true" aria-label="Google Drive Cloud Saves" className="bg-neutral-900 border-2 border-amber-500/80 rounded-3xl p-6 sm:p-8 max-w-lg w-full shadow-2xl animate-fadeIn text-amber-100 flex flex-col max-h-[90dvh] overflow-y-auto">
         {/* MODAL HEADER */}
         <div className="flex justify-between items-center mb-5">
           <div className="flex items-center gap-2.5">

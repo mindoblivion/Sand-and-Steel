@@ -35,7 +35,7 @@ export const LegendStopPanel: React.FC<LegendStopPanelProps> = ({
       data-legend-stop={stop.id}
       data-legend-stop-kind={kind}
       data-legend-fragment={fragment?.id ?? 'none'}
-      className="absolute top-24 left-1/2 -translate-x-1/2 z-30 pointer-events-auto max-w-sm sm:max-w-md w-[90%] max-h-[70vh] overflow-y-auto bg-neutral-950/95 border-2 border-amber-500/80 p-4 rounded-2xl backdrop-blur-md shadow-[0_0_30px_rgba(245,158,11,0.4)] animate-fadeIn"
+      className="absolute top-24 left-1/2 -translate-x-1/2 z-30 pointer-events-auto max-w-sm sm:max-w-md w-[90%] max-h-[70dvh] overflow-y-auto bg-neutral-950/95 border-2 border-amber-500/80 p-4 rounded-2xl backdrop-blur-md shadow-[0_0_30px_rgba(245,158,11,0.4)] animate-fadeIn"
     >
       <div className="mb-3">
         <KeeperPlate keeper={keeper} line={keeper.repeatLines[0] ?? keeper.firstVisitLine} />
