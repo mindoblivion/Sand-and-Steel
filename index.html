@@ -48,6 +48,33 @@
         background-repeat: no-repeat;
       }
 
+      /*
+        Portrait phones: `cover` on the 1672x941 landscape art shows only the
+        central ~26% of its width at 390x844, cropping the baked SAND & STEEL
+        logo to "SAND / STEEL" with its outer letters cut. There is no
+        orientation lock in the Android manifest, so portrait is a real title
+        layout. Scale the art to 170% of the viewport width instead: the logo
+        (~36% of the art's width) then spans ~61% of the screen and stays
+        whole, the arena band sits in the upper half, and the gradient fades
+        its floor into the same near-black the controls already sit on.
+        Same files, same shared rule — boot shell and title stay in step.
+      */
+      @media (orientation: portrait) {
+        .title-backdrop {
+          background-image:
+            linear-gradient(to bottom, rgba(12, 10, 9, 0) 42%, #0c0a09 58%),
+            url(/title_screen.png);
+          background-image:
+            linear-gradient(to bottom, rgba(12, 10, 9, 0) 42%, #0c0a09 58%),
+            image-set(
+              url(/title_screen.webp) type("image/webp"),
+              url(/title_screen.png) type("image/png")
+            );
+          background-size: 100% 100%, 170% auto;
+          background-position: center, center 12%;
+        }
+      }
+
       .colosseum-loading-backdrop {
         background-color: #0c0a09;
         background-image: url(/colosseum_loading.png);
