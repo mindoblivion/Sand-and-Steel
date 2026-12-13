@@ -141,19 +141,26 @@ in-game (`src/data/credits.ts`) and in `public/CREDITS.md`.
 | Cinzel 600/800/900 (latin + latin-ext WOFF2, 6 files) | Fontsource 5.3.1, cdn.jsdelivr.net/fontsource/fonts/cinzel@5.3.1/ (upstream github.com/NDISCOVER/Cinzel via google/fonts v26) | OFL-1.1 | Copyright 2020 The Cinzel Project Authors; OFL text ships at `public/fonts/OFL-cinzel.txt` | Display face: headings/.font-serif (`src/index.css`), offline page stack |
 | Rajdhani 500/600/700 (latin + latin-ext WOFF2, 6 files) | Fontsource 5.3.1, cdn.jsdelivr.net/fontsource/fonts/rajdhani@5.3.1/ (upstream Indian Type Foundry via google/fonts v17) | OFL-1.1 | Copyright (c) 2014 Indian Type Foundry; OFL text ships at `public/fonts/OFL-rajdhani.txt` (from google/fonts ofl/rajdhani/OFL.txt) | Body/UI face (`src/index.css`), boot-shell label (`index.html`) |
 
-## TITLE ART (ledgered Dec 13, 2026 — provenance still to vouch)
+## CC0-PACKS (Dec 13 2026)
 
-The title backdrop shipped with no ledger row; this records it honestly
-instead of leaving it invisible to the pre-listing audit. No creator,
-source, or license for the painting is recorded anywhere in the repo
-(searched Dec 13, 2026: only `index.html` and `src/utils/startupAssets.ts`
-name the files), and the PNG carries no embedded metadata. **Walter to
-vouch for its origin** (own/generated work, or the license it was obtained
-under) before a commercial listing; until then treat it as unverified,
-not cleared. The portrait layout reuses these exact files (CSS scaling
-only, `index.html` `@media (orientation: portrait)`) — no derivative
-image was created.
+4 curated KayKit Dungeon Remastered 1.0 props wired into interiors
+(registry `src/data/meshWaveAssets.ts` CC0_PROP_MODELS, component
+`Cc0Prop`). Downloaded Dec 13 2026 from the official
+KayKit-Game-Assets GitHub repo
+(github.com/KayKit-Game-Assets/KayKit-Dungeon-Remastered-1.0, main
+tarball 6,312,130 B, sha256
+`8e92aa460f5be4252dff0cf030f92846ab74b875ce4756076ecce75b5d0c9bee`);
+CC0 verified in the pack `LICENSE.txt` ("License: (Creative Commons
+Zero, CC0) ... free to use in personal, educational and commercial
+projects") and README. Paid EXTRA/SOURCE tiers not taken. Meshopt-
+optimized with the gradient atlas embedded as 128px WebP
+(EXT_texture_webp); 40,268 bytes total, inside the assetPayload pins
+after KENNEY-CC0 (no pin raise). Attribution not required; credited
+voluntarily in-game (`src/data/credits.ts`) and `public/CREDITS.md`.
 
 | Piece | Source | License | Attribution / NOTICE | Where used |
 |---|---|---|---|---|
-| Title backdrop painting, 1672×941 (`title_screen.png` 2,583,683 B, sha256 `fdd319b5…dcf417`; `title_screen.webp` 285,498 B, sha256 `4eba9871…0c922`) | In-repo since before this ledger row; creator/source unrecorded | **Unverified — owner to vouch** | — | Boot shell + title screen backdrop (`.title-backdrop`, `index.html`); registered in `src/utils/startupAssets.ts` |
+| column (prp_kaykit_column.glb, 4,436 B) | KayKit Dungeon Remastered 1.0 column | CC0 | Optional; credited voluntarily | ColosseumInterior gate pedestals x2 |
+| torch_lit (prp_kaykit_torch_lit.glb, 7,332 B) | KayKit Dungeon Remastered 1.0 torch_lit | CC0 | Optional; credited voluntarily | BountyHallInterior altar torches x2 |
+| keg (prp_kaykit_keg.glb, 15,452 B) | KayKit Dungeon Remastered 1.0 keg | CC0 | Optional; credited voluntarily | TavernInterior counter kegs x2 |
+| sword_shield (prp_kaykit_sword_shield.glb, 13,048 B) | KayKit Dungeon Remastered 1.0 sword_shield | CC0 | Optional; credited voluntarily | BountyHallInterior west-wall trophy |
