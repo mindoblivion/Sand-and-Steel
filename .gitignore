@@ -17,3 +17,8 @@ pnpm-lock.yaml
 
 # Terminal dumps pasted into a Codespace session
 codespace-diagnostics.txt
+
+# Local environment files may contain secrets; keep the safe template tracked.
+.env
+.env.*
+!.env.example
