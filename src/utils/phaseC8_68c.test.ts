@@ -767,10 +767,12 @@ describe('C-8.68C §F — scope: numbers only, dev only, nothing moved', () => {
     // KAYKIT-2/3 added kaykit_donor.glb (CC0 animation donor, no racing/horse asset).
     // Mesh-wave (Dec 11 2026) added keepers/ (23 keeper figures) + props/ (5 arena props); horses NOT wired (pale-coat defect).
     // KENNEY-CC0 (Dec 13 2026) added kenney/ (7 interior props, no racing/horse asset).
+    // CC0-PACKS (Dec 13 2026) added cc0/ (4 KayKit interior props, no racing/horse asset).
     expect(readdirSync(repo('public/models')).sort()).toEqual([
       'amazonian.glb',
       'arena_roman.glb',
       'aurelius_champion.glb',
+      'cc0',
       'civilian.glb',
       'dimachaerus.glb',
       'kaykit_donor.glb',
