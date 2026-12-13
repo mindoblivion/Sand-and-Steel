@@ -971,6 +971,50 @@
       "sourceSha256": "7ee7e48b10111924b0fbff6b9ceef9238a992fa172770b925e0773369a977a01",
       "outputSha256": "7ee7e48b10111924b0fbff6b9ceef9238a992fa172770b925e0773369a977a01",
       "outputBytes": 7332
+    },
+    {
+      "path": "public/models/props/prp_blender_amphora_cluster.glb",
+      "class": "static-tail",
+      "slice": "blender-refine",
+      "texture": null,
+      "meshoptLevel": "high",
+      "sourceBytes": 15300,
+      "sourceSha256": "e1d6bf8b2e57fe868c746b38b227691fafaf7ef8ee4fccde2c6bdec3183f4428",
+      "outputSha256": "e1d6bf8b2e57fe868c746b38b227691fafaf7ef8ee4fccde2c6bdec3183f4428",
+      "outputBytes": 15300
+    },
+    {
+      "path": "public/models/props/prp_blender_banner_stand.glb",
+      "class": "static-tail",
+      "slice": "blender-refine",
+      "texture": null,
+      "meshoptLevel": "high",
+      "sourceBytes": 11664,
+      "sourceSha256": "ab120ada68a4734397cd547f903acc751ea555492eca0528b58ece28a87feaa3",
+      "outputSha256": "ab120ada68a4734397cd547f903acc751ea555492eca0528b58ece28a87feaa3",
+      "outputBytes": 11664
+    },
+    {
+      "path": "public/models/props/prp_blender_shield_display.glb",
+      "class": "static-tail",
+      "slice": "blender-refine",
+      "texture": null,
+      "meshoptLevel": "high",
+      "sourceBytes": 14856,
+      "sourceSha256": "d42e9725364f2e5f3deb138206bac06ee10561fe09cc1c7a179a3f0a829a9778",
+      "outputSha256": "d42e9725364f2e5f3deb138206bac06ee10561fe09cc1c7a179a3f0a829a9778",
+      "outputBytes": 14856
+    },
+    {
+      "path": "public/models/props/prp_blender_trophy_cup.glb",
+      "class": "static-tail",
+      "slice": "blender-refine",
+      "texture": null,
+      "meshoptLevel": "high",
+      "sourceBytes": 11528,
+      "sourceSha256": "c0ae6d2637f7d3bcf5848ff9f7049cee2ba54926117c83b71e4c6c7d163752d0",
+      "outputSha256": "c0ae6d2637f7d3bcf5848ff9f7049cee2ba54926117c83b71e4c6c7d163752d0",
+      "outputBytes": 11528
     }
   ]
 }
