@@ -13,6 +13,31 @@ tools are recorded separately and must never appear in `dist/` or the AAB.
 | @capacitor-firebase/crashlytics 8.7.0 (Capawesome) | npm | Apache-2.0 | Apache-2.0 license retained here | Runtime (native Android only, gated off by default): `src/services/crashReporting.ts` |
 | com.google.firebase:firebase-crashlytics 20.0.3 + crashlytics-gradle 2.9.9 | Google Maven (plugin default) | Apache-2.0 (Google APIs ToS for the service) | — | Native Android crash reporting; free Firebase tier, no card |
 
+## KENNEY-CC0 (Dec 13 2026)
+
+7 curated Kenney props wired into interiors (registry
+`src/data/meshWaveAssets.ts` KENNEY_PROP_MODELS, component `KenneyProp`).
+Downloaded from the official pack pages via kenney.nl signed download
+links; CC0 verified in each zip's `License.txt` ("License: (Creative
+Commons Zero, CC0) ... personal, educational, and commercial purposes")
+and on each pack page. Attribution not required; credited voluntarily
+in-game (`src/data/credits.ts`) and `public/CREDITS.md`. Raw Kenney GLBs
+reference an external `Textures/colormap.png`; shipped files are
+meshopt-optimized with the colormap embedded (self-contained, decoder
+contract: useGameGLTF). Total 111,020 bytes — inside the assetPayload
+pins, no pin raise. Archive SHA-256s are recorded in the staging ledger
+(`~/workspace/assets-cc0/LEDGER.md`).
+
+| Piece | Source | License | Attribution / NOTICE | Where used |
+|---|---|---|---|---|
+| banner (prp_kenney_banner_red.glb, 20,244 B) | kenney.nl/assets/mini-dungeon (Mini Dungeon 2.0) | CC0 | Optional; credited voluntarily | Colosseum + Bounty Hall wall banners |
+| lantern (prp_kenney_lantern_post.glb, 20,720 B) | kenney.nl/assets/fantasy-town-kit (Fantasy Town Kit 2.0) | CC0 | Optional; credited voluntarily | Tavern + Bathhouse lantern posts |
+| urn-round (prp_kenney_urn_round.glb, 21,784 B) | kenney.nl/assets/graveyard-kit (Graveyard Kit 5.0) | CC0 | Optional; credited voluntarily | Colosseum memorial urns |
+| detail-chalice (prp_kenney_chalice.glb, 20,420 B) | kenney.nl/assets/graveyard-kit (Graveyard Kit 5.0) | CC0 | Optional; credited voluntarily | Bounty Hall trophy chalice |
+| altar-stone (prp_kenney_altar_stone.glb, 20,744 B) | kenney.nl/assets/graveyard-kit (Graveyard Kit 5.0) | CC0 | Optional; credited voluntarily | Bounty Hall memorial altar |
+| statue_obelisk (prp_kenney_obelisk.glb, 3,464 B) | kenney.nl/assets/nature-kit (Nature Kit 2.1) | CC0 | Optional; credited voluntarily | Colosseum + Bathhouse obelisk |
+| plant_bushDetailed (prp_kenney_bush.glb, 3,644 B) | kenney.nl/assets/nature-kit (Nature Kit 2.1) | CC0 | Optional; credited voluntarily | Tavern + Bathhouse shrubs |
+
 ## KAYKIT-1 (Dec 8 2026)
 
 | Piece | Source | License | Attribution / NOTICE | Where used |
@@ -115,20 +140,3 @@ in-game (`src/data/credits.ts`) and in `public/CREDITS.md`.
 |---|---|---|---|---|
 | Cinzel 600/800/900 (latin + latin-ext WOFF2, 6 files) | Fontsource 5.3.1, cdn.jsdelivr.net/fontsource/fonts/cinzel@5.3.1/ (upstream github.com/NDISCOVER/Cinzel via google/fonts v26) | OFL-1.1 | Copyright 2020 The Cinzel Project Authors; OFL text ships at `public/fonts/OFL-cinzel.txt` | Display face: headings/.font-serif (`src/index.css`), offline page stack |
 | Rajdhani 500/600/700 (latin + latin-ext WOFF2, 6 files) | Fontsource 5.3.1, cdn.jsdelivr.net/fontsource/fonts/rajdhani@5.3.1/ (upstream Indian Type Foundry via google/fonts v17) | OFL-1.1 | Copyright (c) 2014 Indian Type Foundry; OFL text ships at `public/fonts/OFL-rajdhani.txt` (from google/fonts ofl/rajdhani/OFL.txt) | Body/UI face (`src/index.css`), boot-shell label (`index.html`) |
-
-## TITLE ART (ledgered Dec 13, 2026 — provenance still to vouch)
-
-The title backdrop shipped with no ledger row; this records it honestly
-instead of leaving it invisible to the pre-listing audit. No creator,
-source, or license for the painting is recorded anywhere in the repo
-(searched Dec 13, 2026: only `index.html` and `src/utils/startupAssets.ts`
-name the files), and the PNG carries no embedded metadata. **Walter to
-vouch for its origin** (own/generated work, or the license it was obtained
-under) before a commercial listing; until then treat it as unverified,
-not cleared. The portrait layout reuses these exact files (CSS scaling
-only, `index.html` `@media (orientation: portrait)`) — no derivative
-image was created.
-
-| Piece | Source | License | Attribution / NOTICE | Where used |
-|---|---|---|---|---|
-| Title backdrop painting, 1672×941 (`title_screen.png` 2,583,683 B, sha256 `fdd319b5…dcf417`; `title_screen.webp` 285,498 B, sha256 `4eba9871…0c922`) | In-repo since before this ledger row; creator/source unrecorded | **Unverified — owner to vouch** | — | Boot shell + title screen backdrop (`.title-backdrop`, `index.html`); registered in `src/utils/startupAssets.ts` |
