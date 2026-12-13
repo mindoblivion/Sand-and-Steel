@@ -34,6 +34,9 @@ KayKit character animations by Kay Lousberg (www.kaylousberg.com),
 released under CC0.
 Interior props (banners, lantern posts, urns, chalice, altar, obelisk,
 shrubs) by Kenney (www.kenney.nl), released under CC0.
+Interior props (pedestals, torches, kegs, sword-and-shield trophy) from
+KayKit Dungeon Remastered by Kay Lousberg (www.kaylousberg.com),
+released under CC0.
 
 ## Fonts (SIL OFL-1.1)
 
