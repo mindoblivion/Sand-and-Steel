@@ -32,6 +32,8 @@ Roman surface textures (stone, marble, cobblestone, sand) from Poly Haven
 (polyhaven.com), released under CC0.
 KayKit character animations by Kay Lousberg (www.kaylousberg.com),
 released under CC0.
+Interior props (banners, lantern posts, urns, chalice, altar, obelisk,
+shrubs) by Kenney (www.kenney.nl), released under CC0.
 
 ## Fonts (SIL OFL-1.1)
 
