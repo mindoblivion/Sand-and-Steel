@@ -1,8 +1,6 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# Sand & Steel
 
-# Run and deploy your AI Studio app
+Android-first gladiator career game (React 19, Vite 6, Three.js, Capacitor 8).
 
 ## Project state — read this first
 
@@ -12,18 +10,23 @@ Before every AI coding session, read `docs/STATE_OF_THE_GAME.md` and its linked 
 
 ---
 
+## Run locally
 
-This contains everything you need to run your app locally.
-
-View your app in AI Studio: https://ai.studio/apps/239f31e2-b3a7-4dd5-9f49-51afe4e8a00e
-
-## Run Locally
-
-**Prerequisites:**  Node.js
-
+**Prerequisites:** Bun (tests and CI use it) and Node.js.
 
 1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+   `bun install`
+2. Run the app:
+   `bun run dev`
+3. Verify before handing off:
+   `bun run lint` (TypeScript) and `bun test` (full battery; `bun run test:fast` skips the slow harness files)
+4. Production build:
+   `bun run build`
+
+No API key is required to run the game locally; no shipped code reads an
+`.env.local` secret. Optional dev-only diagnostics flags (`VITE_DEV_*`) are
+read only in Vite dev builds.
+
+The original AI Studio project is at
+https://ai.studio/apps/239f31e2-b3a7-4dd5-9f49-51afe4e8a00e — GitHub `main`
+is the source of truth; verify its live SHA before building.
