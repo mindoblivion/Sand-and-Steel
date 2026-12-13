@@ -9,9 +9,9 @@ import {
 } from '../../data/privacyPolicy';
 
 /**
- * Developer: the address a deletion request is sent to.  It is the SAME placeholder
- * the privacy policy carries (`src/data/privacyPolicy.ts`) — set BOTH to the real
- * address before publishing, because this is the address a store listing points at.
+ * The address a deletion request is sent to.  It is the confirmed published
+ * contact the privacy policy carries (`src/data/privacyPolicy.ts`), so the
+ * deletion page, the in-app policy and the hosted policy cannot drift apart.
  */
 export const DELETION_REQUEST_EMAIL = CONTACT_EMAIL;
 
