@@ -850,6 +850,83 @@
       "sourceSha256": "d7f056f201510a32a06181b3fe1b4684bb0a36d70ff4583df91569f4b23327fd",
       "outputSha256": "b0461b96c04191a3d9bc5cab2268f6a3d77255220c16b4fca588501d26e39567",
       "outputBytes": 34656
+    },
+    {
+      "path": "public/models/kenney/prp_kenney_altar_stone.glb",
+      "class": "static-tail",
+      "slice": "kenney-cc0",
+      "texture": null,
+      "meshoptLevel": "high",
+      "sourceBytes": 20744,
+      "sourceSha256": "ba1e3c236df64c097d2733524289965e11ce2b8bccbe54e0908e5937c555f2ad",
+      "outputSha256": "ba1e3c236df64c097d2733524289965e11ce2b8bccbe54e0908e5937c555f2ad",
+      "outputBytes": 20744
+    },
+    {
+      "path": "public/models/kenney/prp_kenney_banner_red.glb",
+      "class": "static-tail",
+      "slice": "kenney-cc0",
+      "texture": null,
+      "meshoptLevel": "high",
+      "sourceBytes": 20244,
+      "sourceSha256": "b86c5aef4224aeb0205120a61f39ae0d78e965acca16f90d40b4e995efa1188b",
+      "outputSha256": "b86c5aef4224aeb0205120a61f39ae0d78e965acca16f90d40b4e995efa1188b",
+      "outputBytes": 20244
+    },
+    {
+      "path": "public/models/kenney/prp_kenney_bush.glb",
+      "class": "static-tail",
+      "slice": "kenney-cc0",
+      "texture": null,
+      "meshoptLevel": "high",
+      "sourceBytes": 3644,
+      "sourceSha256": "fa0e5701cfada34785d2be9c89bbf4830888eb678888a712e18d920df0eb2ced",
+      "outputSha256": "fa0e5701cfada34785d2be9c89bbf4830888eb678888a712e18d920df0eb2ced",
+      "outputBytes": 3644
+    },
+    {
+      "path": "public/models/kenney/prp_kenney_chalice.glb",
+      "class": "static-tail",
+      "slice": "kenney-cc0",
+      "texture": null,
+      "meshoptLevel": "high",
+      "sourceBytes": 20420,
+      "sourceSha256": "ae2e4645382a4bd475ebad29d88b13f5f686c0e94ccd4997714162db005ea3c7",
+      "outputSha256": "ae2e4645382a4bd475ebad29d88b13f5f686c0e94ccd4997714162db005ea3c7",
+      "outputBytes": 20420
+    },
+    {
+      "path": "public/models/kenney/prp_kenney_lantern_post.glb",
+      "class": "static-tail",
+      "slice": "kenney-cc0",
+      "texture": null,
+      "meshoptLevel": "high",
+      "sourceBytes": 20720,
+      "sourceSha256": "241b3b0423c2bf33801b0e5e7c4350d307a484a35a479e70d6a61ab229e9a1b1",
+      "outputSha256": "241b3b0423c2bf33801b0e5e7c4350d307a484a35a479e70d6a61ab229e9a1b1",
+      "outputBytes": 20720
+    },
+    {
+      "path": "public/models/kenney/prp_kenney_obelisk.glb",
+      "class": "static-tail",
+      "slice": "kenney-cc0",
+      "texture": null,
+      "meshoptLevel": "high",
+      "sourceBytes": 3464,
+      "sourceSha256": "6463e5a61871cfe2f6b3062fdf6cf0b2b0bda90551f9aa6767c46cf18b962132",
+      "outputSha256": "6463e5a61871cfe2f6b3062fdf6cf0b2b0bda90551f9aa6767c46cf18b962132",
+      "outputBytes": 3464
+    },
+    {
+      "path": "public/models/kenney/prp_kenney_urn_round.glb",
+      "class": "static-tail",
+      "slice": "kenney-cc0",
+      "texture": null,
+      "meshoptLevel": "high",
+      "sourceBytes": 21784,
+      "sourceSha256": "00191bb9766b4b9036592a222d284767958aaa087472c8e919a5e4a24c2136b3",
+      "outputSha256": "00191bb9766b4b9036592a222d284767958aaa087472c8e919a5e4a24c2136b3",
+      "outputBytes": 21784
     }
   ]
 }
