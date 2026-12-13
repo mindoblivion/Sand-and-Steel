@@ -2289,10 +2289,10 @@ const handleEnterBathhouse = useCallback(() => {
                       type="button"
                       data-use-consumable={item.id}
                       onClick={() => handleUseConsumable(item.id)}
-                      className="w-full min-h-[42px] rounded-xl bg-neutral-900 hover:bg-neutral-800 text-amber-100 font-serif font-bold text-[11px] sm:text-xs uppercase tracking-wider border border-amber-600/70 transition-all active:scale-[0.98] cursor-pointer flex items-center justify-center gap-2"
+                      className="w-full min-h-[48px] px-2 rounded-xl bg-neutral-900 hover:bg-neutral-800 text-amber-100 font-serif font-bold text-[11px] sm:text-xs uppercase tracking-wider border border-amber-600/70 transition-all active:scale-[0.98] cursor-pointer flex items-center justify-center gap-2"
                     >
-                      <FlaskConical className="w-3.5 h-3.5 text-amber-400" />
-                      <span>
+                      <FlaskConical className="w-3.5 h-3.5 shrink-0 text-amber-400" />
+                      <span className="min-w-0 break-words text-center leading-tight">
                         Use {item.name} ({getConsumableCount(playerProfile, item.id)})
                       </span>
                     </button>
@@ -2314,7 +2314,7 @@ const handleEnterBathhouse = useCallback(() => {
           /* STORY-5a — the dice trail rides UNDER this panel's list (R6), so the
              panel itself is capped and scrolls: on a phone the section would
              otherwise fall below the viewport and never be reachable. */
-          className="absolute top-36 left-1/2 -translate-x-1/2 z-30 pointer-events-auto max-w-sm sm:max-w-md w-[90%] max-h-[80vh] overflow-y-auto bg-neutral-950/95 border-2 border-amber-500/80 p-4 rounded-2xl backdrop-blur-md shadow-[0_0_30px_rgba(245,158,11,0.4)] animate-fadeIn"
+          className="absolute top-36 left-1/2 -translate-x-1/2 z-30 pointer-events-auto max-w-sm sm:max-w-md w-[90%] max-h-[80dvh] overflow-y-auto bg-neutral-950/95 border-2 border-amber-500/80 p-4 rounded-2xl backdrop-blur-md shadow-[0_0_30px_rgba(245,158,11,0.4)] animate-fadeIn"
         >
           {/* K2 — the keeper of the Palm heads her rumour counter.  A header only:
               no control is added, so the purchase list below it is unchanged. */}
@@ -2347,7 +2347,7 @@ const handleEnterBathhouse = useCallback(() => {
             </button>
           </div>
 
-          <div className="mt-3 flex flex-col gap-2 max-h-[52vh] overflow-y-auto pr-1">
+          <div className="mt-3 flex flex-col gap-2 max-h-[52dvh] overflow-y-auto pr-1">
             {tavernRumoursClosed ? (
               <p
                 data-tavern-rumours-closed
