@@ -106,6 +106,23 @@ export const KENNEY_PROP_MODELS: KenneyPropModel[] = [
 ];
 
 /**
+ * CC0-PACKS (Dec 13 2026) — 4 curated KayKit Dungeon Remastered 1.0 props
+ * (CC0, verified in the pack LICENSE.txt and README; ledger:
+ * docs/license-ledger.md). Meshopt-optimized, gradient atlas embedded as
+ * 128px WebP (EXT_texture_webp), 40,268 bytes total — inside the
+ * assetPayload pins after KENNEY-CC0, no pin raise. KayKit units are
+ * metres: column/keg are ground-origin, torch_lit origin sits 0.395 m
+ * above its base (placements lift it), sword_shield is centre-origin
+ * wall decor.
+ */
+export const CC0_PROP_MODELS: KenneyPropModel[] = [
+  { id: 'kaykit_column', path: '/models/cc0/prp_kaykit_column.glb', source: 'KayKit Dungeon Remastered column', defaultScale: 1.2, placedIn: 'ColosseumInterior' },
+  { id: 'kaykit_torch_lit', path: '/models/cc0/prp_kaykit_torch_lit.glb', source: 'KayKit Dungeon Remastered torch_lit', defaultScale: 1.4, placedIn: 'BountyHallInterior' },
+  { id: 'kaykit_keg', path: '/models/cc0/prp_kaykit_keg.glb', source: 'KayKit Dungeon Remastered keg', defaultScale: 0.55, placedIn: 'TavernInterior' },
+  { id: 'kaykit_sword_shield', path: '/models/cc0/prp_kaykit_sword_shield.glb', source: 'KayKit Dungeon Remastered sword_shield', defaultScale: 0.9, placedIn: 'BountyHallInterior' },
+];
+
+/**
  * Horse tiers — FLAGGED, NOT WIRED. `wired: false` is load-bearing: the
  * pale-coat defect must be fixed (re-bake from the procedural materials, or
  * the de-pale override below applied in-engine) and Walter must make the
