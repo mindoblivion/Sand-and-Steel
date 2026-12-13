@@ -72,6 +72,12 @@ on:
       - "biome.json"
       - "index.html"
       - "metadata.json"
+      - "README.md"
+      - "docs/ANDROID_RELEASE.md"
+      - "docs/ANDROID_DEVICE_ACCEPTANCE.md"
+      - "docs/STATE_OF_THE_GAME.md"
+      - "docs/play/**"
+      - "store-assets/**"
       - ".github/workflows/android-release.yml"
 
 permissions:
