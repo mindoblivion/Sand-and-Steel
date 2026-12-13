@@ -123,6 +123,20 @@ export const CC0_PROP_MODELS: KenneyPropModel[] = [
 ];
 
 /**
+ * BLENDER-REFINE (Dec 13 2026) — 4 original hero props modelled in
+ * Blender 5.2.3 (procedural geometry, flat materials, no textures;
+ * ledger: docs/license-ledger.md). Meshopt-optimized, 53,348 bytes
+ * total; ground-origin, metres, front faces -Z at rotationY 0.
+ * Payload pins raised deliberately for this set (assetPayload.test.ts).
+ */
+export const BLENDER_PROP_MODELS: KenneyPropModel[] = [
+  { id: 'blender_trophy_cup', path: '/models/props/prp_blender_trophy_cup.glb', source: 'Original Blender model (trophy cup on marble pedestal)', defaultScale: 1, placedIn: 'BountyHallInterior + ColosseumInterior' },
+  { id: 'blender_shield_display', path: '/models/props/prp_blender_shield_display.glb', source: 'Original Blender model (bronze shield + crossed gladii stand)', defaultScale: 1, placedIn: 'ForgeInterior + GladiatorAcademyInterior' },
+  { id: 'blender_banner_stand', path: '/models/props/prp_blender_banner_stand.glb', source: 'Original Blender model (legion banner stand)', defaultScale: 1, placedIn: 'ColosseumInterior + GladiatorAcademyInterior' },
+  { id: 'blender_amphora_cluster', path: '/models/props/prp_blender_amphora_cluster.glb', source: 'Original Blender model (terracotta amphora cluster)', defaultScale: 1, placedIn: 'TavernInterior + BathhouseInterior' },
+];
+
+/**
  * Horse tiers — FLAGGED, NOT WIRED. `wired: false` is load-bearing: the
  * pale-coat defect must be fixed (re-bake from the procedural materials, or
  * the de-pale override below applied in-engine) and Walter must make the
