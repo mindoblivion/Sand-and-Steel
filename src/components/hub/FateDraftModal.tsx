@@ -74,19 +74,19 @@ export const FateDraftModal: React.FC<FateDraftModalProps> = ({ draft, onChoose 
                 onChoose(card.id);
               }}
               style={{ borderStyle: RARITY_BORDER_STYLES[card.rarity] }}
-              className={`fate-draft-card min-h-[48px] p-2 sm:p-3 rounded-xl border bg-neutral-900/80 flex flex-col gap-1 text-left cursor-pointer transition-all hover:border-amber-400 active:scale-95 ${RARITY_STYLES[card.rarity]}`}
+              className={`fate-draft-card min-w-0 min-h-[48px] p-2 sm:p-3 rounded-xl border bg-neutral-900/80 flex flex-col gap-1 text-left cursor-pointer transition-all hover:border-amber-400 active:scale-95 ${RARITY_STYLES[card.rarity]}`}
             >
               {/* Rarity as shape + label, never colour alone. */}
-              <span className="text-[10px] sm:text-xs uppercase tracking-wide text-neutral-300">
+              <span className="min-w-0 break-words text-[10px] sm:text-xs uppercase tracking-wide text-neutral-300">
                 {card.category} · {rarityLabel(card.rarity)}
               </span>
-              <span className="font-serif text-sm sm:text-base text-amber-100 leading-tight">
+              <span className="min-w-0 break-words font-serif text-sm sm:text-base text-amber-100 leading-tight">
                 {card.name}
               </span>
-              <span className="fate-draft-tagline text-[11px] sm:text-xs italic text-neutral-400 leading-snug">
+              <span className="fate-draft-tagline min-w-0 break-words text-[11px] sm:text-xs italic text-neutral-400 leading-snug">
                 {card.tagline}
               </span>
-              <span className="text-[11px] sm:text-xs text-neutral-200 leading-snug">
+              <span className="min-w-0 break-words text-[11px] sm:text-xs text-neutral-200 leading-snug">
                 {card.description}
               </span>
               {/* PHASE2-FATECON-1 — the live set is `gold_flat` plus the eight

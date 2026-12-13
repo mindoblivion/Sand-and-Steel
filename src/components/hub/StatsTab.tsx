@@ -365,7 +365,7 @@ export const StatsTab: React.FC<StatsTabProps> = ({
                   type="button"
                   data-use-consumable={item.id}
                   onClick={() => onUseConsumable?.(item.id)}
-                  className="min-h-[40px] px-3 rounded-xl bg-red-900/60 hover:bg-red-800/70 border border-red-500/70 text-neutral-100 text-[11px] font-mono uppercase tracking-wider cursor-pointer active:scale-[0.98] transition-all flex items-center gap-1.5"
+                  className="min-h-[48px] px-3 rounded-xl bg-red-900/60 hover:bg-red-800/70 border border-red-500/70 text-neutral-100 text-[11px] font-mono uppercase tracking-wider cursor-pointer active:scale-[0.98] transition-all flex items-center gap-1.5"
                 >
                   <FlaskConical className="w-3.5 h-3.5 text-amber-300" />
                   <span>

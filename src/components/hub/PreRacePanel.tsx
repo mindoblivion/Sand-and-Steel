@@ -133,15 +133,15 @@ export const PreRacePanel: React.FC<PreRacePanelProps> = ({ profile, onLeave, on
         </div>
 
         <div className="bg-neutral-950 p-4 rounded-2xl border border-neutral-800 mb-5 flex flex-col gap-2 font-mono text-xs">
-          <div className="flex justify-between">
+          <div className="flex justify-between gap-3">
             <span className="text-neutral-400">Selected team:</span>
-            <span className="text-amber-300 uppercase" data-race-field="team">
+            <span className="min-w-0 break-words text-right text-amber-300 uppercase" data-race-field="team">
               {team.name}
             </span>
           </div>
-          <div className="flex justify-between">
+          <div className="flex justify-between gap-3">
             <span className="text-neutral-400">Horses:</span>
-            <span className="text-amber-300" data-race-field="horses">
+            <span className="min-w-0 break-words text-right text-amber-300" data-race-field="horses">
               {team.horses}
             </span>
           </div>

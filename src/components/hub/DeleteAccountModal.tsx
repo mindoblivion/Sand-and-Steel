@@ -193,7 +193,7 @@ export const DeleteAccountModal: React.FC<DeleteAccountModalProps> = ({ isOpen, 
                     </span>
                   </span>
                   <span
-                    className={`shrink-0 min-w-[64px] min-h-[40px] flex items-center justify-center rounded-xl border font-serif font-bold text-xs uppercase tracking-wider ${
+                    className={`shrink-0 min-w-[64px] min-h-[48px] flex items-center justify-center rounded-xl border font-serif font-bold text-xs uppercase tracking-wider ${
                       deleteDriveSave
                         ? 'bg-red-600 text-neutral-950 border-red-300'
                         : 'bg-neutral-800 text-neutral-300 border-neutral-600'

@@ -163,7 +163,7 @@ export const LibraryTab: React.FC<LibraryTabProps> = ({
                 key={entry.id}
                 onClick={() => setPage(entry.id)}
                 aria-current={isActive ? 'page' : undefined}
-                className={`min-h-[40px] px-3 rounded-xl font-serif font-bold text-xs uppercase tracking-wider transition-all cursor-pointer border ${
+                className={`min-h-[48px] px-3 rounded-xl font-serif font-bold text-xs uppercase tracking-wider transition-all cursor-pointer border ${
                   isActive
                     ? 'bg-purple-500/20 border-purple-400 text-purple-100 shadow-md'
                     : 'bg-neutral-900/80 border-neutral-800 text-neutral-400 hover:text-purple-200'

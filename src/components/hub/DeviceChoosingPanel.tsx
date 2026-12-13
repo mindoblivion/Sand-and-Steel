@@ -21,12 +21,12 @@ export const DeviceChoosingPanel: React.FC<DeviceChoosingPanelProps> = ({
   onChoose,
   onDismiss,
 }) => (
-  <div className="fixed inset-0 z-[70] flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm">
+  <div className="fixed inset-0 z-[70] flex items-center justify-center bg-black/70 p-3 sm:p-4 backdrop-blur-sm overflow-y-auto">
     <div
       role="dialog"
       aria-modal="true"
       aria-labelledby="device-choice-title"
-      className="w-full max-w-lg rounded-lg border border-amber-600/50 bg-neutral-950 p-4 shadow-2xl sm:p-6"
+      className="w-full max-w-lg max-h-[94dvh] overflow-y-auto overscroll-y-contain rounded-lg border border-amber-600/50 bg-neutral-950 p-4 shadow-2xl sm:p-6"
     >
       <h2 id="device-choice-title" className="text-lg font-semibold text-amber-300 sm:text-xl">
         Choose your device
@@ -41,14 +41,14 @@ export const DeviceChoosingPanel: React.FC<DeviceChoosingPanelProps> = ({
             key={spec.id}
             type="button"
             onClick={() => onChoose(spec.id)}
-            className="flex flex-col items-start gap-2 rounded border border-amber-600/40 bg-neutral-900/80 p-3 text-left transition-colors hover:border-amber-400/80 hover:bg-neutral-900"
+            className="flex min-w-0 flex-col items-start gap-2 rounded border border-amber-600/40 bg-neutral-900/80 p-3 text-left transition-colors hover:border-amber-400/80 hover:bg-neutral-900"
           >
             <svg viewBox="0 0 100 100" className="h-11 w-11 rounded-sm" aria-hidden="true">
               <rect width="100" height="100" fill={spec.primary} />
               <path d={spec.path} fill={spec.ink} />
             </svg>
-            <span className="text-sm text-amber-100">{spec.latin}</span>
-            <span className="text-[11px] leading-snug text-amber-200/60">{spec.gloss}</span>
+            <span className="min-w-0 break-words text-sm text-amber-100">{spec.latin}</span>
+            <span className="min-w-0 break-words text-[11px] leading-snug text-amber-200/60">{spec.gloss}</span>
           </button>
         ))}
       </div>

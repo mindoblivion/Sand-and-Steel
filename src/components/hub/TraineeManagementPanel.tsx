@@ -151,14 +151,14 @@ export const TraineeManagementPanel: React.FC<TraineeManagementPanelProps> = ({
                   <>
                     <button
                       onClick={() => handleAssign(trainee.id, 'sparring')}
-                      className="flex-1 min-h-[40px] px-3 py-2 rounded-xl bg-neutral-800 hover:bg-neutral-700 text-amber-200 border border-neutral-700 font-serif font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 transition-all cursor-pointer"
+                      className="flex-1 min-h-[48px] px-3 py-2 rounded-xl bg-neutral-800 hover:bg-neutral-700 text-amber-200 border border-neutral-700 font-serif font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 transition-all cursor-pointer"
                     >
                       <Sword className="w-3.5 h-3.5 text-amber-400" />
                       <span>Spar (1d)</span>
                     </button>
                     <button
                       onClick={() => handleAssign(trainee.id, 'exhibition')}
-                      className="flex-1 min-h-[40px] px-3 py-2 rounded-xl bg-neutral-800 hover:bg-neutral-700 text-amber-200 border border-neutral-700 font-serif font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 transition-all cursor-pointer"
+                      className="flex-1 min-h-[48px] px-3 py-2 rounded-xl bg-neutral-800 hover:bg-neutral-700 text-amber-200 border border-neutral-700 font-serif font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 transition-all cursor-pointer"
                     >
                       <Trophy className="w-3.5 h-3.5 text-yellow-400" />
                       <span>Tour (3d)</span>
@@ -173,7 +173,7 @@ export const TraineeManagementPanel: React.FC<TraineeManagementPanelProps> = ({
                 <button
                   onClick={() => handleDismiss(trainee.id)}
                   title="Release Trainee"
-                  className="min-h-[40px] px-3 py-2 rounded-xl bg-red-950/40 hover:bg-red-900/60 text-red-300 border border-red-900/50 font-serif font-bold text-xs flex items-center justify-center transition-all cursor-pointer"
+                  className="min-h-[48px] px-3 py-2 rounded-xl bg-red-950/40 hover:bg-red-900/60 text-red-300 border border-red-900/50 font-serif font-bold text-xs flex items-center justify-center transition-all cursor-pointer"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
                 </button>

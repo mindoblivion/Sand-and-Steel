@@ -257,17 +257,17 @@ export const PreFightModal: React.FC<PreFightModalProps> = ({
         </div>
 
         <div className="bg-neutral-950 p-4 rounded-2xl border border-neutral-800 mb-6 flex flex-col gap-2 font-mono text-xs">
-          <div className="flex justify-between">
+          <div className="flex justify-between gap-3">
             <span className="text-neutral-400">Weapon Style:</span>
-            <span className="text-amber-300 uppercase">{opponent.weaponType.replace('_', ' & ')}</span>
+            <span className="min-w-0 break-words text-right text-amber-300 uppercase">{opponent.weaponType.replace('_', ' & ')}</span>
           </div>
-          <div className="flex justify-between">
+          <div className="flex justify-between gap-3">
             <span className="text-neutral-400">Combat AI:</span>
-            <span className="text-purple-300">{opponent.personality}</span>
+            <span className="min-w-0 break-words text-right text-purple-300">{opponent.personality}</span>
           </div>
-          <div className="flex justify-between">
+          <div className="flex justify-between gap-3">
             <span className="text-neutral-400">Base Bounty:</span>
-            <span className="text-yellow-400">from {opponent.rewardGold} Gold</span>
+            <span className="min-w-0 break-words text-right text-yellow-400">from {opponent.rewardGold} Gold</span>
           </div>
         </div>
 
