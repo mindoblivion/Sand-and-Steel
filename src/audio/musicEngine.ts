@@ -246,7 +246,7 @@ export class MusicEngine {
   public setMuted(muted: boolean) {
     this.isMuted = muted;
     if (this.musicGainNode) {
-      this.musicGainNode.gain.value = muted ? 0 : this.volume;
+      this.musicGainNode.gain.value = muted ? 0 : this.volume * 0.18;
     }
   }
 
