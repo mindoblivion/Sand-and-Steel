@@ -11,6 +11,8 @@ export class MusicEngine {
   private pendingAudioElement: HTMLAudioElement | null = null;
   private currentSource: MediaElementAudioSourceNode | null = null;
   private currentTrackId: string | null = null;
+  private chiptuneTimer: number | null = null;
+  private chiptuneStep = 0;
   /** Preserve the requested track while Android interrupts an in-flight start. */
   private isPaused: boolean = false;
   /** Invalidates a track start if Android backgrounds the app during a fade-out. */
@@ -25,7 +27,7 @@ export class MusicEngine {
   public init(audioContext: AudioContext) {
     this.ctx = audioContext;
     this.musicGainNode = this.ctx.createGain();
-    this.musicGainNode.gain.value = this.isMuted ? 0 : this.volume;
+    this.musicGainNode.gain.value = this.isMuted ? 0 : this.volume * 0.18;
     this.musicGainNode.connect(this.ctx.destination);
   }
 
@@ -49,6 +51,14 @@ export class MusicEngine {
     }
 
     this.currentTrackId = trackId;
+
+    // Looping exploration/combat tracks use original pulse-wave 16-bit
+    // arrangements. One-shot victory/defeat stingers retain their authored cues.
+    if (track.loop) {
+      this.startChiptune(trackId);
+      this.fadeIn(options.fadeMs || 1200);
+      return;
+    }
 
     // Load track
     const audio = new Audio(track.src);
@@ -96,9 +106,54 @@ export class MusicEngine {
     }
   }
 
+  private startChiptune(trackId: string) {
+    if (!this.ctx || !this.musicGainNode) return;
+    if (this.chiptuneTimer !== null) window.clearInterval(this.chiptuneTimer);
+    this.chiptuneStep = 0;
+    const title = trackId === 'title_main';
+    const notes = title
+      ? [392, 493.88, 587.33, 783.99, 698.46, 587.33, 493.88, 392, 329.63, 392, 493.88, 587.33, 523.25, 493.88, 392, 329.63]
+      : trackId === 'boss_final'
+        ? [110, 146.83, 164.81, 220, 196, 164.81, 146.83, 130.81, 110, 130.81, 164.81, 196, 164.81, 146.83, 130.81, 110]
+        : trackId === 'arena_combat'
+          ? [146.83, 196, 220, 293.66, 261.63, 220, 196, 164.81, 146.83, 174.61, 220, 261.63, 220, 196, 174.61, 146.83]
+          : [261.63, 329.63, 392, 440, 392, 329.63, 293.66, 261.63, 220, 261.63, 329.63, 392, 349.23, 329.63, 293.66, 261.63];
+    this.chiptuneTimer = window.setInterval(() => {
+      if (!this.ctx || !this.musicGainNode || this.isMuted || this.isPaused || this.ctx.state !== 'running') return;
+      const now = this.ctx.currentTime;
+      const step = this.chiptuneStep++ % notes.length;
+      const freq = notes[step];
+      const lead = this.ctx.createOscillator();
+      const leadGain = this.ctx.createGain();
+      lead.type = 'square';
+      lead.frequency.setValueAtTime(freq, now);
+      leadGain.gain.setValueAtTime(0.0001, now);
+      leadGain.gain.linearRampToValueAtTime(0.045, now + 0.012);
+      leadGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.24);
+      lead.connect(leadGain);
+      leadGain.connect(this.musicGainNode);
+      lead.start(now);
+      lead.stop(now + 0.26);
+      if (step % 2 === 0) {
+        const bass = this.ctx.createOscillator();
+        const bassGain = this.ctx.createGain();
+        bass.type = 'triangle';
+        bass.frequency.setValueAtTime(freq / 2, now);
+        bassGain.gain.setValueAtTime(0.0001, now);
+        bassGain.gain.linearRampToValueAtTime(0.03, now + 0.012);
+        bassGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.29);
+        bass.connect(bassGain);
+        bassGain.connect(this.musicGainNode);
+        bass.start(now);
+        bass.stop(now + 0.31);
+      }
+    }, 280);
+  }
+
   public pause() {
     this.isPaused = true;
     this.pauseGeneration += 1;
+    if (this.chiptuneTimer !== null) { window.clearInterval(this.chiptuneTimer); this.chiptuneTimer = null; }
     if (this.currentAudioElement) this.currentAudioElement.pause();
     // Also stop an in-flight play() attempt: currentAudioElement is assigned only
     // after that promise resolves, which is too late for Android backgrounding.
@@ -138,6 +193,11 @@ export class MusicEngine {
       this.pendingAudioElement = null;
       this.currentTrackId = null;
     }
+    if (this.chiptuneTimer !== null) {
+      window.clearInterval(this.chiptuneTimer);
+      this.chiptuneTimer = null;
+      this.currentTrackId = null;
+    }
     if (!this.ctx || !this.musicGainNode || !this.currentAudioElement) return;
 
     // Fade out
@@ -165,7 +225,7 @@ export class MusicEngine {
       const now = this.ctx.currentTime;
       this.musicGainNode.gain.cancelScheduledValues(now);
       this.musicGainNode.gain.setValueAtTime(0, now);
-      this.musicGainNode.gain.linearRampToValueAtTime(this.isMuted ? 0 : this.volume, now + ms / 1000);
+      this.musicGainNode.gain.linearRampToValueAtTime(this.isMuted ? 0 : this.volume * 0.18, now + ms / 1000);
   }
 
   private fadeOut(ms: number) {
@@ -179,7 +239,7 @@ export class MusicEngine {
   public setVolume(volume: number) {
     this.volume = Math.max(0, Math.min(1, volume));
     if (this.musicGainNode && !this.isMuted) {
-      this.musicGainNode.gain.value = this.volume;
+      this.musicGainNode.gain.value = this.volume * 0.18;
     }
   }
 
