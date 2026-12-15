@@ -172,6 +172,78 @@ export function runWebGLDiagnostics(): WebGLDiagnosticReport {
   }
 }
 
+/**
+ * Read diagnostics from the renderer's already-live context. Do not call
+ * runWebGLDiagnostics() here: that helper creates a second temporary context,
+ * which can exhaust mobile browsers' small WebGL context budget on every scene.
+ */
+export function inspectRendererContext(renderer: THREE.WebGLRenderer): WebGLDiagnosticReport {
+  try {
+    const gl = renderer.getContext();
+    const debugInfo = gl.getExtension('WEBGL_debug_renderer_info');
+    const vendor = String(gl.getParameter(debugInfo ? debugInfo.UNMASKED_VENDOR_WEBGL : gl.VENDOR));
+    const rendererName = String(gl.getParameter(debugInfo ? debugInfo.UNMASKED_RENDERER_WEBGL : gl.RENDERER));
+    const lowerRenderer = rendererName.toLowerCase();
+    const isSoftwareRasterizer =
+      lowerRenderer.includes('swiftshader') ||
+      lowerRenderer.includes('llvmpipe') ||
+      lowerRenderer.includes('software rasterizer') ||
+      lowerRenderer.includes('microsoft basic render') ||
+      lowerRenderer.includes('angle (software') ||
+      lowerRenderer.includes('mesa');
+    const isWebGL2 = renderer.capabilities.isWebGL2;
+    const limits: GPULimits = {
+      maxTextureSize: Number(gl.getParameter(gl.MAX_TEXTURE_SIZE)) || 2048,
+      maxVertexAttribs: Number(gl.getParameter(gl.MAX_VERTEX_ATTRIBS)) || 8,
+      maxVaryingVectors: Number(gl.getParameter(gl.MAX_VARYING_VECTORS)) || 8,
+      maxVertexUniformVectors: Number(gl.getParameter(gl.MAX_VERTEX_UNIFORM_VECTORS)) || 128,
+      maxFragmentUniformVectors: Number(gl.getParameter(gl.MAX_FRAGMENT_UNIFORM_VECTORS)) || 64,
+      supportsFloatTextures: Boolean(gl.getExtension('OES_texture_float') || isWebGL2),
+      supportsDrawBuffers: Boolean(gl.getExtension('WEBGL_draw_buffers') || isWebGL2),
+      isSoftwareRenderer: isSoftwareRasterizer,
+    };
+    return {
+      isSupported: true,
+      version: isWebGL2 ? 'WebGL 2.0' : 'WebGL 1.0',
+      vendor,
+      renderer: rendererName,
+      unmaskedVendor: vendor,
+      unmaskedRenderer: rendererName,
+      limits,
+      devicePixelRatio: typeof window === 'undefined' ? 1 : window.devicePixelRatio || 1,
+      isSoftwareRasterizer,
+      ...(limits.maxTextureSize < 1024
+        ? { failureReason: `GPU max texture size (${limits.maxTextureSize}px) is below minimum requirement (1024px).` }
+        : isSoftwareRasterizer
+          ? { failureReason: `Software rasterizer detected (${rendererName}). Performance may be degraded.` }
+          : {}),
+    };
+  } catch (error: unknown) {
+    const message = error instanceof Error ? error.message : String(error);
+    return {
+      isSupported: true,
+      version: renderer.capabilities.isWebGL2 ? 'WebGL 2.0' : 'WebGL 1.0',
+      vendor: 'Unknown',
+      renderer: 'Unknown',
+      unmaskedVendor: 'Unknown',
+      unmaskedRenderer: 'Unknown',
+      limits: {
+        maxTextureSize: 0,
+        maxVertexAttribs: 0,
+        maxVaryingVectors: 0,
+        maxVertexUniformVectors: 0,
+        maxFragmentUniformVectors: 0,
+        supportsFloatTextures: false,
+        supportsDrawBuffers: false,
+        isSoftwareRenderer: false,
+      },
+      devicePixelRatio: typeof window === 'undefined' ? 1 : window.devicePixelRatio || 1,
+      isSoftwareRasterizer: false,
+      failureReason: `Could not inspect active renderer context: ${message}`,
+    };
+  }
+}
+
 export type WebGLHealthStatus = 'healthy' | 'warning' | 'lost' | 'recovering' | 'failed';
 
 export interface WebGLHealthEvent {
@@ -204,7 +276,7 @@ export class WebGLHealthMonitor {
     this.renderer = renderer;
     this.sceneName = sceneName;
     this.onStatusChange = onStatusChange;
-    this.report = runWebGLDiagnostics();
+    this.report = inspectRendererContext(renderer);
 
     this.init();
   }
