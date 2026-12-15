@@ -13,8 +13,22 @@ export interface WebGLDiagnosticReport {
   devicePixelRatio: number;
 }
 
+/** Release the short-lived context used only for capability diagnostics. */
+function releaseProbeContext(gl: WebGLRenderingContext | WebGL2RenderingContext | null): void {
+  if (!gl) return;
+  try {
+    gl.getExtension('WEBGL_lose_context')?.loseContext();
+  } catch {
+    // A failed diagnostic must never become a second failure during cleanup.
+  }
+}
+
 /**
- * Proactively inspects browser WebGL capability
+ * Proactively inspects browser WebGL capability.
+ *
+ * This is a probe, not a renderer: always release the temporary context after
+ * reading its capabilities so repeated error-boundary retries cannot exhaust
+ * the browser's small per-page WebGL context budget.
  */
 export function getWebGLDiagnosticReport(): WebGLDiagnosticReport {
   if (typeof window === 'undefined') {
@@ -28,6 +42,7 @@ export function getWebGLDiagnosticReport(): WebGLDiagnosticReport {
     };
   }
 
+  let probeContext: WebGLRenderingContext | WebGL2RenderingContext | null = null;
   try {
     const canvas = document.createElement('canvas');
     const gl2 = canvas.getContext('webgl2', { powerPreference: 'high-performance' });
@@ -37,6 +52,7 @@ export function getWebGLDiagnosticReport(): WebGLDiagnosticReport {
       : null;
 
     const gl = gl2 || gl1;
+    probeContext = gl;
 
     if (!gl) {
       return {
@@ -53,8 +69,7 @@ export function getWebGLDiagnosticReport(): WebGLDiagnosticReport {
     const vendor = debugInfo ? String(gl.getParameter(debugInfo.UNMASKED_VENDOR_WEBGL)) : 'Generic';
     const renderer = debugInfo ? String(gl.getParameter(debugInfo.UNMASKED_RENDERER_WEBGL)) : 'Generic GPU';
     const maxTextureSize = Number(gl.getParameter(gl.MAX_TEXTURE_SIZE)) || 2048;
-
-    return {
+    const report: WebGLDiagnosticReport = {
       isSupported: true,
       version: gl2 ? 'WebGL 2.0' : 'WebGL 1.0',
       vendor,
@@ -62,7 +77,11 @@ export function getWebGLDiagnosticReport(): WebGLDiagnosticReport {
       maxTextureSize,
       devicePixelRatio: window.devicePixelRatio || 1,
     };
+    releaseProbeContext(probeContext);
+    probeContext = null;
+    return report;
   } catch {
+    releaseProbeContext(probeContext);
     return {
       isSupported: false,
       version: 'None',
