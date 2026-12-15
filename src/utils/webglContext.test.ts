@@ -1,3 +1,4 @@
+// @ts-ignore — bun:test is available at runtime via bun test
 import { afterEach, describe, expect, test } from 'bun:test';
 import { getWebGLDiagnosticReport } from './webglContext';
 
