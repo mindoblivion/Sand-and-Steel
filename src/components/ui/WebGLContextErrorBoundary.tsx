@@ -17,6 +17,15 @@ interface WebGLContextErrorBoundaryState {
   retryCount: number;
 }
 
+const UNPROBED_WEBGL_REPORT: WebGLDiagnosticReport = {
+  isSupported: false,
+  version: 'None',
+  vendor: 'Not probed',
+  renderer: 'Not probed',
+  maxTextureSize: 0,
+  devicePixelRatio: 1,
+};
+
 export class WebGLContextErrorBoundary extends Component<
   WebGLContextErrorBoundaryProps,
   WebGLContextErrorBoundaryState
@@ -25,7 +34,9 @@ export class WebGLContextErrorBoundary extends Component<
     hasError: false,
     errorMessage: '',
     errorStack: '',
-    report: getWebGLDiagnosticReport(),
+    // Do not create a throwaway GPU context on every successful scene mount.
+    // Diagnostics are collected only when an actual WebGL failure is shown.
+    report: UNPROBED_WEBGL_REPORT,
     retryCount: 0,
   };
 
@@ -74,7 +85,6 @@ export class WebGLContextErrorBoundary extends Component<
       hasError: false,
       errorMessage: '',
       errorStack: '',
-      report: getWebGLDiagnosticReport(),
       retryCount: prev.retryCount + 1,
     }));
   };
