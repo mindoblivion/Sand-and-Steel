@@ -15,3 +15,13 @@ Signature gladiator/beast models, landmark architecture, title/key art, logos an
 
 ## Acceptance
 Core city, Colosseum, duel and progression scenes must remain visually complete offline. Use deterministic seeds, mobile quality tiers, pooled effects, readable combat telegraphs and performance tests on low-end devices.
+
+## Punchy sound and particle feedback
+
+- Every core action needs an audible and visual response: attack/use, confirmed hit, heavy/critical hit, damage received, pickup/reward, interaction confirmation, objective completion and boss phase/defeat.
+- Sound effects should be short, layered and game-specific: transient attack/click + tonal/body component + restrained tail. Reserve sub-bass, wide noise bursts and longer tails for genuinely heavy actions. Avoid clipping, repetitive ear fatigue and overlapping spam; use cooldowns/voice limits for repeated events.
+- Generate effects procedurally or bundle original local effects. No runtime third-party sound downloads. Audio must respect mute, SFX volume, mobile audio-unlock rules and app background lifecycle.
+- Use pooled, bounded particle emitters for hit sparks, dust, debris, elemental/growth effects, pickups and boss moments. Burst size/lifetime must scale with action intensity and device quality; avoid per-frame allocations.
+- Reduced-motion / reduced-flash settings must suppress or simplify screen shake, flashes and dense particles without hiding gameplay information.
+- Tie particles and sound to resolved gameplay events (confirmed hits, actual pickups, completed actions), not merely animation starts. No false hit confirmations.
+- Acceptance: verify mute/volume, rapid-fire load, background/resume, low-quality mode, reduced motion, and no audio clipping or runaway particle allocation.
