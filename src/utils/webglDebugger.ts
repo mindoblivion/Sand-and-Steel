@@ -327,18 +327,22 @@ export class WebGLHealthMonitor {
       const now = performance.now();
       const elapsed = now - this.lastFrameTime;
 
-      // Check for WebGL errors on active context
-      try {
-        const glCtx = this.renderer.getContext();
-        if (glCtx && !glCtx.isContextLost()) {
-          const err = glCtx.getError();
-          if (err !== glCtx.NO_ERROR) {
-            console.warn(`[WebGLHealthMonitor - ${this.sceneName}] GL Error Flag Detected: 0x${err.toString(16)}`);
-            this.notify('warning', `WebGL GL Error Flag: 0x${err.toString(16)}`);
+      // gl.getError() is a synchronous GPU query and can stall mobile frame
+      // pacing. Keep this diagnostic in Vite development builds only; production
+      // still monitors context-loss events and the frame heartbeat below.
+      if (import.meta.env.DEV) {
+        try {
+          const glCtx = this.renderer.getContext();
+          if (glCtx && !glCtx.isContextLost()) {
+            const err = glCtx.getError();
+            if (err !== glCtx.NO_ERROR) {
+              console.warn(`[WebGLHealthMonitor - ${this.sceneName}] GL Error Flag Detected: 0x${err.toString(16)}`);
+              this.notify('warning', `WebGL GL Error Flag: 0x${err.toString(16)}`);
+            }
           }
+        } catch {
+          // Context read error
         }
-      } catch (e) {
-        // Context read error
       }
 
       // Detect GPU hang (if scene should be rendering but no frames recorded for > 3.5 seconds)
