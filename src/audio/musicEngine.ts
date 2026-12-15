@@ -108,7 +108,7 @@ export class MusicEngine {
 
   private startChiptune(trackId: string) {
     if (!this.ctx || !this.musicGainNode) return;
-    if (this.chiptuneTimer !== null) window.clearInterval(this.chiptuneTimer);
+    if (this.chiptuneTimer !== null) globalThis.clearInterval(this.chiptuneTimer);
     this.chiptuneStep = 0;
     const title = trackId === 'title_main';
     const notes = title
@@ -118,7 +118,7 @@ export class MusicEngine {
         : trackId === 'arena_combat'
           ? [146.83, 196, 220, 293.66, 261.63, 220, 196, 164.81, 146.83, 174.61, 220, 261.63, 220, 196, 174.61, 146.83]
           : [261.63, 329.63, 392, 440, 392, 329.63, 293.66, 261.63, 220, 261.63, 329.63, 392, 349.23, 329.63, 293.66, 261.63];
-    this.chiptuneTimer = window.setInterval(() => {
+    this.chiptuneTimer = globalThis.setInterval(() => {
       if (!this.ctx || !this.musicGainNode || this.isMuted || this.isPaused || this.ctx.state !== 'running') return;
       const now = this.ctx.currentTime;
       const step = this.chiptuneStep++ % notes.length;
@@ -153,7 +153,7 @@ export class MusicEngine {
   public pause() {
     this.isPaused = true;
     this.pauseGeneration += 1;
-    if (this.chiptuneTimer !== null) { window.clearInterval(this.chiptuneTimer); this.chiptuneTimer = null; }
+    if (this.chiptuneTimer !== null) { globalThis.clearInterval(this.chiptuneTimer); this.chiptuneTimer = null; }
     if (this.currentAudioElement) this.currentAudioElement.pause();
     // Also stop an in-flight play() attempt: currentAudioElement is assigned only
     // after that promise resolves, which is too late for Android backgrounding.
@@ -194,7 +194,7 @@ export class MusicEngine {
       this.currentTrackId = null;
     }
     if (this.chiptuneTimer !== null) {
-      window.clearInterval(this.chiptuneTimer);
+      globalThis.clearInterval(this.chiptuneTimer);
       this.chiptuneTimer = null;
       this.currentTrackId = null;
     }
