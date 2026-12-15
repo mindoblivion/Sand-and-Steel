@@ -52,6 +52,7 @@ export function runWebGLDiagnostics(): WebGLDiagnosticReport {
     };
   }
 
+  let probeContext: WebGLRenderingContext | WebGL2RenderingContext | null = null;
   try {
     const canvas = document.createElement('canvas');
     canvas.width = 1;
@@ -61,13 +62,12 @@ export function runWebGLDiagnostics(): WebGLDiagnosticReport {
       powerPreference: 'high-performance',
       failIfMajorPerformanceCaveat: false,
     });
-
     const gl1 = !gl2
       ? (canvas.getContext('webgl', { powerPreference: 'high-performance' }) as WebGLRenderingContext | null) ||
         (canvas.getContext('experimental-webgl') as WebGLRenderingContext | null)
       : null;
-
     const gl = gl2 || gl1;
+    probeContext = gl;
 
     if (!gl) {
       return {
@@ -94,12 +94,12 @@ export function runWebGLDiagnostics(): WebGLDiagnosticReport {
     }
 
     const debugInfo = gl.getExtension('WEBGL_debug_renderer_info');
-    const unmaskedVendor = debugInfo
-      ? String(gl.getParameter(debugInfo.UNMASKED_VENDOR_WEBGL))
-      : String(gl.getParameter(gl.VENDOR));
-    const unmaskedRenderer = debugInfo
-      ? String(gl.getParameter(debugInfo.UNMASKED_RENDERER_WEBGL))
-      : String(gl.getParameter(gl.RENDERER));
+    const unmaskedVendor = String(gl.getParameter(debugInfo ? debugInfo.UNMASKED_VENDOR_WEBGL : gl.VENDOR));
+    const unmaskedRenderer = String(gl.getParameter(debugInfo ? debugInfo.UNMASKED_RENDERER_WEBGL : gl.RENDERER));
+    // Capture masked values before releasing the probe context. WebGL calls
+    // after WEBGL_lose_context.loseContext() may return null or invalid data.
+    const vendor = String(gl.getParameter(gl.VENDOR));
+    const renderer = String(gl.getParameter(gl.RENDERER));
 
     const lowerRenderer = unmaskedRenderer.toLowerCase();
     const isSoftwareRasterizer =
@@ -121,24 +121,18 @@ export function runWebGLDiagnostics(): WebGLDiagnosticReport {
       isSoftwareRenderer: isSoftwareRasterizer,
     };
 
-    let failureReason: string | undefined = undefined;
+    let failureReason: string | undefined;
     if (limits.maxTextureSize < 1024) {
       failureReason = `GPU max texture size (${limits.maxTextureSize}px) is below minimum requirement (1024px).`;
     } else if (isSoftwareRasterizer) {
       failureReason = `Software rasterizer detected (${unmaskedRenderer}). Performance may be degraded.`;
     }
 
-    // Clean up temporary context
-    const loseContextExt = gl.getExtension('WEBGL_lose_context');
-    if (loseContextExt) {
-      loseContextExt.loseContext();
-    }
-
     return {
       isSupported: true,
       version: gl2 ? 'WebGL 2.0' : 'WebGL 1.0',
-      vendor: String(gl.getParameter(gl.VENDOR)),
-      renderer: String(gl.getParameter(gl.RENDERER)),
+      vendor,
+      renderer,
       unmaskedVendor,
       unmaskedRenderer,
       limits,
@@ -169,6 +163,13 @@ export function runWebGLDiagnostics(): WebGLDiagnosticReport {
       isSoftwareRasterizer: true,
       failureReason: `WebGL pre-flight error: ${errorMsg}`,
     };
+  } finally {
+    // Always release the temporary context, including when a GPU query throws.
+    try {
+      probeContext?.getExtension('WEBGL_lose_context')?.loseContext();
+    } catch {
+      // Diagnostic cleanup must never replace the primary result.
+    }
   }
 }
 
