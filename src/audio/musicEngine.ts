@@ -11,7 +11,7 @@ export class MusicEngine {
   private pendingAudioElement: HTMLAudioElement | null = null;
   private currentSource: MediaElementAudioSourceNode | null = null;
   private currentTrackId: string | null = null;
-  private chiptuneTimer: number | null = null;
+  private chiptuneTimer: ReturnType<typeof setInterval> | null = null;
   private chiptuneStep = 0;
   /** Preserve the requested track while Android interrupts an in-flight start. */
   private isPaused: boolean = false;
