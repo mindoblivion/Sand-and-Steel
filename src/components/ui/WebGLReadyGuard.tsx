@@ -59,6 +59,7 @@ export const WebGLReadyGuard: React.FC<WebGLReadyGuardProps> = ({
     sounds.playClick();
     setHealthEvent(null);
     setReport(null);
+    setSetStage("verifying");
     setAttemptCount((prev) => prev + 1);
   };
 
