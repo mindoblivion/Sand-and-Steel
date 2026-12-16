@@ -1,6 +1,6 @@
 # Android device acceptance — Colosseum / Rival Schools
 
-Status: **not yet device-tested**. Latest rehearsal passed: [run 49040465599](https://github.com/mindoblivion/Sand-and-Steel/actions/runs/49040465599), commit `8b665d4c`. [Download the `rehearsal-aab-do-not-upload` artifact](https://github.com/mindoblivion/Sand-and-Steel/actions/runs/49040465599/artifacts/16644674038) for disposable device QA. It is signed with a rehearsal key and must never be uploaded to Play. This checklist is the acceptance record for a rehearsal APK built from authoritative `main`. The old `release/colosseum-60d` branch is absent from the current GitHub branch list; use `main` only. A green CI run is not a substitute for these checks.
+Status: **not yet device-tested**. Latest Android rehearsal passed: [run 49691308596](https://github.com/mindoblivion/Sand-and-Steel/actions/runs/49691308596), source commit `3a14fcfd0b16`. [Download the `rehearsal-aab-do-not-upload` artifact 16950936177](https://github.com/mindoblivion/Sand-and-Steel/actions/runs/49691308596/artifacts/16950936177) for disposable device QA. It is signed with a rehearsal key and must never be uploaded to Play. This checklist is the acceptance record for a rehearsal APK built from authoritative `main`. The old `release/colosseum-60d` branch is absent from the current GitHub branch list; use `main` only. A green CI run is not a substitute for these checks.
 
 ## Candidate identity
 
@@ -101,3 +101,12 @@ For each failed item, include:
 Decision: **not accepted / accepted with listed issues / accepted for release-candidate consideration**.
 
 Acceptance here means only that the tested rehearsal build passed the recorded device checks. It does not authorize public release or Play Console upload. The rehearsal APK is signed with a temporary key and must never be uploaded to Play Console.
+
+
+## Audio, procedural effects and feedback
+
+- [ ] Confirm the title-screen theme starts on the first accepted user gesture and loops without an audible seam.
+- [ ] Confirm hub/city/training/arena/boss music changes to the intended original 16-bit arrangement.
+- [ ] Confirm music remains quieter than sword impacts, blocks, dodges, crowd/arena cues and boss effects; check slider and mute persistence.
+- [ ] Background/resume and force-stop/relaunch; confirm no duplicate or continuing playback.
+- [ ] Trigger ordinary hits, critical hits, sand/spark bursts and boss defeat effects; verify particles are visible, bounded, do not obscure attack telegraphs, and do not cause frame-time spikes.
