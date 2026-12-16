@@ -145,4 +145,56 @@ describe('MusicEngine Android interruption recovery', () => {
     expect(engine.getCurrentTrack()).toBe('defeat_cue');
   });
 
+  it('starts the requested replacement if foreground returns before the old fade timer completes', async () => {
+    const engine = new MusicEngine();
+    engine.init(fakeAudioContext());
+
+    const initialStart = engine.play('victory_cue', { fadeMs: 0 });
+    await flushMicrotasks();
+    FakeAudio.instances[0].attempt.resolve();
+    await initialStart;
+
+    const replacementStart = engine.play('defeat_cue', { fadeMs: 30 });
+    engine.pause();
+    engine.resume();
+
+    await new Promise((resolve) => setTimeout(resolve, 50));
+    expect(FakeAudio.instances).toHaveLength(2);
+    expect(FakeAudio.instances[0].paused).toBe(true);
+
+    FakeAudio.instances[1].attempt.resolve();
+    await replacementStart;
+    expect(engine.getCurrentTrack()).toBe('defeat_cue');
+  });
+
+  it('ignores an obsolete fade callback after a newer stop request takes ownership', async () => {
+    const engine = new MusicEngine();
+    engine.init(fakeAudioContext());
+
+    const initialStart = engine.play('victory_cue', { fadeMs: 0 });
+    await flushMicrotasks();
+    FakeAudio.instances[0].attempt.resolve();
+    await initialStart;
+
+    const olderStop = engine.stop(40);
+    const newerStop = engine.stop(5);
+    await newerStop;
+    expect(FakeAudio.instances[0].paused).toBe(true);
+    await olderStop;
+    expect(engine.getCurrentTrack()).toBe(null);
+  });
+
+  it('ignores non-finite volume updates and clamps finite values', () => {
+    const engine = new MusicEngine();
+    engine.init(fakeAudioContext());
+
+    engine.setVolume(Number.NaN);
+    expect(engine.getVolume()).toBe(0.8);
+    engine.setVolume(Number.POSITIVE_INFINITY);
+    expect(engine.getVolume()).toBe(0.8);
+    engine.setVolume(-2);
+    expect(engine.getVolume()).toBe(0);
+    engine.setVolume(3);
+    expect(engine.getVolume()).toBe(1);
+  });
 });
