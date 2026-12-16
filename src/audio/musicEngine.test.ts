@@ -145,8 +145,6 @@ describe('MusicEngine Android interruption recovery', () => {
     expect(engine.getCurrentTrack()).toBe('defeat_cue');
   });
 
-});
-
   it('starts the requested replacement if foreground returns before the old fade timer completes', async () => {
     const engine = new MusicEngine();
     engine.init(fakeAudioContext());
