@@ -2,6 +2,7 @@ import React, { createContext, useCallback, useState, useEffect, ReactNode } fro
 import { Shield, RefreshCw, AlertTriangle, Cpu, Layers, Sparkles, CheckCircle2 } from 'lucide-react';
 import { runWebGLDiagnostics, WebGLDiagnosticReport, WebGLHealthEvent } from '../../utils/webglDebugger';
 import { sounds } from '../../audio/soundEffects';
+import { shouldShowWebGLFallback } from '../../utils/webglRecovery';
 
 interface WebGLReadyGuardProps {
   children: ReactNode;
@@ -56,6 +57,9 @@ export const WebGLReadyGuard: React.FC<WebGLReadyGuardProps> = ({
 
   const handleRetry = () => {
     sounds.playClick();
+    setHealthEvent(null);
+    setReport(null);
+    setSetStage('verifying');
     setAttemptCount((prev) => prev + 1);
   };
 
@@ -95,7 +99,7 @@ export const WebGLReadyGuard: React.FC<WebGLReadyGuardProps> = ({
   }
 
   // 2. HARDWARE INCOMPATIBILITY OR CONTEXT CREATION FAILURE STATE
-  if (stage === 'error' || (healthEvent && (healthEvent.status === 'failed' || healthEvent.status === 'lost'))) {
+  if (shouldShowWebGLFallback(stage, healthEvent?.status)) {
     const activeReport = report || runWebGLDiagnostics();
     const reason = healthEvent ? healthEvent.message : activeReport.failureReason || 'WebGL context lost or rejected by browser.';
 

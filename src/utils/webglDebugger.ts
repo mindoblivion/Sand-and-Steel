@@ -268,15 +268,22 @@ export class WebGLHealthMonitor {
   private heartbeatTimer: number | null = null;
   private report: WebGLDiagnosticReport;
   private cleanupListeners: (() => void) | null = null;
+  private recoveryAttemptTimer: ReturnType<typeof setTimeout> | null = null;
+  private recoveryTimeoutTimer: ReturnType<typeof setTimeout> | null = null;
+  private readonly recoveryAttemptDelayMs: number;
+  private readonly recoveryTimeoutMs: number;
 
   constructor(
     renderer: THREE.WebGLRenderer,
     sceneName: string,
-    onStatusChange: (event: WebGLHealthEvent) => void
+    onStatusChange: (event: WebGLHealthEvent) => void,
+    recoveryTiming: { attemptDelayMs?: number; timeoutMs?: number } = {}
   ) {
     this.renderer = renderer;
     this.sceneName = sceneName;
     this.onStatusChange = onStatusChange;
+    this.recoveryAttemptDelayMs = recoveryTiming.attemptDelayMs ?? 500;
+    this.recoveryTimeoutMs = recoveryTiming.timeoutMs ?? 5000;
     this.report = inspectRendererContext(renderer);
 
     this.init();
@@ -298,6 +305,7 @@ export class WebGLHealthMonitor {
     };
 
     const handleContextRestored = () => {
+      this.clearRecoveryTimers();
       this.status = 'healthy';
       console.info(`[WebGLHealthMonitor - ${this.sceneName}] Context restored successfully.`);
       this.notify('healthy', 'WebGL Context successfully restored.');
@@ -354,11 +362,36 @@ export class WebGLHealthMonitor {
     }, 2000);
   }
 
+  private clearRecoveryTimers() {
+    if (this.recoveryAttemptTimer !== null) {
+      clearTimeout(this.recoveryAttemptTimer);
+      this.recoveryAttemptTimer = null;
+    }
+    if (this.recoveryTimeoutTimer !== null) {
+      clearTimeout(this.recoveryTimeoutTimer);
+      this.recoveryTimeoutTimer = null;
+    }
+  }
+
+  private failRecovery(message: string) {
+    this.status = 'failed';
+    this.clearRecoveryTimers();
+    this.notify('failed', message);
+  }
+
   public attemptAutomaticRecovery() {
+    this.clearRecoveryTimers();
     this.status = 'recovering';
     this.notify('recovering', 'Attempting GPU context recovery...');
 
-    setTimeout(() => {
+    this.recoveryTimeoutTimer = setTimeout(() => {
+      if (this.status === 'recovering') {
+        this.failRecovery('WebGL context did not restore before the recovery timeout. Scene reload required.');
+      }
+    }, this.recoveryTimeoutMs);
+
+    this.recoveryAttemptTimer = setTimeout(() => {
+      if (this.status !== 'recovering') return;
       try {
         const glCtx = this.renderer.getContext();
         const loseContextExt = glCtx ? glCtx.getExtension('WEBGL_lose_context') : null;
@@ -367,13 +400,13 @@ export class WebGLHealthMonitor {
           loseContextExt.restoreContext();
         } else {
           console.warn(`[WebGLHealthMonitor - ${this.sceneName}] WEBGL_lose_context.restoreContext not available. Signaling full scene re-mount.`);
-          this.notify('failed', 'Automatic WebGL restoration unavailable. Scene reload required.');
+          this.failRecovery('Automatic WebGL restoration unavailable. Scene reload required.');
         }
       } catch (err: unknown) {
         const msg = err instanceof Error ? err.message : String(err);
-        this.notify('failed', `Context recovery failed: ${msg}`);
+        this.failRecovery(`Context recovery failed: ${msg}`);
       }
-    }, 500);
+    }, this.recoveryAttemptDelayMs);
   }
 
   private notify(status: WebGLHealthStatus, message: string) {
@@ -386,6 +419,7 @@ export class WebGLHealthMonitor {
   }
 
   public dispose() {
+    this.clearRecoveryTimers();
     if (this.heartbeatTimer !== null) {
       clearInterval(this.heartbeatTimer);
       this.heartbeatTimer = null;
