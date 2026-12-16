@@ -192,6 +192,8 @@ describe('MusicEngine Android interruption recovery', () => {
     expect(engine.getVolume()).toBe(0.8);
     engine.setVolume(Number.POSITIVE_INFINITY);
     expect(engine.getVolume()).toBe(0.8);
+    engine.setVolume(Number.NEGATIVE_INFINITY);
+    expect(engine.getVolume()).toBe(0.8);
     engine.setVolume(-2);
     expect(engine.getVolume()).toBe(0);
     engine.setVolume(3);
