@@ -17,6 +17,8 @@ export class MusicEngine {
   private isPaused: boolean = false;
   /** Invalidates a track start if Android backgrounds the app during a fade-out. */
   private pauseGeneration: number = 0;
+  /** Invalidates an older fade-out callback when a newer stop request takes ownership. */
+  private stopRequestGeneration: number = 0;
   private isMuted: boolean = false;
   /**
    * C-8.70B §SET-1 — the designed default level: 0.8, the settings record's own
@@ -47,6 +49,12 @@ export class MusicEngine {
     await this.stop(options.fadeMs);
     if (this.isPaused || this.pauseGeneration !== startGeneration) {
       this.currentTrackId = trackId;
+      if (!this.isPaused) {
+        // The app returned before the previous fade timer finished. The old
+        // element has now been retired, so start the requested replacement.
+        this.currentTrackId = null;
+        await this.play(trackId, { fadeMs: 0 });
+      }
       return;
     }
 
@@ -185,6 +193,7 @@ export class MusicEngine {
   }
 
   public async stop(fadeOutMs: number = 1000) {
+    const stopRequest = ++this.stopRequestGeneration;
     // A new track can be requested while the previous element's play() promise
     // is pending. Invalidate that attempt before handling the current track.
     if (this.pendingAudioElement) {
@@ -205,6 +214,10 @@ export class MusicEngine {
 
     return new Promise<void>((resolve) => {
         setTimeout(() => {
+            if (stopRequest !== this.stopRequestGeneration) {
+                resolve();
+                return;
+            }
             if (this.currentAudioElement) {
                 this.currentAudioElement.pause();
                 this.currentAudioElement.src = ''; // Clean up
@@ -237,6 +250,8 @@ export class MusicEngine {
   }
 
   public setVolume(volume: number) {
+    // Ignore malformed runtime values instead of allowing NaN to poison the Web Audio gain parameter.
+    if (!Number.isFinite(volume)) return;
     this.volume = Math.max(0, Math.min(1, volume));
     if (this.musicGainNode && !this.isMuted) {
       this.musicGainNode.gain.value = this.volume * 0.18;
