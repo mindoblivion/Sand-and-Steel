@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, test } from 'bun:test';
+import { describe, expect, test } from 'bun:test';
 import * as THREE from 'three';
 import { WebGLHealthMonitor, type WebGLHealthEvent } from './webglDebugger';
 
