@@ -168,11 +168,16 @@ const _colorMix = new THREE.Color();
  * `_dir`. Uniform over the cone's solid angle (cos θ is sampled linearly), so the
  * spray has no clump at its centre.
  */
+function safeRandom(random: () => number): number {
+  const value = random();
+  return Number.isFinite(value) ? Math.max(0, Math.min(1, value)) : 0.5;
+}
+
 function sampleCone(coneRadians: number, random: () => number): void {
   const cosMax = Math.cos(coneRadians);
-  const cosTheta = 1 - random() * (1 - cosMax);
+  const cosTheta = 1 - safeRandom(random) * (1 - cosMax);
   const sinTheta = Math.sqrt(Math.max(0, 1 - cosTheta * cosTheta));
-  const phi = random() * Math.PI * 2;
+  const phi = safeRandom(random) * Math.PI * 2;
 
   if (Math.abs(_axis.y) < 0.99) {
     _tangentA.copy(_up).cross(_axis).normalize();
@@ -225,7 +230,7 @@ function emit(
     pool.position[i3 + 2] = position[2];
 
     sampleCone(coneRadians, random);
-    const speed = recipe.speedMin + random() * (recipe.speedMax - recipe.speedMin);
+    const speed = recipe.speedMin + safeRandom(random) * (recipe.speedMax - recipe.speedMin);
     pool.velocity[i3] = _dir.x * speed;
     pool.velocity[i3 + 1] = _dir.y * speed;
     pool.velocity[i3 + 2] = _dir.z * speed;
@@ -235,7 +240,7 @@ function emit(
 
     // Spark colours are a random lerp of the recipe's pair, so a burst reads as
     // white-hot cores cooling into orange; sand's pair is one colour.
-    _colorMix.copy(_colorFrom).lerp(_colorTo, random());
+    _colorMix.copy(_colorFrom).lerp(_colorTo, safeRandom(random));
     pool.color[i3] = _colorMix.r;
     pool.color[i3 + 1] = _colorMix.g;
     pool.color[i3 + 2] = _colorMix.b;
@@ -256,12 +261,25 @@ export function spawnImpact(
 ): void {
   const recipe = IMPACT_RECIPES[kind];
 
+  // Never allow malformed event coordinates to poison the shared GPU buffer.
+  if (!position || position.length < 3 ||
+      !Number.isFinite(position[0]) ||
+      !Number.isFinite(position[1]) ||
+      !Number.isFinite(position[2])) return;
+
   if (recipe.axis === 'up') {
     _axis.copy(_up);
   } else {
-    _axis.set(direction[0], direction[1], direction[2]);
-    if (_axis.lengthSq() < 1e-8) _axis.set(0, 0, 1);
-    else _axis.normalize();
+    const validDirection = direction && direction.length >= 3 &&
+      Number.isFinite(direction[0]) &&
+      Number.isFinite(direction[1]) &&
+      Number.isFinite(direction[2]);
+    if (!validDirection) _axis.set(0, 0, 1);
+    else {
+      _axis.set(direction[0], direction[1], direction[2]);
+      if (_axis.lengthSq() < 1e-8) _axis.set(0, 0, 1);
+      else _axis.normalize();
+    }
   }
 
   emit(pool, recipe.count, recipe, recipe.colorFrom, recipe.colorTo, position, random);
