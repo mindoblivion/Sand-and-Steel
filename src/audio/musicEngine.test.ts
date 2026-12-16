@@ -145,4 +145,18 @@ describe('MusicEngine Android interruption recovery', () => {
     expect(engine.getCurrentTrack()).toBe('defeat_cue');
   });
 
+  it('ignores non-finite volume updates and clamps finite values', () => {
+    const engine = new MusicEngine();
+    engine.init(fakeAudioContext());
+
+    engine.setVolume(Number.NaN);
+    expect(engine.getVolume()).toBe(0.8);
+    engine.setVolume(Number.POSITIVE_INFINITY);
+    expect(engine.getVolume()).toBe(0.8);
+    engine.setVolume(-2);
+    expect(engine.getVolume()).toBe(0);
+    engine.setVolume(3);
+    expect(engine.getVolume()).toBe(1);
+  });
+
 });
