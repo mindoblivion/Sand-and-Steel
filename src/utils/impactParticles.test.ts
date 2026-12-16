@@ -322,6 +322,22 @@ describe('CF-4 §C burst shape', () => {
     }
   });
 
+  test('invalid coordinates are rejected and malformed direction/random values stay finite', () => {
+    const rejected = createImpactPool();
+    spawnImpact(rejected, 'spark', [Number.NaN, 1, 2]);
+    expect(liveCount(rejected)).toBe(0);
+
+    const safe = createImpactPool();
+    spawnImpact(safe, 'spark', POINT, [Number.NaN, 0, 1], () => Number.NaN);
+    expect(liveCount(safe)).toBe(14);
+    for (const index of liveIndices(safe)) {
+      const i3 = index * 3;
+      expect([...safe.position.slice(i3, i3 + 3)].every(Number.isFinite)).toBe(true);
+      expect([...safe.velocity.slice(i3, i3 + 3)].every(Number.isFinite)).toBe(true);
+      expect([...safe.color.slice(i3, i3 + 3)].every(Number.isFinite)).toBe(true);
+    }
+  });
+
   test('repeated bursts leave the pool arrays identity untouched', () => {
     const pool = createImpactPool();
     const refs = [pool.position, pool.velocity, pool.color, pool.life, pool.gravity];
