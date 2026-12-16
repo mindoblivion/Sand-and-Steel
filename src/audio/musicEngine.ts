@@ -237,6 +237,9 @@ export class MusicEngine {
   }
 
   public setVolume(volume: number) {
+    // Ignore malformed runtime values instead of allowing NaN to poison the
+    // Web Audio gain parameter. Finite values remain clamped to the UI range.
+    if (!Number.isFinite(volume)) return;
     this.volume = Math.max(0, Math.min(1, volume));
     if (this.musicGainNode && !this.isMuted) {
       this.musicGainNode.gain.value = this.volume * 0.18;
