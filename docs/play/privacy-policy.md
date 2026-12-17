@@ -8,7 +8,7 @@
 
 **Developer:** Phatass
 **Contact:** phatass731@gmail.com
-**Last updated:** December 11, 2026
+**Last updated:** December 17, 2026
 
 Sand & Steel is a single-player gladiator game. This page says, in plain
 words, what the game collects, what it never collects, where your saves live
