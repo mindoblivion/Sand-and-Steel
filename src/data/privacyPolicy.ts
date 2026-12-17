@@ -37,7 +37,7 @@ export const DEVELOPER_NAME = 'Phatass';
 export const CONTACT_EMAIL = 'phatass731@gmail.com';
 
 /** Developer: the date this policy last changed. Set before publishing. */
-export const POLICY_LAST_UPDATED = 'December 11, 2026';
+export const POLICY_LAST_UPDATED = 'December 17, 2026';
 
 /** One section of the policy: a heading and its paragraphs, in order. */
 export interface PrivacyPolicySection {
