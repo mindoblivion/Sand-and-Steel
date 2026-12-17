@@ -40,6 +40,10 @@ To build a signed bundle locally:
 The Play Console must have **Play App Signing** enabled (it is by default for new apps):
 Google holds the app signing key, and this keystore is your *upload* key.
 
+## Save backup and privacy behavior
+
+The Android manifest sets `android:allowBackup="false"`. Android automatic app-data cloud backup is disabled; the documented backup route is the player's explicit in-game Google Drive backup action. This does not disable that user-initiated Drive feature. Keep the Android manifest, `src/data/privacyPolicy.ts`, `docs/play/privacy-policy.md`, `docs/play/data-safety.md`, and the hosted policy in `mindoblivion/game-privacy` aligned if the behavior changes. Do not describe Android device-to-device transfer as disabled without separately verifying OEM behavior on the target devices.
+
 ## Building
 
 Local (needs JDK 21 and the Android SDK — Android Studio installs both):
