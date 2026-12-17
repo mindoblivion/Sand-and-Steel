@@ -103,13 +103,6 @@ export const PRIVACY_POLICY_SECTIONS: readonly PrivacyPolicySection[] = [
         `file: we keep no copy of it. The game asks Google only for access to files it ` +
         `created itself, so it cannot see the rest of your Drive; it reads the backup only ` +
         `when you tap restore.`,
-      // Keep this explicit: Android OS backup is disabled; only the user-directed Drive flow remains.
-      ``,
-      `A cloud backup is created only when you tap the backup button, and it is written to ` +
-        `your own Google Drive, under your Google account, at your direction. It is your ` +
-        `file: we keep no copy of it. The game asks Google only for access to files it ` +
-        `created itself, so it cannot see the rest of your Drive; it reads the backup only ` +
-        `when you tap restore.`,
     ],
   },
   {
