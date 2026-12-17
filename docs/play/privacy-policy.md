@@ -46,7 +46,8 @@ and Google Drive, which holds the backup you ask for.
 ## Where your game saves live
 
 Your gladiator, your progress and your settings are stored on your own device,
-in the browser's local storage. They are not uploaded anywhere by themselves.
+in the browser's local storage. Android automatic cloud backup is disabled for
+the app, so Android does not automatically upload this app data to cloud backup.
 
 A cloud backup is created only when you tap the backup button, and it is
 written to your own Google Drive, under your Google account, at your
