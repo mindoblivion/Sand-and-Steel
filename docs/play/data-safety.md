@@ -1,6 +1,6 @@
 # Sand & Steel — Data safety + declarations (DRAFT — Walter enters/confirms in Play Console)
 
-Code truth rechecked against current `main` (`5fd8e8a4`, Dec 13 2026): optional Firebase Auth
+Code truth rechecked against current `main` (Dec 17 2026): Android automatic cloud backup is disabled (`android:allowBackup=false`); saves remain local unless the player explicitly uses the Google Drive backup flow. Optional Firebase Auth
 sign-in (email/password, Google, Facebook, Apple, Microsoft); saves in
 localStorage; Drive backup only on user tap into the player's own Google
 Drive; no analytics, no ads SDK, no IAP/Play Billing, no chat/UGC, no
