@@ -1,6 +1,6 @@
 # Sand & Steel — Data safety + declarations (DRAFT — Walter enters/confirms in Play Console)
 
-Code truth rechecked against current `main` (Dec 17 2026): Android automatic cloud backup is disabled (`android:allowBackup=false`); saves remain local unless the player explicitly uses the Google Drive backup flow. Optional Firebase Auth
+Code truth rechecked against current `main` (Dec 17 2026): Android automatic cloud backup is disabled (`android:allowBackup=false`); legacy and Android 12+ extraction rules explicitly exclude app data from cloud backup and device transfer. Saves remain local unless the player explicitly uses the Google Drive backup flow. Optional Firebase Auth
 sign-in (email/password, Google, Facebook, Apple, Microsoft); saves in
 localStorage; Drive backup only on user tap into the player's own Google
 Drive; no analytics, no ads SDK, no IAP/Play Billing, no chat/UGC, no
@@ -28,7 +28,7 @@ targetSdk 36, versionCode 1, versionName 1.0.
   WebView is documented as not expected to work — guest/offline play is
   unaffected; native-auth vs guest-only-in-app is an open Walter decision.
 - **Privacy policy URL:** https://mindoblivion.github.io/game-privacy/sand-and-steel/
-  (live, updated December 11, 2026; mirrors `docs/play/privacy-policy.md` and
+  (deployment must be verified after December 17, 2026; mirrors `docs/play/privacy-policy.md` and
   `src/data/privacyPolicy.ts` / `/privacy`). Developer Phatass, contact
   phatass731@gmail.com — paste the URL into Play Console.
 
