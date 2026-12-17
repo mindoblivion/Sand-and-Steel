@@ -58,6 +58,8 @@ Use a fresh disposable test profile unless explicitly testing save compatibility
 ## Save and interruption checks
 
 - [ ] Change profile state through normal play, fully close the app, relaunch, and confirm the last committed state is restored.
+- [ ] Confirm Android automatic app-data cloud backup is disabled in the release manifest/configuration; do not infer device-to-device transfer behavior from this check.
+- [ ] Exercise the in-game Google Drive backup and restore buttons explicitly; confirm the user-directed backup still works after automatic Android backup is disabled.
 - [ ] Background and resume during hub use.
 - [ ] Background and resume during a bout; record whether the timer/input state recovers safely.
 - [ ] Force-stop only after a committed result, then relaunch and verify save state.
