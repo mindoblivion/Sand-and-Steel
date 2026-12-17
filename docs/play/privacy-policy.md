@@ -1,7 +1,7 @@
 # Privacy Policy — Sand & Steel
 
 > **Hosted:** https://mindoblivion.github.io/game-privacy/sand-and-steel/
-> (live, updated December 11, 2026). This text mirrors the in-app policy
+> (live; verify deployment after the December 17, 2026 update). This text mirrors the in-app policy
 > (`src/data/privacyPolicy.ts`, served at `/privacy`); if the code changes
 > what is collected, update both. Developer/contact values below are the
 > confirmed published values (Phatass / phatass731@gmail.com).
@@ -47,7 +47,7 @@ and Google Drive, which holds the backup you ask for.
 
 Your gladiator, your progress and your settings are stored on your own device,
 in the browser's local storage. Android automatic cloud backup is disabled for
-the app, so Android does not automatically upload this app data to cloud backup.
+the app. Native backup rules also exclude app data from Android cloud backup and device-to-device transfer. Manufacturer behavior can vary, so release-device checks verify supported devices.
 
 A cloud backup is created only when you tap the backup button, and it is
 written to your own Google Drive, under your Google account, at your
