@@ -58,7 +58,10 @@ Use a fresh disposable test profile unless explicitly testing save compatibility
 ## Save and interruption checks
 
 - [ ] Change profile state through normal play, fully close the app, relaunch, and confirm the last committed state is restored.
-- [ ] Confirm Android automatic app-data cloud backup is disabled in the release manifest/configuration; do not infer device-to-device transfer behavior from this check.
+- [ ] Inspect the merged release manifest for `allowBackup=false`, `fullBackupContent=@xml/backup_rules`, and `dataExtractionRules=@xml/data_extraction_rules`.
+- [ ] Verify legacy backup rules exclude file, database, shared preferences, external and root domains.
+- [ ] Verify Android 12+ cloud-backup and device-transfer sections exclude all app-data domains.
+- [ ] On representative Android 12+ devices, perform or inspect a real device-to-device migration where practical; record OEM/model behavior. Do not claim universal D2D behavior from manifest inspection alone.
 - [ ] Exercise the in-game Google Drive backup and restore buttons explicitly; confirm the user-directed backup still works after automatic Android backup is disabled.
 - [ ] Background and resume during hub use.
 - [ ] Background and resume during a bout; record whether the timer/input state recovers safely.
