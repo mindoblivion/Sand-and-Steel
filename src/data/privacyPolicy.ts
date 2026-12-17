@@ -96,8 +96,9 @@ export const PRIVACY_POLICY_SECTIONS: readonly PrivacyPolicySection[] = [
     heading: 'Where your game saves live',
     body: [
       `Your gladiator, your progress and your settings are stored on your own device, in the ` +
-        `browser's local storage. Android automatic cloud backup is disabled for the app, ` +
-        `so the Android system does not automatically upload this app data to cloud backup.`,
+        `browser's local storage. Android automatic cloud backup is disabled, and native backup rules exclude app data ` +
+        `from Android cloud backup and device-to-device transfer. Manufacturer behavior ` +
+        `can vary, so the release is checked on supported devices.`,
       `A cloud backup is created only when you tap the backup button, and it is written to ` +
         `your own Google Drive, under your Google account, at your direction. It is your ` +
         `file: we keep no copy of it. The game asks Google only for access to files it ` +
