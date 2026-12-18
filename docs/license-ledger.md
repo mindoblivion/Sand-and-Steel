@@ -198,3 +198,20 @@ total); payload pins raised deliberately for the set
 | bronze shield + crossed gladii stand (prp_blender_shield_display.glb, 14,856 B, 1,072 tris) | Original Blender model | Original work | — | Forge racks wall + Gladiator Academy |
 | legion banner stand (prp_blender_banner_stand.glb, 11,664 B, 818 tris) | Original Blender model | Original work | — | Colosseum gate approach x2 + Gladiator Academy |
 | terracotta amphora cluster (prp_blender_amphora_cluster.glb, 15,300 B, 1,476 tris) | Original Blender model | Original work | — | Tavern side walls x2 + Bathhouse pool end |
+
+## BLENDER-WAVE2 (Dec 18 2026)
+
+4 more original hero props modelled in Blender 5.2.3 (procedural
+geometry, flat Principled materials, no textures; registry
+`src/data/meshWaveAssets.ts` BLENDER_PROP_MODELS, component
+`BlenderProp`). Original work created for Sand & Steel; no external
+assets, no attribution required. Meshopt-optimized (80,896 bytes
+total); payload pins raised deliberately for the set
+(`src/utils/assetPayload.test.ts`).
+
+| Piece | Source | License | Attribution / NOTICE | Where used |
+|---|---|---|---|---|
+| legion aquila eagle standard (prp_blender_aquila_standard.glb, 19,104 B, 1,328 tris) | Original Blender model | Original work | — | Gladiator Academy brazier wall + Bounty Hall memorial row |
+| gladiator galea helmet display (prp_blender_helmet_display.glb, 21,584 B, 2,056 tris) | Original Blender model | Original work | — | Forge racks wall + Gladiator Academy |
+| prize coin chest (prp_blender_coin_chest.glb, 24,968 B, 1,928 tris) | Original Blender model | Original work | — | Bounty Hall memorial row + Tavern side wall |
+| tripod oil-lamp stand (prp_blender_oil_lamp_stand.glb, 15,240 B, 1,288 tris) | Original Blender model | Original work | — | Bathhouse pool end + Tavern side wall |
