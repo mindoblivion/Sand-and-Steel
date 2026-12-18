@@ -20,7 +20,7 @@ import { longMemoryIntelLine } from '../../utils/longMemory';
 // the generated row's own numbers: no shift, purse or studied-class sentence is
 // restated here.
 import { grudgeBoutStatuses, grudgeProfileLine } from '../../utils/grudgeBouts';
-import { RIVAL_SCHOOL_OPPONENT, RIVAL_SCHOOL_REMATCH_OPPONENTS } from '../../data/rivalSchools';
+import { RIVAL_SCHOOL_OPPONENT } from '../../data/rivalSchools';
 import { rivalSchoolChallengeState, resolveRivalryProgress, resolveRivalSchoolRematchProgress } from '../../utils/rivalSchools';
 import { resolveStoryState } from '../../utils/storyState';
 import { TRIAL_OF_ENDURANCE_OPPONENTS } from '../../data/trialOfEndurance';
