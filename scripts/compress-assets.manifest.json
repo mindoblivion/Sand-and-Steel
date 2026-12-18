@@ -1015,6 +1015,50 @@
       "sourceSha256": "c0ae6d2637f7d3bcf5848ff9f7049cee2ba54926117c83b71e4c6c7d163752d0",
       "outputSha256": "c0ae6d2637f7d3bcf5848ff9f7049cee2ba54926117c83b71e4c6c7d163752d0",
       "outputBytes": 11528
+    },
+    {
+      "path": "public/models/props/prp_blender_aquila_standard.glb",
+      "class": "static-tail",
+      "slice": "blender-wave2",
+      "texture": null,
+      "meshoptLevel": "high",
+      "sourceBytes": 19104,
+      "sourceSha256": "3e8571dd5c52f89efbfe1ff801e97363e323a91c0c5d68ef73c56842cd1b4cb1",
+      "outputSha256": "3e8571dd5c52f89efbfe1ff801e97363e323a91c0c5d68ef73c56842cd1b4cb1",
+      "outputBytes": 19104
+    },
+    {
+      "path": "public/models/props/prp_blender_coin_chest.glb",
+      "class": "static-tail",
+      "slice": "blender-wave2",
+      "texture": null,
+      "meshoptLevel": "high",
+      "sourceBytes": 24968,
+      "sourceSha256": "7ad8ececb2bd6a7cf7c68e75276d57ee641ec6b2a7dc4714b720bb4d4bd44b6f",
+      "outputSha256": "7ad8ececb2bd6a7cf7c68e75276d57ee641ec6b2a7dc4714b720bb4d4bd44b6f",
+      "outputBytes": 24968
+    },
+    {
+      "path": "public/models/props/prp_blender_helmet_display.glb",
+      "class": "static-tail",
+      "slice": "blender-wave2",
+      "texture": null,
+      "meshoptLevel": "high",
+      "sourceBytes": 21584,
+      "sourceSha256": "aa8220de9352a45f9a0196418b8143138785bb7db113e4110cb8a8f36867c81d",
+      "outputSha256": "aa8220de9352a45f9a0196418b8143138785bb7db113e4110cb8a8f36867c81d",
+      "outputBytes": 21584
+    },
+    {
+      "path": "public/models/props/prp_blender_oil_lamp_stand.glb",
+      "class": "static-tail",
+      "slice": "blender-wave2",
+      "texture": null,
+      "meshoptLevel": "high",
+      "sourceBytes": 15240,
+      "sourceSha256": "146d02d8b42b04b9c8b6d9d496c1d8a3ccabb4a0c70b642f088b3287dc35bde7",
+      "outputSha256": "146d02d8b42b04b9c8b6d9d496c1d8a3ccabb4a0c70b642f088b3287dc35bde7",
+      "outputBytes": 15240
     }
   ]
 }
