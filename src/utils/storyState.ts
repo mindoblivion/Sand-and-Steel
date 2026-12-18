@@ -645,3 +645,54 @@ export function storyGateLine(gate: StoryGate): string {
   if (gate.state === 'pending') return PENDING_GATE_LINES[gate.pendingKind ?? 'race'];
   return gate.state === 'met' ? gate.confirmation : gate.requirement;
 }
+
+/**
+ * Where/how for each gate, in one line. The requirement alone ("Pass the
+ * Doctore's test") never told a new player which screen holds it, and the
+ * campaign card was buried in Gladiator Stats, so the hub had no next step.
+ */
+export const STORY_GATE_GUIDANCE: Record<StoryGateId, string> = {
+  'oath-sworn': 'Finish character creation and swear the oath to enter the ludus.',
+  'first-duel-won': 'Open the Colosseum tab and challenge the first opponent on the ladder.',
+  'doctore-test': "Open the Colosseum tab and take the Doctore's Test card; pick a restriction, then win under it.",
+  'tier-1-boss': 'Open the Colosseum tab and climb the Tier 1 ladder to its boss.',
+  'district-race': 'Enter the 3D Metropolis and race at the East Circus District.',
+  'rival-schools-first': 'Open the Colosseum tab and take the Rival Ludus challenge card.',
+  'alms': 'Enter the 3D Metropolis, visit the Shrine of Fortuna, and leave alms (25g).',
+  'rank-veteran': 'Win duels and races to earn fame, and reach Tier 2 in the Colosseum.',
+  'tier-2-boss': 'Open the Colosseum tab and climb the Tier 2 ladder to its boss.',
+  'district-final': 'Enter the 3D Metropolis and finish a District race at the East Circus.',
+  'library-seen': 'Open the Records & Lore tab and read your name there.',
+  'tier-3': 'Keep winning in the Colosseum until the Tier 3 ladder opens.',
+  'league-promotion': 'Finish 1st or 2nd in a District race at the East Circus (3D Metropolis).',
+  'vexus-race': 'This race is not open yet — work on the other gates in this chapter.',
+  'dice-ending': 'Follow the dice trail from the Tavern rumours in the 3D Metropolis.',
+  'rank-champion': 'Win duels and races to earn 600 fame, and reach Tier 3 in the Colosseum.',
+  'tier-3-boss': 'Open the Colosseum tab and climb the Tier 3 ladder to its boss.',
+  'league-top-half': 'Race in the League at the East Circus (3D Metropolis) and finish 1st or 2nd.',
+  'trial-done': 'Open the Colosseum tab and take the Northern Trial card.',
+  'tier-4-boss': 'Open the Colosseum tab and climb the Tier 4 ladder to its boss.',
+  'league-final': 'Win a League race at the East Circus (3D Metropolis).',
+  'summit-seen': 'Enter the 3D Metropolis and climb to the summit above the city.',
+  'statue-ceremony': 'This ceremony is not open yet — work on the other gates in this chapter.',
+  'rank-legend': 'Keep earning fame and climbing tiers until you reach Legend rank.',
+};
+
+export interface StoryNextStep {
+  gateId: StoryGateId;
+  /** The requirement, in words. */
+  text: string;
+  /** Where/how to do it. */
+  guidance: string;
+}
+
+/**
+ * The ONE next step: the first unmet gate the player can actually act on.
+ * Pending gates are skipped (never send a player after an unlanded system);
+ * null when the campaign is complete or only pending gates remain.
+ */
+export function storyNextStep(state: StoryState): StoryNextStep | null {
+  const gate = state.gates.find((g) => g.state === 'unmet');
+  if (!gate) return null;
+  return { gateId: gate.id, text: gate.requirement, guidance: STORY_GATE_GUIDANCE[gate.id] };
+}

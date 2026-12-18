@@ -76,6 +76,7 @@ import {
   resolveChapterGates,
   resolveStoryState,
   storyGateLine,
+  storyNextStep,
 } from './storyState';
 import { CampaignCard } from '../components/hub/CampaignCard';
 import { DOCTORE_TEST_OPPONENT_ID } from './storyBeats';
@@ -1005,5 +1006,24 @@ describe('§G the story beats', () => {
     const four = resolveChapterGates(chapterFour(), 4);
     expect(four.map((gate) => gate.state)).toEqual(['met', 'unmet', 'pending', 'unmet']);
     expect(resolveStoryState(chapterFour()).chapter).toBe(2);
+  });
+});
+
+describe('progression guidance — one actionable next step', () => {
+  test('fresh profile points at the oath, chapter 1 at the first duel, with where/how', () => {
+    expect(storyNextStep(resolveStoryState(fresh()))?.gateId).toBe('oath-sworn');
+    const next = storyNextStep(resolveStoryState({ ...fresh(), road: { oathSworn: true } } as PlayerProfile));
+    expect(next?.gateId).toBe('first-duel-won');
+    expect(next?.guidance).toContain('Colosseum');
+  });
+  test('pending gates are never the next step', () => {
+    const state = resolveStoryState(fresh());
+    const next = storyNextStep(state);
+    if (next) expect(state.gates.find((g) => g.id === next.gateId)?.state).toBe('unmet');
+  });
+  test('campaign card renders the next step', () => {
+    const html = renderToStaticMarkup(React.createElement(CampaignCard, { profile: { ...fresh(), road: { oathSworn: true } } as PlayerProfile }));
+    expect(html).toContain('Next step:');
+    expect(html).toContain('data-next-step="first-duel-won"');
   });
 });

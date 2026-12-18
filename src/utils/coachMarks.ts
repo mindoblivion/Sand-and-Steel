@@ -141,7 +141,7 @@ export const COACH_CARDS: Record<string, CoachCard> = {
   },
   // No speaker: the camp explains itself.
   'HUB-1': {
-    text: "This camp is your career: train, buy, fight. The Scribe's Library explains everything — it's all in the Codex.",
+    text: "Start in the Colosseum: win your first duel, then take the Doctore's Test. Train and buy gear between fights — the gold Next step bar under the tabs always says what to do next.",
     codexEntry: 'HUB-1',
   },
   BRIEF_training_yard: {

@@ -266,7 +266,7 @@ describe('CL-1 §C — the card registry', () => {
       'Stage 1 fields your yoked pair — your full team takes the track in a later stage.'
     );
     expect(COACH_CARDS[HUB_FIRST_OPEN_CARD_ID].text).toBe(
-      "This camp is your career: train, buy, fight. The Scribe's Library explains everything — it's all in the Codex."
+      "Start in the Colosseum: win your first duel, then take the Doctore's Test. Train and buy gear between fights — the gold Next step bar under the tabs always says what to do next."
     );
     expect(COACH_CARDS.BRIEF_records_house.text).toBe(
       'Your career, written down: Triumphs, the Codex, and every word of the arena explained. Nothing here is lost.'
