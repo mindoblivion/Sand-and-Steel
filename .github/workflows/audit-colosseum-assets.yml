@@ -11,6 +11,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: audit-colosseum-assets-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   inspect-assets:
     name: Inspect archive contents and GLB rig metadata
