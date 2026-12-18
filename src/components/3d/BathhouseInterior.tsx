@@ -800,6 +800,8 @@ export function BathhouseInterior({ onExit, onRecordKeeperVisit, startWithRumors
         <KenneyProp propId="kenney_lantern_post" position={[-11, 0, 4.2]} />
         {/* BLENDER-REFINE: amphora cluster between obelisk and greenery */}
         <BlenderProp propId="blender_amphora_cluster" position={[11, 0, 0]} rotationY={-Math.PI / 2} />
+        {/* BLENDER-WAVE2: lit oil-lamp stand opposite the amphorae */}
+        <BlenderProp propId="blender_oil_lamp_stand" position={[-11, 0, 0]} rotationY={Math.PI / 2} />
         <Pool position={[-3, 0, -2.5]} size={[4.5, 2.5]} waterColor="#7dd3fc" waterY={0.32} />
         <Pool position={[3, 0, -2.5]} size={[5, 3]} waterColor="#38bdf8" waterY={0.3} />
         <Pool position={[9, 0, -2.5]} size={[2.5, 2.5]} waterColor="#1d4ed8" waterY={0.28} />

@@ -821,6 +821,10 @@ export function GladiatorAcademyInterior({
             display at Rufus's end of the hall */}
         <BlenderProp propId="blender_banner_stand" position={[-10.5, 0, 3]} rotationY={Math.PI / 2} />
         <BlenderProp propId="blender_shield_display" position={[10.5, 0, -2.5]} rotationY={-Math.PI / 2} />
+        {/* BLENDER-WAVE2: aquila standard on the brazier/banner wall,
+            helmet display extending Rufus's end of the hall */}
+        <BlenderProp propId="blender_aquila_standard" position={[-10.5, 0, -0.5]} rotationY={Math.PI / 2} />
+        <BlenderProp propId="blender_helmet_display" position={[10.5, 0, -5.5]} rotationY={-Math.PI / 2} />
         <DrillLanes />
         <Mirror position={[-4, 1.4, -4.7]} />
         <Mirror position={[2, 1.4, -4.7]} />

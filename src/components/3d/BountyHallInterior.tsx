@@ -899,6 +899,10 @@ export function BountyHallInterior({ onExit, onOpenServices, onRecordKeeperVisit
         <Cc0Prop propId="kaykit_torch_lit" position={[-2, 0.55, 4.2]} />
         {/* BLENDER-REFINE: original trophy cup on the memorial row */}
         <BlenderProp propId="blender_trophy_cup" position={[-3.6, 0, 0.6]} rotationY={-Math.PI / 2} />
+        {/* BLENDER-WAVE2: aquila standard + prize coin chest extending
+            the memorial row */}
+        <BlenderProp propId="blender_aquila_standard" position={[-3.6, 0, -2.2]} rotationY={-Math.PI / 2} />
+        <BlenderProp propId="blender_coin_chest" position={[-6.8, 0, 0.6]} rotationY={-Math.PI / 2} />
         <Torch position={[-8.5, 0, -5.8]} />
         <Torch position={[8.5, 0, -5.8]} />
         <ContractBoard position={[-5.5, 0, -5.9]} />

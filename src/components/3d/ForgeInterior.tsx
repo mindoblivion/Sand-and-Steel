@@ -794,6 +794,8 @@ export function ForgeInterior({ onExit, onOpenShop, onOpenTemper, onRecordKeeper
         <ArenaProp propId="weapon_rack" position={[-6.6, 0, 2.6]} rotationY={Math.PI / 2} />
         {/* BLENDER-REFINE: shield-and-gladii display on the racks wall */}
         <BlenderProp propId="blender_shield_display" position={[-6.6, 0, -0.6]} rotationY={Math.PI / 2} />
+        {/* BLENDER-WAVE2: galea helmet display on the racks wall */}
+        <BlenderProp propId="blender_helmet_display" position={[-6.6, 0, -3.4]} rotationY={Math.PI / 2} />
         <ContactShadow position={[0, 0.012, -4.0]} scale={[6.4, 4.2]} opacity={0.5} />
         <ContactShadow position={[-3.4, 0.012, -2.9]} scale={[2.2, 2.2]} />
         <ContactShadow position={[3.4, 0.012, -2.9]} scale={[2.2, 2.2]} />

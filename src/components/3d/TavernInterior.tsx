@@ -903,6 +903,10 @@ export function TavernInterior({ onExit, onOpenServices, onRecordKeeperVisit }: 
         {/* BLENDER-REFINE: amphora clusters along the side walls */}
         <BlenderProp propId="blender_amphora_cluster" position={[-6.2, 0, 0.5]} rotationY={0.4} />
         <BlenderProp propId="blender_amphora_cluster" position={[6.2, 0, 0.5]} rotationY={-0.4} />
+        {/* BLENDER-WAVE2: prize coin chest + lit oil-lamp stand along
+            the side walls, between kegs and amphorae */}
+        <BlenderProp propId="blender_coin_chest" position={[6.2, 0, -1.4]} rotationY={-Math.PI / 2} />
+        <BlenderProp propId="blender_oil_lamp_stand" position={[-6.2, 0, -1.4]} rotationY={Math.PI / 2} />
         <TavernPlayerRig
           onExitRef={onExitRef}
           keysRef={keysPressed}
