@@ -1,5 +1,5 @@
 /**
- * BLENDER-REFINE (Dec 13 2026) — registry vs shipped files.
+ * BLENDER-REFINE (Dec 13 2026) + BLENDER-WAVE2 (Dec 18 2026) — registry vs shipped files.
  * Every original Blender hero prop GLB exists under public/, is
  * self-contained (flat materials, no textures at all), carries the
  * meshopt decoder contract, and the set stays inside its byte budget
@@ -23,8 +23,8 @@ function glbJson(path: string) {
 }
 
 describe('blender-refine prop wiring', () => {
-  test('4 original hero props registered with sources and scales', () => {
-    expect(BLENDER_PROP_MODELS).toHaveLength(4);
+  test('8 original hero props registered with sources and scales', () => {
+    expect(BLENDER_PROP_MODELS).toHaveLength(8);
     for (const prop of BLENDER_PROP_MODELS) {
       expect(prop.source).toContain('Original Blender model');
       expect(prop.defaultScale).toBeGreaterThan(0);
@@ -42,8 +42,9 @@ describe('blender-refine prop wiring', () => {
       expect(json.images ?? []).toHaveLength(0);
       expect(json.animations ?? []).toHaveLength(0);
     }
-    // Measured 53,348 bytes at landing; budget guards the pin raise.
-    expect(total).toBeLessThanOrEqual(56_000);
+    // Measured 53,348 (Dec 13) + 80,896 (wave2) = 134,244 bytes;
+    // budget guards the pin raises.
+    expect(total).toBeLessThanOrEqual(140_000);
   });
 
   test('license ledger carries the BLENDER-REFINE rows and keeps prior sections', () => {
@@ -52,6 +53,7 @@ describe('blender-refine prop wiring', () => {
       'utf8',
     );
     expect(ledger).toContain('BLENDER-REFINE');
+    expect(ledger).toContain('BLENDER-WAVE2');
     expect(ledger).toContain('Original Blender model');
     expect(ledger).toContain('## TITLE ART');
     expect(ledger).toContain('## KENNEY-CC0');

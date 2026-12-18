@@ -56,6 +56,14 @@
  * models, so all three pins rise deliberately to measured + ~16 KB:
  * public 33,340,000 (measured 33,324,108) / GLBs 19,085,000
  * (measured 19,068,020) / models 17,920,000 (measured 17,901,516).
+ * BLENDER-WAVE2 (Dec 18 2026): 4 more original Blender hero props
+ * (aquila standard, helmet display, coin chest, oil-lamp stand;
+ * 80,896 bytes, meshopt, no textures) wired into five interiors.
+ * Headroom before the set was 15,892 public / 16,980 GLB / 18,484
+ * models (live main cf6f8c7, measured public 33,324,108), so all
+ * three pins rise deliberately to measured + ~15-18 KB:
+ * public 33,420,000 (measured 33,405,004) / GLBs 19,165,000
+ * (measured 19,148,916) / models 18,000,000 (measured 17,982,412).
  *
  * Run with: bun test src/utils/assetPayload.test.ts
  */
@@ -116,15 +124,15 @@ describe('COMPRESSION-1B shipping payload pins', () => {
 
   test('shipping GLBs stay within the 1B pin', () => {
     expect(payload.glbCount).toBeGreaterThan(0);
-    expect(payload.glbBytes).toBeLessThanOrEqual(19_085_000);
+    expect(payload.glbBytes).toBeLessThanOrEqual(19_165_000);
   });
 
   test('shipping public/ stays within the 1B pin', () => {
-    expect(payload.publicBytes).toBeLessThanOrEqual(33_340_000);
+    expect(payload.publicBytes).toBeLessThanOrEqual(33_420_000);
   });
 
   test('public/models/ stays within the 1B pin', () => {
-    expect(payload.modelsBytes).toBeLessThanOrEqual(17_920_000);
+    expect(payload.modelsBytes).toBeLessThanOrEqual(18_000_000);
   });
 
   // MUSIC-OPUS: music was the largest non-GLB payload (11,404,407 bytes).
