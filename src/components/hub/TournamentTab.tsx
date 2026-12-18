@@ -20,8 +20,8 @@ import { longMemoryIntelLine } from '../../utils/longMemory';
 // the generated row's own numbers: no shift, purse or studied-class sentence is
 // restated here.
 import { grudgeBoutStatuses, grudgeProfileLine } from '../../utils/grudgeBouts';
-import { RIVAL_SCHOOL_OPPONENT } from '../../data/rivalSchools';
-import { rivalSchoolChallengeState, resolveRivalryProgress } from '../../utils/rivalSchools';
+import { RIVAL_SCHOOL_OPPONENT, RIVAL_SCHOOL_REMATCH_OPPONENTS } from '../../data/rivalSchools';
+import { rivalSchoolChallengeState, resolveRivalryProgress, resolveRivalSchoolRematchProgress } from '../../utils/rivalSchools';
 import { resolveStoryState } from '../../utils/storyState';
 import { TRIAL_OF_ENDURANCE_OPPONENTS } from '../../data/trialOfEndurance';
 import { resolveTrialOfEndurance, trialOfEnduranceOpponentFor } from '../../utils/trialOfEndurance';
@@ -63,7 +63,7 @@ interface TournamentTabProps {
    */
   onEnterLegendBout?: (opp: OpponentConfig) => void;
   /** Rival Schools — opens the dedicated first challenge through the pre-fight card. */
-  onSelectRivalBout?: () => void;
+  onSelectRivalBout?: (opponent: OpponentConfig) => void;
   /** Trial of Endurance — opens the next authored round through the pre-fight card. */
   onSelectTrialBout?: (opponent: OpponentConfig) => void;
 }
@@ -77,6 +77,8 @@ export const TournamentTab: React.FC<TournamentTabProps> = ({
 }) => {
   const rivalry = resolveRivalryProgress(profile);
   const rivalryStatus = rivalSchoolChallengeState(profile);
+  const rematch = resolveRivalSchoolRematchProgress(profile);
+  const displayedRivalOpponent = rivalryStatus === 'completed' ? rematch.nextOpponent : RIVAL_SCHOOL_OPPONENT;
   const trial = resolveTrialOfEndurance(profile);
   const tierThreeBossId = ALL_OPPONENTS.find((row) => row.tier === 3 && isLadderBoss(row))?.id;
   const trialUnlocked = resolveStoryState(profile).chapter >= 5 && !!tierThreeBossId && profile.defeatedOpponentIds.includes(tierThreeBossId);
@@ -115,7 +117,7 @@ export const TournamentTab: React.FC<TournamentTabProps> = ({
           </span>
           <span className="text-[10px] font-mono uppercase tracking-wider text-amber-200">
             {rivalryStatus === 'completed'
-              ? 'Challenge complete'
+              ? rematch.completed ? 'Rematch circuit complete' : `Rematch stage ${rematch.stage + 1}/3`
               : !rivalryUnlocked
                 ? 'Chapter 2 locked'
                 : rivalryStatus === 'awaiting_retry'
@@ -124,25 +126,41 @@ export const TournamentTab: React.FC<TournamentTabProps> = ({
           </span>
         </div>
         <h3 className="font-serif font-black text-xl text-amber-100 mb-1">
-          {RIVAL_SCHOOL_OPPONENT.name}
+          {displayedRivalOpponent?.name ?? 'The Rival Ludus'}
         </h3>
         <p className="text-sm text-neutral-300 font-serif italic mb-3">
-          {RIVAL_SCHOOL_OPPONENT.title}. A champion from another ludus has challenged your school.
-          This bout stands apart from the ordinary tier ladder.
+          {rivalryStatus === 'completed'
+            ? rematch.completed
+              ? 'The Rival Ludus has exhausted its champion line. Your school has earned the final word.'
+              : `${displayedRivalOpponent?.title}. A stronger contender steps forward; losses remain retryable and every accepted victory advances the circuit.`
+            : `${RIVAL_SCHOOL_OPPONENT.title}. A champion from another ludus has challenged your school. This bout stands apart from the ordinary tier ladder.`}
         </p>
         <div className="flex flex-wrap gap-x-4 gap-y-1 text-[10px] font-mono text-neutral-400 mb-4">
-          <span>ATTEMPTS {rivalry.attempts}</span>
-          <span>WINS {rivalry.wins}</span>
-          <span>LOSSES {rivalry.losses}</span>
+          {rivalryStatus === 'completed' ? (
+            <>
+              <span>RE-MATCH WINS {rematch.wins}/3</span>
+              <span>LOSSES {rematch.losses}</span>
+              <span>ATTEMPTS {rematch.attempts}</span>
+            </>
+          ) : (
+            <>
+              <span>ATTEMPTS {rivalry.attempts}</span>
+              <span>WINS {rivalry.wins}</span>
+              <span>LOSSES {rivalry.losses}</span>
+            </>
+          )}
+          {displayedRivalOpponent && !rematch.completed && (
+            <span>REWARD {displayedRivalOpponent.rewardGold} GOLD · {displayedRivalOpponent.rewardFame} FAME</span>
+          )}
         </div>
         <button
           type="button"
-          disabled={!rivalryUnlocked || rivalryStatus === 'completed' || !onSelectRivalBout}
-          onClick={() => onSelectRivalBout?.()}
+          disabled={!rivalryUnlocked || (rivalryStatus === 'completed' && rematch.completed) || !onSelectRivalBout || !displayedRivalOpponent}
+          onClick={() => displayedRivalOpponent && onSelectRivalBout?.(displayedRivalOpponent)}
           className="w-full sm:w-auto rounded-xl border border-rose-500/70 bg-rose-950 px-5 py-3 text-xs font-mono font-bold uppercase tracking-wider text-rose-100 transition hover:bg-rose-900 disabled:cursor-not-allowed disabled:opacity-40"
         >
           {rivalryStatus === 'completed'
-            ? 'Rival defeated'
+            ? rematch.completed ? 'Rival circuit complete' : `Fight rematch ${rematch.stage + 1}/3`
             : !rivalryUnlocked
               ? 'Unlocks in Chapter 2'
               : rivalryStatus === 'awaiting_retry'
