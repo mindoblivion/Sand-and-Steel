@@ -10,7 +10,7 @@ import { PreFightModal } from './PreFightModal';
 import { FacilitiesPanel } from './FacilitiesPanel';
 import type { FacilityId } from '../../utils/facilityProgression';
 import { DOCTORE_TEST_OPPONENT } from '../../data/opponents';
-import { RIVAL_SCHOOL_BRIEFING, RIVAL_SCHOOL_OPPONENT } from '../../data/rivalSchools';
+import { RIVAL_SCHOOL_BRIEFING } from '../../data/rivalSchools';
 import {
   NOVICE_BOUT_BRIEFING,
   isDoctoreTestOpponent,
@@ -107,7 +107,7 @@ interface GladiatorSchoolHubProps {
    */
   onEnterDoctoreTest?: (restriction: DoctoreTestRestriction, mode?: BoutMode) => void;
   /** Rival Schools — commits the dedicated bout after the shared pre-fight card. */
-  onEnterRivalBout?: (mode?: BoutMode) => void;
+  onEnterRivalBout?: (opponent: OpponentConfig, mode?: BoutMode) => void;
   /** Trial of Endurance — enters the currently unlocked authored round. */
   onEnterTrialBout?: (opponent: OpponentConfig, mode?: BoutMode) => void;
   /** P2 — a Triumph bought from the Library's Triumphs page; `App` writes it. */
@@ -397,11 +397,11 @@ export const GladiatorSchoolHub: React.FC<GladiatorSchoolHubProps> = ({
               setTrialBoutSelected(false);
               setSelectedOpponent(opp);
             }}
-            onSelectRivalBout={() => {
+            onSelectRivalBout={(opponent) => {
               setTestRestriction(null);
               setTrialBoutSelected(false);
               setRivalBoutSelected(true);
-              setSelectedOpponent(RIVAL_SCHOOL_OPPONENT);
+              setSelectedOpponent(opponent);
             }}
             onSelectTrialBout={(opponent) => {
               setTestRestriction(null);
@@ -517,7 +517,7 @@ export const GladiatorSchoolHub: React.FC<GladiatorSchoolHubProps> = ({
             setTestRestriction(null);
             setRivalBoutSelected(false);
             setTrialBoutSelected(false);
-            if (isRivalBout && onEnterRivalBout) onEnterRivalBout(mode);
+            if (isRivalBout && onEnterRivalBout) onEnterRivalBout(opp, mode);
             else if (isTrialBout && onEnterTrialBout) onEnterTrialBout(opp, mode);
             else if (restriction && onEnterDoctoreTest) onEnterDoctoreTest(restriction, mode);
             else onSelectOpponent(opp, mode);

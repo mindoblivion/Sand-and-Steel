@@ -4,7 +4,7 @@ import type {
   PlayerProfile,
   RivalryProgress,
 } from '../types/game';
-import { RIVAL_SCHOOL_OPPONENT_ID } from '../data/rivalSchools';
+import { isRivalSchoolOpponentId, RIVAL_SCHOOL_OPPONENT_ID, RIVAL_SCHOOL_REMATCH_OPPONENTS } from '../data/rivalSchools';
 
 export type RivalSchoolChallengeState = 'available' | 'awaiting_retry' | 'completed';
 
@@ -16,6 +16,18 @@ export interface ResolvedRivalryProgress {
   completed: boolean;
   lastOutcome?: 'win' | 'loss';
 }
+
+export interface ResolvedRivalSchoolRematchProgress {
+  unlocked: boolean;
+  stage: number;
+  attempts: number;
+  wins: number;
+  losses: number;
+  completed: boolean;
+  lastOutcome?: 'win' | 'loss';
+  nextOpponent: OpponentConfig | null;
+}
+
 
 export interface RivalDuelExclusions {
   exhibition?: boolean;
@@ -68,6 +80,38 @@ export function resolveRivalryProgress(
   };
 }
 
+/** Read the three-step post-victory circuit without changing the Chapter 2 gate. */
+export function resolveRivalSchoolRematchProgress(
+  profile: PlayerProfile | null | undefined
+): ResolvedRivalSchoolRematchProgress {
+  const initial = resolveRivalryProgress(profile);
+  if (!initial.completed) {
+    return { unlocked: false, stage: 0, attempts: 0, wins: 0, losses: 0, completed: false, nextOpponent: null };
+  }
+  const raw = (profile?.story?.rivalry ?? {}) as Record<string, unknown>;
+  const wins = safeCount(raw.rematchWins);
+  const losses = safeCount(raw.rematchLosses);
+  const attempts = Math.max(safeCount(raw.rematchAttempts), wins + losses);
+  const lastOutcome = raw.lastRematchOutcome === 'win' || raw.lastRematchOutcome === 'loss'
+    ? raw.lastRematchOutcome
+    : undefined;
+  const completed = raw.rematchCompleted === true
+    && raw.rematchStage === 3
+    && wins >= 3
+    && lastOutcome === 'win';
+  const stage = completed ? 3 : Math.min(2, wins);
+  return {
+    unlocked: true,
+    stage,
+    attempts,
+    wins,
+    losses,
+    completed,
+    lastOutcome,
+    nextOpponent: completed ? null : (RIVAL_SCHOOL_REMATCH_OPPONENTS[stage] ?? null),
+  };
+}
+
 export function rivalSchoolChallengeState(
   profile: PlayerProfile | null | undefined
 ): RivalSchoolChallengeState {
@@ -86,7 +130,7 @@ export function isRivalSchoolOpponent(
   opponent: OpponentConfig | null | undefined
 ): boolean {
   return !!opponent &&
-    opponent.id === RIVAL_SCHOOL_OPPONENT_ID &&
+    isRivalSchoolOpponentId(opponent.id) &&
     opponent.isBoss !== true &&
     opponent.featureBout !== true &&
     opponent.bountyBout !== true &&
@@ -138,10 +182,38 @@ export function settleRivalSchoolBout(
   stats: DuelStatistics | null | undefined,
   exclusions: RivalDuelExclusions = {}
 ): PlayerProfile {
-  if (!isValidRivalDuelOutcome(opponent, didWin, rewardSettlementAccepted, stats, exclusions)) {
+  if (!isValidRivalDuelOutcome(opponent, didWin, rewardSettlementAccepted, stats, exclusions) || !opponent) {
     return profile;
   }
 
+  const rematchIndex = RIVAL_SCHOOL_REMATCH_OPPONENTS.findIndex((row) => row.id === opponent.id);
+  if (rematchIndex >= 0) {
+    const current = resolveRivalSchoolRematchProgress(profile);
+    if (!current.unlocked || current.completed || current.nextOpponent?.id !== opponent.id) return profile;
+    const attempts = current.attempts + 1;
+    const wins = current.wins + (didWin ? 1 : 0);
+    const losses = current.losses + (didWin ? 0 : 1);
+    const stage = didWin ? Math.min(3, current.stage + 1) : current.stage;
+    const completed = didWin && stage === 3;
+    const next: RivalryProgress = {
+      ...(profile.story?.rivalry ?? {}),
+      rematchAttempts: attempts,
+      rematchWins: wins,
+      rematchLosses: losses,
+      rematchStage: stage,
+      rematchCompleted: completed,
+      lastRematchOutcome: didWin ? 'win' : 'loss',
+    };
+    return {
+      ...profile,
+      story: {
+        ...(profile.story ?? {}),
+        rivalry: next,
+      },
+    };
+  }
+
+  if (opponent.id !== RIVAL_SCHOOL_OPPONENT_ID) return profile;
   const current = resolveRivalryProgress(profile);
   if (current.completed) return profile;
 
@@ -155,6 +227,11 @@ export function settleRivalSchoolBout(
     losses,
     completed: didWin,
     lastOutcome: didWin ? 'win' : 'loss',
+    rematchStage: 0,
+    rematchAttempts: 0,
+    rematchWins: 0,
+    rematchLosses: 0,
+    rematchCompleted: false,
   };
 
   return {

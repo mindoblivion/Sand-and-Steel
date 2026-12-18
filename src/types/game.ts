@@ -1051,6 +1051,13 @@ export interface RivalryProgress {
   losses?: number;
   completed?: boolean;
   lastOutcome?: 'win' | 'loss';
+  /** Sequential post-challenge rematch circuit; stage advances only on accepted wins. */
+  rematchStage?: number;
+  rematchAttempts?: number;
+  rematchWins?: number;
+  rematchLosses?: number;
+  rematchCompleted?: boolean;
+  lastRematchOutcome?: 'win' | 'loss';
 }
 
 /** Accepted progression for the three-round Colosseum Trial of Endurance. */

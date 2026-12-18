@@ -3,11 +3,12 @@ import { describe, expect, test } from 'bun:test';
 import type { DuelStatistics, OpponentConfig, PlayerProfile } from '../types/game';
 import { readFileSync } from 'node:fs';
 import { createNewProfile } from '../services/storage';
-import { RIVAL_SCHOOL_OPPONENT } from '../data/rivalSchools';
+import { RIVAL_SCHOOL_OPPONENT, RIVAL_SCHOOL_REMATCH_OPPONENTS } from '../data/rivalSchools';
 import {
   isRivalSchoolChallengeWon,
   rivalSchoolChallengeState,
   resolveRivalryProgress,
+  resolveRivalSchoolRematchProgress,
   settleRivalSchoolBout,
 } from './rivalSchools';
 import { resolveChapterGates, resolveStoryState } from './storyState';
@@ -212,5 +213,69 @@ describe('Rival Schools — first challenge record', () => {
       { ...validStats(), goldEarned: Number.NaN }
     );
     expect(malformed.story).toBeUndefined();
+  });
+});
+
+
+describe('Rival Schools — escalating rematch circuit', () => {
+  const firstWin = () => settleRivalSchoolBout(fresh(), RIVAL_SCHOOL_OPPONENT, true, true, validStats());
+
+  test('the first challenge unlocks a three-stage circuit without changing the Chapter 2 win flag', () => {
+    const won = firstWin();
+    expect(isRivalSchoolChallengeWon(won)).toBe(true);
+    expect(resolveRivalSchoolRematchProgress(won)).toMatchObject({
+      unlocked: true, stage: 0, attempts: 0, wins: 0, losses: 0, completed: false,
+      nextOpponent: { id: RIVAL_SCHOOL_REMATCH_OPPONENTS[0].id },
+    });
+  });
+
+  test('rematches cannot be fought before the first challenge or out of order', () => {
+    const profile = fresh();
+    const beforeFirstWin = settleRivalSchoolBout(profile, RIVAL_SCHOOL_REMATCH_OPPONENTS[0], true, true, validStats());
+    expect(beforeFirstWin).toBe(profile);
+
+    const won = firstWin();
+    const skipped = settleRivalSchoolBout(won, RIVAL_SCHOOL_REMATCH_OPPONENTS[1], true, true, validStats());
+    expect(skipped).toBe(won);
+    expect(resolveRivalSchoolRematchProgress(skipped).stage).toBe(0);
+  });
+
+  test('losses remain retryable at the same stage and accepted wins escalate the opponent', () => {
+    const won = firstWin();
+    const first = RIVAL_SCHOOL_REMATCH_OPPONENTS[0];
+    const loss = settleRivalSchoolBout(won, first, false, true, validStats());
+    expect(resolveRivalSchoolRematchProgress(loss)).toMatchObject({
+      stage: 0, attempts: 1, wins: 0, losses: 1, nextOpponent: { id: first.id },
+    });
+
+    const stageOne = settleRivalSchoolBout(loss, first, true, true, validStats());
+    expect(resolveRivalSchoolRematchProgress(stageOne)).toMatchObject({
+      stage: 1, attempts: 2, wins: 1, losses: 1,
+      nextOpponent: { id: RIVAL_SCHOOL_REMATCH_OPPONENTS[1].id },
+    });
+
+    const stageTwo = settleRivalSchoolBout(stageOne, RIVAL_SCHOOL_REMATCH_OPPONENTS[1], true, true, validStats());
+    expect(resolveRivalSchoolRematchProgress(stageTwo)).toMatchObject({
+      stage: 2, wins: 2, nextOpponent: { id: RIVAL_SCHOOL_REMATCH_OPPONENTS[2].id },
+    });
+  });
+
+  test('the final accepted victory completes the circuit exactly once', () => {
+    const won = firstWin();
+    const stageOne = settleRivalSchoolBout(won, RIVAL_SCHOOL_REMATCH_OPPONENTS[0], true, true, validStats());
+    const stageTwo = settleRivalSchoolBout(stageOne, RIVAL_SCHOOL_REMATCH_OPPONENTS[1], true, true, validStats());
+    const complete = settleRivalSchoolBout(stageTwo, RIVAL_SCHOOL_REMATCH_OPPONENTS[2], true, true, validStats());
+    expect(resolveRivalSchoolRematchProgress(complete)).toMatchObject({
+      stage: 3, attempts: 3, wins: 3, losses: 0, completed: true, nextOpponent: null,
+    });
+    expect(settleRivalSchoolBout(complete, RIVAL_SCHOOL_REMATCH_OPPONENTS[2], true, true, validStats())).toBe(complete);
+  });
+
+  test('a rejected purse or technical exit cannot advance a rematch stage', () => {
+    const won = firstWin();
+    const opponent = RIVAL_SCHOOL_REMATCH_OPPONENTS[0];
+    expect(settleRivalSchoolBout(won, opponent, true, false, validStats())).toBe(won);
+    const malformed = { ...validStats(), damageDealt: Number.NaN };
+    expect(settleRivalSchoolBout(won, opponent, false, true, malformed)).toBe(won);
   });
 });

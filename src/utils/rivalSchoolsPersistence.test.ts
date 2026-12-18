@@ -6,9 +6,10 @@ import {
   loadSavedProfile,
   saveProfile,
 } from '../services/storage';
-import { RIVAL_SCHOOL_OPPONENT } from '../data/rivalSchools';
+import { RIVAL_SCHOOL_OPPONENT, RIVAL_SCHOOL_REMATCH_OPPONENTS } from '../data/rivalSchools';
 import {
   resolveRivalryProgress,
+  resolveRivalSchoolRematchProgress,
   settleRivalSchoolBout,
 } from './rivalSchools';
 import type { DuelStatistics } from '../types/game';
@@ -83,4 +84,51 @@ describe('Rival Schools — save/reload persistence', () => {
     });
     expect(JSON.parse(store.get(PROFILE_STORAGE_KEY)!).story.rivalry.completed).toBe(true);
   });
+  test('the escalating rematch stage and retry record survive save/reload', () => {
+    store.clear();
+    const initial = settleRivalSchoolBout(
+      createNewProfile('Rival Circuit Persistence'),
+      RIVAL_SCHOOL_OPPONENT,
+      true,
+      true,
+      stats(),
+    );
+    expect(saveProfile(initial)).toBe(true);
+
+    const afterInitialReload = loadSavedProfile()!;
+    const stageOne = settleRivalSchoolBout(
+      afterInitialReload,
+      RIVAL_SCHOOL_REMATCH_OPPONENTS[0],
+      true,
+      true,
+      stats(),
+    );
+    expect(saveProfile(stageOne)).toBe(true);
+    const afterStageOneReload = loadSavedProfile()!;
+    expect(resolveRivalSchoolRematchProgress(afterStageOneReload)).toMatchObject({
+      stage: 1,
+      attempts: 1,
+      wins: 1,
+      losses: 0,
+      nextOpponent: { id: RIVAL_SCHOOL_REMATCH_OPPONENTS[1].id },
+    });
+
+    const loss = settleRivalSchoolBout(
+      afterStageOneReload,
+      RIVAL_SCHOOL_REMATCH_OPPONENTS[1],
+      false,
+      true,
+      stats(),
+    );
+    expect(saveProfile(loss)).toBe(true);
+    const afterLossReload = loadSavedProfile()!;
+    expect(resolveRivalSchoolRematchProgress(afterLossReload)).toMatchObject({
+      stage: 1,
+      attempts: 2,
+      wins: 1,
+      losses: 1,
+      nextOpponent: { id: RIVAL_SCHOOL_REMATCH_OPPONENTS[1].id },
+    });
+  });
+
 });

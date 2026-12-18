@@ -1051,9 +1051,16 @@ export function App({ initialProfile = null, currentScreen: initialScreen = 'tit
     handleEnterDuel(opponent);
   };
 
-  /** Rival Schools — enter the dedicated challenge, not a ladder or grudge row. */
-  const handleEnterRivalBout = (mode: BoutMode = DEFAULT_BOUT_MODE) => {
-    handleEnterDuel(RIVAL_SCHOOL_OPPONENT, mode, true);
+  /** Rival Schools — enter the selected dedicated challenge/rematch, never a ladder or grudge row. */
+  const handleEnterRivalBout = (
+    opponent: OpponentConfig = RIVAL_SCHOOL_OPPONENT,
+    mode: BoutMode = DEFAULT_BOUT_MODE
+  ) => {
+    if (opponent.id === RIVAL_SCHOOL_OPPONENT.id) {
+      handleEnterDuel(RIVAL_SCHOOL_OPPONENT, mode, true);
+    } else {
+      handleEnterDuel(opponent, mode, true);
+    }
   };
 
   /** Trial of Endurance — enter the currently offered authored round. */
@@ -1645,12 +1652,22 @@ export function App({ initialProfile = null, currentScreen: initialScreen = 'tit
       );
       if (rivalSettled !== settledProfile) {
         settledProfile = rivalSettled;
+        const isRematch = activeOpponent.id !== RIVAL_SCHOOL_OPPONENT.id;
+        const rematchComplete = rivalSettled.story?.rivalry?.rematchCompleted === true;
         storyLines.push(
-          didWin
-            ? 'The rival champion has fallen. Your school’s name is carried into the Colosseum record.'
-            : stats.outcome === 'withdrawn'
-              ? 'You yielded the bout. The rival leads the record, but the challenge remains open for a rematch.'
-              : 'The rival champion has taken this bout. The challenge remains open; you may return to answer it.'
+          isRematch
+            ? didWin
+              ? rematchComplete
+                ? 'The Rival Ludus circuit is complete. Three escalating contenders have fallen; your school has earned the final word.'
+                : `${activeOpponent.name} has fallen. A stronger contender will answer your next challenge.`
+              : stats.outcome === 'withdrawn'
+                ? `You yielded to ${activeOpponent.name}. This rematch remains open for another attempt.`
+                : `${activeOpponent.name} has taken this rematch. The same stage remains open; return when ready.`
+            : didWin
+              ? 'The rival champion has fallen. Your school’s name is carried into the Colosseum record.'
+              : stats.outcome === 'withdrawn'
+                ? 'You yielded the bout. The rival leads the record, but the challenge remains open for a rematch.'
+                : 'The rival champion has taken this bout. The challenge remains open; you may return to answer it.'
         );
       }
     }
