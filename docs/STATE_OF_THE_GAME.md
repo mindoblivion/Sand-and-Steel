@@ -1,6 +1,6 @@
 # STATE OF THE GAME
 
-**Snapshot:** 2026-12-12  
+**Snapshot:** 2026-12-18 (see the Dec 18 reconciliation at the end; earlier dated sections are history)  
 **Cleanup baseline:** `v0.1-cleanup` → `b4faedeb92131fd10392989360a850cc310cda8e`  
 **Current branch heads:** `main` is authoritative; always read its live SHA from GitHub before building. The old `release/colosseum-60d` ref is absent from the current branch list; `main` is the only active release source.  
 **Product target:** *Sand & Steel: Rival of the Arena* — Android-first, Colosseum-only career vertical slice  
@@ -49,7 +49,7 @@ Deferred from the 60-day Colosseum release candidate; preserve existing work unl
 ## Rules for future AI coding sessions
 
 1. Read this file and the linked acceptance checklist before proposing or changing code.
-2. Treat live `main` and `release/colosseum-60d` refs as authoritative; verify their SHAs rather than trusting historical notes.
+2. Treat live `main` as authoritative (`release/colosseum-60d` no longer exists — see the Dec 12 reconciliation); verify its SHA rather than trusting historical notes.
 3. Do not rebuild, reintroduce or expand cut systems without explicit owner approval.
 4. Prefer the smallest evidence-based fix. Audit before editing and add/update tests for changed behavior.
 5. Never claim device verification from CI. Record the exact APK commit SHA and physical test results.
@@ -99,3 +99,27 @@ This dated addendum supersedes earlier snapshot claims where they conflict with 
 - The Android release workflow is manual rehearsal or approved tag/main release only. The rehearsal path uses rehearsal-only credentials and must never be uploaded to Play. The release path alone can use the production upload key and verifies signer identity.
 - The current physical-device acceptance checklist now names `main` as the candidate source. No physical-device acceptance, measured FPS, 15-minute thermal run, or Play Console upload is claimed by this source update.
 - The old `release/colosseum-60d` branch no longer exists in the current GitHub branch list. Use `main` as the only active source; do not recreate the old branch from a stale commit.
+
+## Current-main reconciliation — 2026-12-18
+
+This dated addendum supersedes earlier snapshot claims where they conflict
+with live main. The live `main` ref is authoritative; do not rely on a
+hard-coded SHA from this document.
+
+- Rival Schools now has a three-stage rematch circuit (PR #621, closing
+  issue #620): three escalating rematch opponents unlock sequentially after
+  the Chapter 2 gate victory, losses are retryable, out-of-order or invalid
+  results cannot advance progress, and stage/wins/losses persist in the
+  profile story record. Regression and persistence tests cover it.
+- Blender wave-2 props are registered in the mesh-wave assets, placed in
+  interiors, covered by asset/payload/manifest tests and recorded in
+  `docs/license-ledger.md` (BLENDER-WAVE2).
+- At this audit, main commit `77371e858758` had green Environment gate
+  (run 50356081144) and Android bundle rehearsal (run 50356081062) runs.
+  That is CI evidence only — not physical-device acceptance, not a
+  production-signed build and not a Play upload.
+- Issue #458 (stable rehearsal signing) is closed (Dec 7, 2026); the
+  Nov 20 note above saying it "remains open" is superseded. Production
+  signing secrets, Play Console steps and device acceptance remain
+  owner gates; issue #329 (device acceptance) and #575 (low-end Android
+  performance + Play policy) remain open.
