@@ -134,6 +134,11 @@ export const BLENDER_PROP_MODELS: KenneyPropModel[] = [
   { id: 'blender_shield_display', path: '/models/props/prp_blender_shield_display.glb', source: 'Original Blender model (bronze shield + crossed gladii stand)', defaultScale: 1, placedIn: 'ForgeInterior + GladiatorAcademyInterior' },
   { id: 'blender_banner_stand', path: '/models/props/prp_blender_banner_stand.glb', source: 'Original Blender model (legion banner stand)', defaultScale: 1, placedIn: 'ColosseumInterior + GladiatorAcademyInterior' },
   { id: 'blender_amphora_cluster', path: '/models/props/prp_blender_amphora_cluster.glb', source: 'Original Blender model (terracotta amphora cluster)', defaultScale: 1, placedIn: 'TavernInterior + BathhouseInterior' },
+  // BLENDER-WAVE2 (Dec 18 2026): 4 more original Blender hero props.
+  { id: 'blender_aquila_standard', path: '/models/props/prp_blender_aquila_standard.glb', source: 'Original Blender model (legion aquila eagle standard)', defaultScale: 1, placedIn: 'GladiatorAcademyInterior + BountyHallInterior' },
+  { id: 'blender_helmet_display', path: '/models/props/prp_blender_helmet_display.glb', source: 'Original Blender model (gladiator galea helmet display)', defaultScale: 1, placedIn: 'ForgeInterior + GladiatorAcademyInterior' },
+  { id: 'blender_coin_chest', path: '/models/props/prp_blender_coin_chest.glb', source: 'Original Blender model (prize coin chest)', defaultScale: 1, placedIn: 'BountyHallInterior + TavernInterior' },
+  { id: 'blender_oil_lamp_stand', path: '/models/props/prp_blender_oil_lamp_stand.glb', source: 'Original Blender model (tripod oil-lamp stand)', defaultScale: 1, placedIn: 'BathhouseInterior + TavernInterior' },
 ];
 
 /**
