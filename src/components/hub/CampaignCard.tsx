@@ -1,7 +1,7 @@
 import React from 'react';
 import { PlayerProfile } from '../../types/game';
 import { Compass } from 'lucide-react';
-import { LEGEND_LINE, resolveStoryState, storyGateLine } from '../../utils/storyState';
+import { LEGEND_LINE, resolveStoryState, storyGateLine, storyNextStep } from '../../utils/storyState';
 
 interface CampaignCardProps {
   profile: PlayerProfile;
@@ -31,6 +31,7 @@ interface CampaignCardProps {
  */
 export const CampaignCard: React.FC<CampaignCardProps> = ({ profile }) => {
   const story = resolveStoryState(profile);
+  const nextStep = storyNextStep(story);
 
   return (
     <section
@@ -53,6 +54,13 @@ export const CampaignCard: React.FC<CampaignCardProps> = ({ profile }) => {
           </p>
         </div>
       </div>
+
+      {nextStep && (
+        <p data-next-step={nextStep.gateId} className="mt-4 rounded-xl border border-amber-400/60 bg-amber-500/10 px-3 py-2 text-xs sm:text-[13px] text-amber-100">
+          <span className="font-mono uppercase tracking-wider text-amber-300">Next step: </span>
+          {nextStep.text}. <span className="text-neutral-300">{nextStep.guidance}</span>
+        </p>
+      )}
 
       <ul className="mt-4 flex flex-col gap-2">
         {story.gates.map((gate) => (

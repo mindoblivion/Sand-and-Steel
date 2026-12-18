@@ -25,6 +25,7 @@ import { sounds } from '../../audio/soundEffects';
 import { resolveDisplayClock } from '../../utils/dayRollover';
 import { deriveRank } from '../../utils/rank';
 import { resolveActiveInjury } from '../../utils/injury';
+import { resolveStoryState, storyNextStep } from '../../utils/storyState';
 // STORY-3 — Chapter 2's Beat 3: Postumia's briefing on the tournament final, and
 // the legacy-named herald pointer while the Rival Schools challenge is unmet.
 import { FORTUNA_SHRINE_BRIEFING, isFortunaBriefingDue } from '../../utils/storyChapterTwo';
@@ -383,6 +384,19 @@ export const GladiatorSchoolHub: React.FC<GladiatorSchoolHubProps> = ({
           );
         })}
       </nav>
+
+      {/* Next step — the campaign's first actionable gate, on every tab.
+          Before this the only copy lived in Gladiator Stats, so a returning
+          player landing on the Colosseum had no stated objective. */}
+      {(() => {
+        const next = storyNextStep(resolveStoryState(playerProfile));
+        return next ? (
+          <div data-hub-next-step={next.gateId} className="w-full bg-amber-950/60 border-b border-amber-600/40 px-4 py-2 text-center text-xs sm:text-[13px] text-amber-100">
+            <span className="font-mono uppercase tracking-wider text-amber-300">Next step: </span>
+            {next.text}. <span className="text-neutral-300">{next.guidance}</span>
+          </div>
+        ) : null;
+      })()}
 
       {/* MAIN TAB CONTENT */}
       <main className="flex-1 p-4 sm:p-8">
