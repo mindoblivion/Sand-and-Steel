@@ -8869,3 +8869,14 @@ player progress is stored in `localStorage` (`src/services/storage.ts`).
 - `settleRaceCompletion` is the pure immutable transaction for best-time, career-counter and eligible gold changes. `App` owns persistence; the scene never writes storage. Invalid finish inputs, invalid gold balances and counter overflow fail closed. Abort/exit stays read-only.
 - Rival outcomes use the existing 100 ms photo-finish threshold. The race result screen shows the settled purse and career totals.
 - PR #354 main quality gate, environment gate and Android profiler APK build passed; post-merge main environment gate passed. Physical Samsung visual/performance acceptance remains outstanding. Wagers, track incidents and other racing risk/reward mechanics remain deferred.
+
+
+## Shared development toolkit
+Use https://github.com/mindoblivion/game-dev-toolkit and profiles/SAND-AND-STEEL.md plus profiles/BASELINE.md. This supplements the project-specific instructions above.
+
+## Tool selection
+- Graphify for tracing the React/Three.js architecture and dependencies.
+- Impeccable or Hallmark for focused mobile-landscape UI critique; choose one primary reviewer per pass.
+- Taste for visual direction, Humanizer for dialogue and UI copy, Diagram Design for combat/progression flows.
+- Last30Days for targeted market research. REA and Scrapling are optional, not required runtime dependencies.
+- Preserve the authoritative state-of-game handoff and Android acceptance checklist.
