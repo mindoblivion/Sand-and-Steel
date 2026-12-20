@@ -1,7 +1,9 @@
 /**
- * BLENDER-REFINE (Dec 13 2026) + BLENDER-WAVE2 (Dec 18 2026) — registry vs shipped files.
+ * BLENDER-REFINE (Dec 13 2026) + BLENDER-WAVE2 (Dec 18 2026) +
+ * BLENDER-WAVE3 (Dec 19 2026) — registry vs shipped files.
  * Every original Blender hero prop GLB exists under public/, is
- * self-contained (flat materials, no textures at all), carries the
+ * self-contained (Dec 13/18 flat materials; wave3 embeds procedural
+ * WebP albedo textures), carries the
  * meshopt decoder contract, and the set stays inside its byte budget
  * (the assetPayload pins were raised deliberately for this set).
  * Run with: bun test src/utils/blenderProps.test.ts
@@ -23,8 +25,8 @@ function glbJson(path: string) {
 }
 
 describe('blender-refine prop wiring', () => {
-  test('8 original hero props registered with sources and scales', () => {
-    expect(BLENDER_PROP_MODELS).toHaveLength(8);
+  test('12 original hero props registered with sources and scales', () => {
+    expect(BLENDER_PROP_MODELS).toHaveLength(12);
     for (const prop of BLENDER_PROP_MODELS) {
       expect(prop.source).toContain('Original Blender model');
       expect(prop.defaultScale).toBeGreaterThan(0);
@@ -32,19 +34,29 @@ describe('blender-refine prop wiring', () => {
     }
   });
 
-  test('every prop GLB ships self-contained with meshopt, no textures', () => {
+  test('every prop GLB ships self-contained with meshopt; only wave3 textured', () => {
     let total = 0;
     for (const prop of BLENDER_PROP_MODELS) {
       expect(existsSync(join(PUBLIC_DIR, prop.path))).toBe(true);
       total += statSync(join(PUBLIC_DIR, prop.path)).size;
       const json = glbJson(prop.path);
       expect(json.extensionsUsed ?? []).toContain('EXT_meshopt_compression');
-      expect(json.images ?? []).toHaveLength(0);
+      const wave3 = ['blender_murmillo_figure', 'blender_palus_post',
+        'blender_arena_gate', 'blender_lararium_shrine'].includes(prop.id);
+      if (wave3) {
+        // Procedural PIL albedo tiles embedded as WebP (Dec 19 2026).
+        expect(json.extensionsUsed ?? []).toContain('EXT_texture_webp');
+        expect((json.images ?? []).length).toBeGreaterThan(0);
+        for (const img of json.images) expect(img.mimeType).toBe('image/webp');
+      } else {
+        expect(json.images ?? []).toHaveLength(0);
+      }
       expect(json.animations ?? []).toHaveLength(0);
     }
-    // Measured 53,348 (Dec 13) + 80,896 (wave2) = 134,244 bytes;
-    // budget guards the pin raises.
-    expect(total).toBeLessThanOrEqual(140_000);
+    // Measured 53,348 (Dec 13) + 80,896 (wave2) + 235,112 (wave3
+    // textured character/props) = 369,356 bytes; budget guards the
+    // pin raises.
+    expect(total).toBeLessThanOrEqual(380_000);
   });
 
   test('license ledger carries the BLENDER-REFINE rows and keeps prior sections', () => {
@@ -54,6 +66,7 @@ describe('blender-refine prop wiring', () => {
     );
     expect(ledger).toContain('BLENDER-REFINE');
     expect(ledger).toContain('BLENDER-WAVE2');
+    expect(ledger).toContain('BLENDER-WAVE3');
     expect(ledger).toContain('Original Blender model');
     expect(ledger).toContain('## TITLE ART');
     expect(ledger).toContain('## KENNEY-CC0');

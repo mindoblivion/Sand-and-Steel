@@ -1059,6 +1059,50 @@
       "sourceSha256": "146d02d8b42b04b9c8b6d9d496c1d8a3ccabb4a0c70b642f088b3287dc35bde7",
       "outputSha256": "146d02d8b42b04b9c8b6d9d496c1d8a3ccabb4a0c70b642f088b3287dc35bde7",
       "outputBytes": 15240
+    },
+    {
+      "path": "public/models/props/prp_blender_murmillo_figure.glb",
+      "class": "static-tail",
+      "slice": "blender-wave3",
+      "texture": null,
+      "meshoptLevel": "high",
+      "sourceBytes": 68892,
+      "sourceSha256": "6c8c0018477d3211d4499188f432e338c86eb694dda8379051d8a276f5818d9a",
+      "outputSha256": "6c8c0018477d3211d4499188f432e338c86eb694dda8379051d8a276f5818d9a",
+      "outputBytes": 68892
+    },
+    {
+      "path": "public/models/props/prp_blender_palus_post.glb",
+      "class": "static-tail",
+      "slice": "blender-wave3",
+      "texture": null,
+      "meshoptLevel": "high",
+      "sourceBytes": 52276,
+      "sourceSha256": "c51bbf9c9af7c83e4d13b706d8cc3217f083858c0b66a7fff63666bf7d21d596",
+      "outputSha256": "c51bbf9c9af7c83e4d13b706d8cc3217f083858c0b66a7fff63666bf7d21d596",
+      "outputBytes": 52276
+    },
+    {
+      "path": "public/models/props/prp_blender_arena_gate.glb",
+      "class": "static-tail",
+      "slice": "blender-wave3",
+      "texture": null,
+      "meshoptLevel": "high",
+      "sourceBytes": 56832,
+      "sourceSha256": "e225689367d9330dec9c7073fe2b44e7f88164d7ce88d0c6d0fe8c814988f1aa",
+      "outputSha256": "e225689367d9330dec9c7073fe2b44e7f88164d7ce88d0c6d0fe8c814988f1aa",
+      "outputBytes": 56832
+    },
+    {
+      "path": "public/models/props/prp_blender_lararium_shrine.glb",
+      "class": "static-tail",
+      "slice": "blender-wave3",
+      "texture": null,
+      "meshoptLevel": "high",
+      "sourceBytes": 57112,
+      "sourceSha256": "7ac2f9b4111441dcd9b866abf87e6f7530ac316c98398c397081596a815ddd00",
+      "outputSha256": "7ac2f9b4111441dcd9b866abf87e6f7530ac316c98398c397081596a815ddd00",
+      "outputBytes": 57112
     }
   ]
 }

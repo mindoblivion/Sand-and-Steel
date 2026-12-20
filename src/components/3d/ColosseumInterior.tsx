@@ -715,6 +715,8 @@ export const ColosseumInterior: React.FC<ColosseumInteriorProps> = ({ onExit, on
             <BlenderProp propId="blender_trophy_cup" position={[15.5, 0, -2]} rotationY={Math.PI / 2} />
             <BlenderProp propId="blender_banner_stand" position={[12, 0, 6]} rotationY={Math.PI / 2} />
             <BlenderProp propId="blender_banner_stand" position={[12, 0, -10]} rotationY={Math.PI / 2} />
+            <BlenderProp propId="blender_murmillo_figure" position={[15.5, 0, -6]} rotationY={Math.PI / 2} />
+            <BlenderProp propId="blender_arena_gate" position={[12, 0, -6]} rotationY={Math.PI / 2} />
             <NigerNPC />
             <ColosseumPlayerRig
               onExitRef={onExitRef}

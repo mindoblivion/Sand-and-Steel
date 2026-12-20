@@ -907,6 +907,7 @@ export function TavernInterior({ onExit, onOpenServices, onRecordKeeperVisit }: 
             the side walls, between kegs and amphorae */}
         <BlenderProp propId="blender_coin_chest" position={[6.2, 0, -1.4]} rotationY={-Math.PI / 2} />
         <BlenderProp propId="blender_oil_lamp_stand" position={[-6.2, 0, -1.4]} rotationY={Math.PI / 2} />
+        <BlenderProp propId="blender_lararium_shrine" position={[-6.2, 0, 2.6]} rotationY={Math.PI / 2} />
         <TavernPlayerRig
           onExitRef={onExitRef}
           keysRef={keysPressed}
