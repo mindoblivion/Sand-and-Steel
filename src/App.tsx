@@ -72,6 +72,7 @@ const RaceScene = React.lazy(() => import('./components/3d/RaceScene').then((m) 
 import { HeraldToast } from './components/hub/HeraldToast';
 // Legacy-named herald pointer — now announces the Rival Schools challenge.
 import { circusPointerCry } from './utils/storyChapterTwo';
+import { RACING_DEFERRED } from './utils/releaseScope';
 
 import { evaluateRoadMilestones, chooseBannerDevice } from './utils/roadMilestones';
 // STORY-4a — MERCY OR GLORY (Pitch A9, duel form only).  The offer is decided at
@@ -1140,6 +1141,7 @@ export function App({ initialProfile = null, currentScreen: initialScreen = 'tit
    * mount. Session-only — never written to a save.
    */
   const handleStartRace = (pose: CityExitPose, rung: RaceRungId) => {
+    if (RACING_DEFERRED) return;
     setCityReturnPose(pose);
     setRaceRung(rung);
     // FIRST SIXTY SECONDS — the Circus is walking off too: §5 shuts up for the session.
@@ -1312,6 +1314,7 @@ export function App({ initialProfile = null, currentScreen: initialScreen = 'tit
    * both balances included — exactly as it was and never reaches `saveProfile`.
    */
   const handleBuyChariotPart = (partId: string) => {
+    if (RACING_DEFERRED) return;
     const result = purchaseChariotPart(profile, partId);
     if (!result.ok) return;
     const keeperProfile = applyKeeperEvent(result.profile, { kind: 'chariotPartBuy', partId });
@@ -2132,6 +2135,7 @@ export function App({ initialProfile = null, currentScreen: initialScreen = 'tit
    * repeated or stale click cannot be charged twice.
    */
   const handleBuyRacingConfig = (horses: ChariotTeamSize) => {
+    if (RACING_DEFERRED) return;
     const result = purchaseRacingConfig(profile, horses);
     if (!result.ok) return;
     const keeperProfile = applyKeeperEvent(result.profile, {
@@ -2435,6 +2439,7 @@ export function App({ initialProfile = null, currentScreen: initialScreen = 'tit
 
   /** P6 — the Imperial Stable's quality ladder, through the P4 transaction. */
   const handleBuyStableQuality = (grade: number) => {
+    if (RACING_DEFERRED) return;
     if (!profile) return;
     const result = purchaseStableQuality(profile, grade);
     if (!result.ok) return;
@@ -2448,6 +2453,7 @@ export function App({ initialProfile = null, currentScreen: initialScreen = 'tit
 
   /** P6 — the Imperial Stable's conditioning ladder, through the P4 transaction. */
   const handleBuyStableConditioning = (level: number) => {
+    if (RACING_DEFERRED) return;
     if (!profile) return;
     const result = purchaseStableConditioning(profile, level);
     if (!result.ok) return;
@@ -2800,7 +2806,7 @@ export function App({ initialProfile = null, currentScreen: initialScreen = 'tit
             <GladiatorSchoolHub
             playerProfile={profile}
             onOpenDeviceChoice={() => setDeviceChoiceOpen(true)}
-            heraldCircusCry={circusPointerCry(profile)}
+            heraldCircusCry={RACING_DEFERRED ? null : circusPointerCry(profile)}
             onHeraldCry={handleHeraldCry}
             activeTab={activeHubTab}
             onTabChange={handleHubTabChange}
