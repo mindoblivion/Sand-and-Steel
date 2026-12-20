@@ -40,7 +40,11 @@ export const KeeperErrandCard: React.FC<{
       ? ` (${Math.min(3, state.counters.hurtDuels ?? 0)}/3)`
       : current?.id === 'doctore_train5'
         ? ` (${Math.min(5, state.counters.training ?? 0)}/5)`
-        : '';
+        : current?.id === 'bounty_three_wins'
+          ? ` (${Math.min(3, state.counters.duelWins ?? 0)}/3)`
+          : current?.id === 'armorer_second_fit'
+            ? ` (${Math.min(2, state.counters.armorBuys ?? 0)}/2)`
+            : '';
 
   return (
     <div

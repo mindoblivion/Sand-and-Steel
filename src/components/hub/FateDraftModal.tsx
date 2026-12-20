@@ -40,8 +40,8 @@ const RARITY_STYLES: Record<FateCardRarity, string> = {
  * PHASE2-FATECON-1 and PHASE2-FATECON-2 wired (the
  * `FATECON1_LIVE_EFFECT_KINDS` set), and "Not yet in effect." for
  * everything else — the card is still yours to keep, and the line never
- * promises what the game does not deliver yet. Only Deep Wounds is still
- * waiting: no technique registry and no bleeding system exist to consume it.
+ * promises what the game does not deliver yet. Every catalogue card is
+ * live today (Deep Wounds rides the conditional-damage consumer).
  */
 export const FateDraftModal: React.FC<FateDraftModalProps> = ({ draft, onChoose }) => {
   const cards = draft.cardIds
