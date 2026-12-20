@@ -219,3 +219,9 @@ Sand & Steel v1.0 is the complete gladiator game the North Star describes: a fir
 ---
 
 *Conflicts between this file and any ladder or board: this file governs v1.0 scope; the ladder governs how its own work is built. Flag conflicts to the QA Lead in writing, per standing protocol — do not silently overwrite either way.*
+
+## Colosseum-only gate implementation follow-up — 2026-12-20
+
+The Dec 20 owner ruling is now represented by the single `COLOSSEUM_ONLY_RELEASE` / `RACING_DEFERRED` flag in `src/utils/releaseScope.ts`. The app-level race-entry and purchase handlers return while deferred; the pre-race panel visibly disables its Start action; chariot/team/stable purchase surfaces are disabled while preserving owned racing records and previews. Two older race-entry source assertions were updated to expect the guard, and `releaseScope.test.ts` now asserts the visible disabled state and guarded callback. Commits: `c34081f`, `4779bc2`, `0d62ad4`, `ab8a570`.
+
+The prior PR #625 Main quality and Environment gates passed before these follow-up source/test commits. No CI run for this latest commit sequence is recorded, so do not mark the release-scope gate validated until the suite runs. Racing remains preserved but deferred from v1.0.
