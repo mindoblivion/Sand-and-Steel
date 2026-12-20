@@ -14,6 +14,7 @@ import {
 import { StablePanel } from './StablePanel';
 import { formatRaceElapsed } from '../../utils/raceState';
 import { MAX_RECORDED_RACE_TIME_MS } from '../../utils/raceRecords';
+import { RACING_DEFERRED, RACING_DEFERRED_HEADLINE } from '../../utils/releaseScope';
 
 interface RacingConfigSectionProps {
   profile: PlayerProfile;
@@ -75,6 +76,7 @@ export const RacingConfigSection: React.FC<RacingConfigSectionProps> = ({
     // Re-check against the profile this render was given, so a control left over
     // from an earlier state (already unlocked, prerequisite still locked, gold
     // now short) cannot fire a transaction.
+    if (RACING_DEFERRED) return;
     if (!getRacingPurchaseEligibility(profile, config.horses).ok) return;
     sounds.playCoin();
     onBuyConfig?.(config.horses);
@@ -188,14 +190,16 @@ export const RacingConfigSection: React.FC<RacingConfigSectionProps> = ({
             <button
               data-racing-action="buy"
               onClick={() => handleBuy(config)}
-              disabled={!purchase.ok || onBuyConfig === undefined}
+              disabled={RACING_DEFERRED || !purchase.ok || onBuyConfig === undefined}
               title={
-                purchase.ok
+                RACING_DEFERRED
+                  ? RACING_DEFERRED_HEADLINE
+                  : purchase.ok
                   ? `Buy the ${config.name} team for ${config.price} gold`
                   : describeRacingRejection(purchase.reason)
               }
               className={`w-full min-h-[48px] py-2.5 px-2 rounded-2xl font-serif font-black text-[11px] uppercase tracking-wider transition-all flex items-center justify-center gap-1.5 ${
-                purchase.ok
+                !RACING_DEFERRED && purchase.ok
                   ? 'bg-gradient-to-r from-yellow-600 to-amber-600 hover:from-yellow-500 hover:to-amber-500 text-neutral-950 border border-yellow-300 cursor-pointer active:scale-95'
                   : 'bg-neutral-900 text-neutral-600 border border-neutral-800 cursor-not-allowed'
               }`}
@@ -241,8 +245,9 @@ export const RacingConfigSection: React.FC<RacingConfigSectionProps> = ({
       <div className="flex items-start gap-2 text-[11px] font-serif text-neutral-400 bg-neutral-950/60 border border-neutral-800 rounded-2xl p-3">
         <Info className="w-4 h-4 text-cyan-400 shrink-0 mt-0.5" />
         <p>
-          Selecting a team saves it as your preferred setup for the playable Circus race. It does not
-          start a race, and it never changes your combat stats or the parts fitted to your chariot.
+          {RACING_DEFERRED
+            ? `${RACING_DEFERRED_HEADLINE}. Selecting a team you already own only saves your preferred setup for when the Circus opens; team and stable purchases are closed, and nothing here changes your combat stats.`
+            : 'Selecting a team saves it as your preferred setup for the playable Circus race. It does not start a race, and it never changes your combat stats or the parts fitted to your chariot.'}
         </p>
       </div>
 
@@ -258,8 +263,8 @@ export const RacingConfigSection: React.FC<RacingConfigSectionProps> = ({
       {/* P6 — the stable that trains the team: quality grade and conditioning. */}
       <StablePanel
         profile={profile}
-        onBuyQuality={onBuyStableQuality}
-        onBuyConditioning={onBuyStableConditioning}
+        onBuyQuality={RACING_DEFERRED ? undefined : onBuyStableQuality}
+        onBuyConditioning={RACING_DEFERRED ? undefined : onBuyStableConditioning}
       />
     </div>
   );

@@ -24,6 +24,7 @@ import {
 
 import { ChariotTuningPanel } from './ChariotTuningPanel';
 import { describeChariotPartRaceEffect } from '../../utils/chariotRaceEffect';
+import { RACING_DEFERRED, RACING_DEFERRED_HEADLINE } from '../../utils/releaseScope';
 
 interface ChariotWorkshopTabProps {
   profile: PlayerProfile;
@@ -120,6 +121,7 @@ export const ChariotWorkshopTab: React.FC<ChariotWorkshopTabProps> = ({
   };
 
   const handleBuy = (part: ChariotPart) => {
+    if (RACING_DEFERRED) return;
     const eligibility = getChariotPurchaseEligibility(profile, part.id);
     if (!eligibility.ok) return;
     sounds.playCoin();
@@ -260,14 +262,16 @@ export const ChariotWorkshopTab: React.FC<ChariotWorkshopTabProps> = ({
           ) : (
             <button
               onClick={() => handleBuy(part)}
-              disabled={!purchase.ok}
+              disabled={RACING_DEFERRED || !purchase.ok}
               title={
-                purchase.ok
+                RACING_DEFERRED
+                  ? RACING_DEFERRED_HEADLINE
+                  : !RACING_DEFERRED && purchase.ok
                   ? `Buy for ${part.price} ${currency === 'fame' ? 'fame' : 'gold'}`
                   : describeChariotRejection(purchase.reason)
               }
               className={`${actionWidth(part)} min-h-[48px] py-2.5 rounded-2xl font-serif font-black text-[11px] uppercase tracking-wider transition-all active:scale-95 flex items-center justify-center gap-1.5 ${
-                purchase.ok
+                !RACING_DEFERRED && purchase.ok
                   ? currency === 'fame'
                     ? 'bg-gradient-to-r from-violet-600 to-fuchsia-700 hover:from-violet-500 hover:to-fuchsia-600 text-neutral-950 border border-violet-300 cursor-pointer'
                     : 'bg-gradient-to-r from-yellow-600 to-amber-600 hover:from-yellow-500 hover:to-amber-500 text-neutral-950 border border-yellow-300 cursor-pointer'

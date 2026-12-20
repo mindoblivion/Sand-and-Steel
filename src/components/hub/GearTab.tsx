@@ -14,6 +14,7 @@ import { gildedUnlocked, requiresMasterForge } from '../../utils/facilityProgres
 import { TemperControl } from './TemperControl';
 import { ChariotWorkshopTab } from './ChariotWorkshopTab';
 import { RacingConfigSection } from './RacingConfigSection';
+import { RACING_DEFERRED, RACING_DEFERRED_COPY, RACING_DEFERRED_HEADLINE } from '../../utils/releaseScope';
 
 /** The Armory's own subview (Phase C-8.66B): the gear list, or the Chariot Workshop. */
 export type GearView = 'armory' | 'chariot';
@@ -522,6 +523,12 @@ export const GearTab: React.FC<GearTabProps> = ({
 
       {gearView === 'chariot' ? (
         <>
+          {RACING_DEFERRED && (
+            <div className="bg-neutral-900/80 border-2 border-amber-700/60 rounded-3xl p-5 shadow-xl" data-racing-deferred>
+              <h3 className="font-serif font-black text-lg text-amber-100 uppercase mb-1">{RACING_DEFERRED_HEADLINE}</h3>
+              <p className="text-sm text-neutral-300 font-serif">{RACING_DEFERRED_COPY} You can still preview and equip what you own below; no orders will be taken.</p>
+            </div>
+          )}
           <ChariotWorkshopTab
             profile={profile}
             onBuyPart={onBuyChariotPart ?? (() => {})}

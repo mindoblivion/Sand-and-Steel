@@ -14,6 +14,7 @@ import { racePhaseLine } from '../../utils/phaseFlavor';
 import { resolveDisplayClock } from '../../utils/dayRollover';
 import { formatRaceElapsed } from '../../utils/raceState';
 import { MAX_RECORDED_RACE_TIME_MS } from '../../utils/raceRecords';
+import { RACING_DEFERRED, RACING_DEFERRED_COPY, RACING_DEFERRED_HEADLINE } from '../../utils/releaseScope';
 
 interface PreRacePanelProps {
   profile: PlayerProfile;
@@ -131,6 +132,13 @@ export const PreRacePanel: React.FC<PreRacePanelProps> = ({ profile, onLeave, on
             {racePhaseLine(racePhase)}
           </p>
         </div>
+
+        {RACING_DEFERRED && (
+          <div className="bg-neutral-950/60 border border-amber-700/60 rounded-2xl p-3 mb-4" data-race-field="deferred">
+            <p className="text-xs font-serif font-bold text-amber-200">{RACING_DEFERRED_HEADLINE}.</p>
+            <p className="text-[11px] font-serif text-neutral-300 mt-1">{RACING_DEFERRED_COPY}</p>
+          </div>
+        )}
 
         <div className="bg-neutral-950 p-4 rounded-2xl border border-neutral-800 mb-5 flex flex-col gap-2 font-mono text-xs">
           <div className="flex justify-between gap-3">
@@ -276,11 +284,14 @@ export const PreRacePanel: React.FC<PreRacePanelProps> = ({ profile, onLeave, on
             Leave
           </button>
           <button
-            onClick={() => onStartRace(selectedRung)}
+            onClick={() => { if (!RACING_DEFERRED) onStartRace(selectedRung); }}
+            disabled={RACING_DEFERRED}
+            aria-disabled={RACING_DEFERRED}
+            title={RACING_DEFERRED ? RACING_DEFERRED_HEADLINE : undefined}
             data-race-action="start"
-            className="flex-1 min-h-[48px] py-3 rounded-xl bg-gradient-to-r from-amber-600 to-yellow-600 hover:from-amber-500 hover:to-yellow-500 text-neutral-950 font-serif font-black text-xs uppercase tracking-wider cursor-pointer shadow-lg active:scale-95 transition-all"
+            className={`flex-1 min-h-[48px] py-3 rounded-xl font-serif font-black text-xs uppercase tracking-wider shadow-lg transition-all ${RACING_DEFERRED ? 'bg-neutral-900 text-neutral-500 border border-neutral-800 cursor-not-allowed' : 'bg-gradient-to-r from-amber-600 to-yellow-600 hover:from-amber-500 hover:to-yellow-500 text-neutral-950 cursor-pointer active:scale-95'}`}
           >
-            Start Race
+            {RACING_DEFERRED ? 'Racing deferred' : 'Start Race'}
           </button>
         </div>
       </div>
