@@ -64,6 +64,14 @@
  * three pins rise deliberately to measured + ~15-18 KB:
  * public 33,420,000 (measured 33,405,004) / GLBs 19,165,000
  * (measured 19,148,916) / models 18,000,000 (measured 17,982,412).
+ * BLENDER-WAVE3 (Dec 19 2026): 4 original textured Blender models
+ * (murmillo gladiator figure, palus post, arena gate, lararium
+ * shrine; 235,112 bytes, meshopt + embedded WebP albedo) wired into
+ * four interiors. Headroom before the set was 14,996 public / 16,084
+ * GLB / 17,588 models (wave2 measured), so all three pins rise
+ * deliberately to measured + ~20 KB: public 33,660,000 (measured
+ * 33,640,116) / GLBs 19,405,000 (measured 19,384,028) / models
+ * 18,240,000 (measured 18,217,524).
  *
  * Run with: bun test src/utils/assetPayload.test.ts
  */
@@ -124,15 +132,15 @@ describe('COMPRESSION-1B shipping payload pins', () => {
 
   test('shipping GLBs stay within the 1B pin', () => {
     expect(payload.glbCount).toBeGreaterThan(0);
-    expect(payload.glbBytes).toBeLessThanOrEqual(19_165_000);
+    expect(payload.glbBytes).toBeLessThanOrEqual(19_405_000);
   });
 
   test('shipping public/ stays within the 1B pin', () => {
-    expect(payload.publicBytes).toBeLessThanOrEqual(33_420_000);
+    expect(payload.publicBytes).toBeLessThanOrEqual(33_660_000);
   });
 
   test('public/models/ stays within the 1B pin', () => {
-    expect(payload.modelsBytes).toBeLessThanOrEqual(18_000_000);
+    expect(payload.modelsBytes).toBeLessThanOrEqual(18_240_000);
   });
 
   // MUSIC-OPUS: music was the largest non-GLB payload (11,404,407 bytes).

@@ -215,3 +215,21 @@ total); payload pins raised deliberately for the set
 | gladiator galea helmet display (prp_blender_helmet_display.glb, 21,584 B, 2,056 tris) | Original Blender model | Original work | — | Forge racks wall + Gladiator Academy |
 | prize coin chest (prp_blender_coin_chest.glb, 24,968 B, 1,928 tris) | Original Blender model | Original work | — | Bounty Hall memorial row + Tavern side wall |
 | tripod oil-lamp stand (prp_blender_oil_lamp_stand.glb, 15,240 B, 1,288 tris) | Original Blender model | Original work | — | Bathhouse pool end + Tavern side wall |
+
+## BLENDER-WAVE3 (Dec 19 2026)
+
+4 more original models modelled in Blender 5.2.3 (procedural
+geometry + procedural PIL albedo textures embedded as WebP; registry
+`src/data/meshWaveAssets.ts` BLENDER_PROP_MODELS, component
+`BlenderProp`), including a murmillo gladiator character figure.
+Original work created for Sand & Steel; no external assets, no
+attribution required. Meshopt-optimized (235,112 bytes total);
+payload pins raised deliberately for the set
+(`src/utils/assetPayload.test.ts`).
+
+| Piece | Source | License | Attribution / NOTICE | Where used |
+|---|---|---|---|---|
+| murmillo gladiator figure (prp_blender_murmillo_figure.glb, 68,892 B, 3,284 tris) | Original Blender model | Original work | — | Gladiator Academy east wall + Colosseum gate approach |
+| straw training palus post (prp_blender_palus_post.glb, 52,276 B, 2,068 tris) | Original Blender model | Original work | — | Gladiator Academy west wall |
+| portcullis arena gate (prp_blender_arena_gate.glb, 56,832 B, 2,564 tris) | Original Blender model | Original work | — | Colosseum gate approach |
+| marble lararium shrine (prp_blender_lararium_shrine.glb, 57,112 B, 3,564 tris) | Original Blender model | Original work | — | Bathhouse pool end + Tavern side wall |

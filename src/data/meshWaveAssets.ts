@@ -139,6 +139,13 @@ export const BLENDER_PROP_MODELS: KenneyPropModel[] = [
   { id: 'blender_helmet_display', path: '/models/props/prp_blender_helmet_display.glb', source: 'Original Blender model (gladiator galea helmet display)', defaultScale: 1, placedIn: 'ForgeInterior + GladiatorAcademyInterior' },
   { id: 'blender_coin_chest', path: '/models/props/prp_blender_coin_chest.glb', source: 'Original Blender model (prize coin chest)', defaultScale: 1, placedIn: 'BountyHallInterior + TavernInterior' },
   { id: 'blender_oil_lamp_stand', path: '/models/props/prp_blender_oil_lamp_stand.glb', source: 'Original Blender model (tripod oil-lamp stand)', defaultScale: 1, placedIn: 'BathhouseInterior + TavernInterior' },
+  // BLENDER-WAVE3 (Dec 19 2026): 4 more original Blender models, first
+  // textured set (procedural PIL albedo tiles embedded as WebP,
+  // EXT_texture_webp) incl. a murmillo gladiator character figure.
+  { id: 'blender_murmillo_figure', path: '/models/props/prp_blender_murmillo_figure.glb', source: 'Original Blender model (murmillo gladiator figure, painted scutum)', defaultScale: 1, placedIn: 'GladiatorAcademyInterior + ColosseumInterior' },
+  { id: 'blender_palus_post', path: '/models/props/prp_blender_palus_post.glb', source: 'Original Blender model (straw training palus post)', defaultScale: 1, placedIn: 'GladiatorAcademyInterior' },
+  { id: 'blender_arena_gate', path: '/models/props/prp_blender_arena_gate.glb', source: 'Original Blender model (portcullis arena gate)', defaultScale: 1, placedIn: 'ColosseumInterior' },
+  { id: 'blender_lararium_shrine', path: '/models/props/prp_blender_lararium_shrine.glb', source: 'Original Blender model (marble lararium shrine)', defaultScale: 1, placedIn: 'BathhouseInterior + TavernInterior' },
 ];
 
 /**

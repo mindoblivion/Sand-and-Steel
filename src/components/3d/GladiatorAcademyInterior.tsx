@@ -825,6 +825,8 @@ export function GladiatorAcademyInterior({
             helmet display extending Rufus's end of the hall */}
         <BlenderProp propId="blender_aquila_standard" position={[-10.5, 0, -0.5]} rotationY={Math.PI / 2} />
         <BlenderProp propId="blender_helmet_display" position={[10.5, 0, -5.5]} rotationY={-Math.PI / 2} />
+        <BlenderProp propId="blender_murmillo_figure" position={[10.5, 0, 0.5]} rotationY={-Math.PI / 2} />
+        <BlenderProp propId="blender_palus_post" position={[-10.5, 0, -7.5]} rotationY={Math.PI / 2} />
         <DrillLanes />
         <Mirror position={[-4, 1.4, -4.7]} />
         <Mirror position={[2, 1.4, -4.7]} />
