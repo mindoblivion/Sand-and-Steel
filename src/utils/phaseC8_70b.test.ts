@@ -198,7 +198,8 @@ describe('B. The entry flow is read-only', () => {
     // LADDER-1B — the Start button now carries the rung the picker selected
     // (District open, League locked until a top-2 District finish); the
     // handoff is still read-only, and the entry flow still writes nothing.
-    expect(panel.includes('onClick={() => onStartRace(selectedRung)}')).toBe(true);
+    expect(panel.includes('onClick={() => { if (!RACING_DEFERRED) onStartRace(selectedRung); }}')).toBe(true);
+    expect(panel.includes('disabled={RACING_DEFERRED}')).toBe(true);
     // the Slice 0 stand-in for a race is gone
     expect(panel.includes('setNotice(true)')).toBe(false);
     expect(panel.includes('data-race-notice="pending"')).toBe(false);
