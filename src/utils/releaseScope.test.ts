@@ -31,6 +31,13 @@ describe('releaseScope — Colosseum-only slice', () => {
     }
   });
 
+  test('pre-race panel visibly disables and blocks race entry while deferred', () => {
+    const panel = read('../components/hub/PreRacePanel.tsx');
+    expect(panel).toContain('if (!RACING_DEFERRED) onStartRace(selectedRung)');
+    expect(panel).toContain('disabled={RACING_DEFERRED}');
+    expect(panel).toContain('Racing deferred');
+  });
+
   test('App refuses race entry and racing purchases while deferred', () => {
     const app = read('../App.tsx');
     for (const handler of ['handleStartRace', 'handleBuyChariotPart', 'handleBuyRacingConfig', 'handleBuyStableQuality', 'handleBuyStableConditioning']) {
