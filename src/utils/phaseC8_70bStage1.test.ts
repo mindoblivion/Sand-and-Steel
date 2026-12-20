@@ -137,7 +137,8 @@ describe('B. The pre-race pose, in memory only', () => {
   test('the panel hands off to the city and still writes nothing', () => {
     expect(panelSrc).toContain('onStartRace');
     // LADDER-1B — the Start button now passes the picker's selected rung.
-    expect(panelSrc).toContain('onClick={() => onStartRace(selectedRung)}');
+    expect(panelSrc).toContain('if (!RACING_DEFERRED) onStartRace(selectedRung)');
+    expect(panelSrc).toContain('disabled={RACING_DEFERRED}');
     for (const token of ['saveProfile', 'localStorage', 'sessionStorage', 'PROFILE_STORAGE_KEY', 'services/storage']) {
       expect(panelSrc, token).not.toContain(token);
     }
