@@ -22,3 +22,8 @@ codespace-diagnostics.txt
 .env
 .env.*
 !.env.example
+
+# Placement/archive zips are transport, not source: they bloated the repo
+# root by ~27 MB and nothing at runtime reads them (history keeps copies).
+# Already-tracked zips (store assets) stay tracked; new ones stay local.
+/*.zip
