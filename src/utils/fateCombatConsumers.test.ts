@@ -20,7 +20,7 @@
  *       DuelScene → CombatHUD → TurnActionPanel and appended (never
  *       prepended) to the panel's estimates;
  *   §G  the modal: the draft modal marks gold_flat and the fourteen kinds
- *       live; only Deep Wounds stays inert.
+ *       live; Deep Wounds included (conditional damage).
  *
  * Source assertions read comment-stripped code, so prose can never satisfy
  * (or defeat) them — the `code` helper below is the treatment suite's idiom.
@@ -226,7 +226,7 @@ describe('PHASE2-FATECON-2 §F — the HUD reads the same factor', () => {
   });
 });
 
-describe('PHASE2-FATECON-2 §G — the modal: fourteen kinds live, only Deep Wounds inert', () => {
+describe('PHASE2-FATECON-2 §G — the modal: fourteen kinds live, Deep Wounds included', () => {
   test('the draft modal still marks liveness through the same expression', () => {
     expect(DRAFT_MODAL_SOURCE).toContain("card.effect.kind === 'gold_flat'");
     expect(DRAFT_MODAL_SOURCE).toContain('FATECON1_LIVE_EFFECT_KINDS.has(card.effect.kind)');
@@ -235,7 +235,7 @@ describe('PHASE2-FATECON-2 §G — the modal: fourteen kinds live, only Deep Wou
     );
   });
 
-  test('only Deep Wounds stays inert — the live set is pinned in fateBonuses.test.ts', () => {
+  test('no inert kind remains — the live set is pinned in fateBonuses.test.ts', () => {
     // The modal reads nothing else for liveness; the set itself is pinned
     // exactly (fourteen kinds) in the helper suite.
     expect(DRAFT_MODAL_SOURCE).not.toContain('unlock_technique');

@@ -164,6 +164,7 @@ export const BountyBoardPanel: React.FC<BountyBoardPanelProps> = ({
             keeper={ACTA_KEEPER}
             line={keeperLine(ACTA_KEEPER, felixSeenAtOpenRef.current)}
           />
+          <KeeperErrandCard keeper={ACTA_KEEPER} profile={profile} />
           <div className="mt-3">
             <h4 className="font-serif font-black text-amber-200 text-xs sm:text-sm uppercase tracking-wider mb-1">
               The Acta — {acta.dayName}

@@ -73,8 +73,9 @@ export const FATE_DODGE_BASE_STAMINA_COST = 12;
  * The effect kinds PHASE2-FATECON-1 and PHASE2-FATECON-2 wired live.
  * `gold_flat` is NOT in this set: PHASE2-FATE wired it, and the draft
  * modal still names it outright so its own pin keeps reading true.
- * Only `unlock_technique` (Deep Wounds) stays out: no technique registry
- * and no bleeding system exist to consume it.
+ * Every catalogue kind is live: Deep Wounds was re-effected onto
+ * `conditional_damage_pct` (enemy below 50% health) instead of waiting
+ * on a bleeding system that does not exist.
  */
 export const FATECON1_LIVE_EFFECT_KINDS: ReadonlySet<FateCardEffect['kind']> = new Set([
   'stamina_max_flat',
@@ -208,10 +209,11 @@ export interface FateConditionalState {
 }
 
 /**
- * The four conditional-damage cards, each only when its condition holds:
- * Opening Strike after the opponent misses, Executioner against an enemy
- * below 25% health, Adrenaline Surge after a successful dodge, Blood of
- * the Colossus while the player is below 30% health. The health checks
+ * The five conditional-damage cards, each only when its condition holds:
+ * Opening Strike after the opponent misses, Deep Wounds against an enemy
+ * below 50% health, Executioner against an enemy below 25% health,
+ * Adrenaline Surge after a successful dodge, Blood of the Colossus while
+ * the player is below 30% health. The health checks
  * mirror the palma idiom (`PALMA_DEALT_CONDITIONS`): strictly below the
  * threshold, and never on a dead fighter (health > 0).
  */
@@ -232,6 +234,8 @@ export function fateConditionalDamageMultiplier(
         ? state.afterSuccessfulDodge
         : effect.condition === 'enemy_below_25_percent'
         ? state.defenderHealth > 0 && state.defenderHealth < state.defenderHealthMax * 0.25
+        : effect.condition === 'enemy_below_50_percent'
+        ? state.defenderHealth > 0 && state.defenderHealth < state.defenderHealthMax * 0.5
         : effect.condition === 'player_below_30_percent'
         ? state.attackerHealth > 0 && state.attackerHealth < state.attackerHealthMax * 0.3
         : false;

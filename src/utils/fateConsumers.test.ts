@@ -17,7 +17,8 @@
  *   §E  the hype: the four player-caused award sites scale their added
  *       amount by the Fate factor and the beast's flight hype stays flat;
  *   §F  the modal: the draft modal marks the eight kinds live alongside
- *       `gold_flat`, and the combat kinds plus Deep Wounds stay inert.
+ *       `gold_flat`; every catalogue kind is live (Deep Wounds rides
+ *       conditional damage since the missing-prep slice).
  *
  * Source assertions read comment-stripped code, so prose can never satisfy
  * (or defeat) them — the `code` helper below is the treatment suite's idiom.
@@ -230,7 +231,7 @@ describe('PHASE2-FATECON-1 §E — the hype: four player-caused sites scale, the
   });
 });
 
-describe('PHASE2-FATECON-1 §F — the modal: the fourteen kinds are live, only Deep Wounds stays inert', () => {
+describe('PHASE2-FATECON-1 §F — the modal: the fourteen kinds are live, Deep Wounds included', () => {
   test('the draft modal marks gold_flat and the eight kinds live', () => {
     // The literal stays so the PHASE2-FATE pin keeps reading true.
     expect(DRAFT_MODAL_SOURCE).toContain("card.effect.kind === 'gold_flat'");
@@ -240,11 +241,10 @@ describe('PHASE2-FATECON-1 §F — the modal: the fourteen kinds are live, only 
     );
   });
 
-  test('only Deep Wounds stays inert — the combat kinds went live in Part 2', () => {
+  test('no inert kind remains — the combat kinds went live in Part 2', () => {
     // PHASE2-FATECON-2: the live set grew to fourteen kinds (pinned
     // exactly in fateBonuses.test.ts). The modal reads nothing else for
-    // liveness, so the only kind it can still call inert is the one
-    // absent from the set.
+    // liveness; no catalogue kind is absent from the set any more.
     expect(DRAFT_MODAL_SOURCE).not.toContain('unlock_technique');
   });
 });

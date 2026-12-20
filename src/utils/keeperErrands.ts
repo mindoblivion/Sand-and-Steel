@@ -19,6 +19,11 @@
  *   no stock, price, stat or story beat sits behind a tier.
  *
  * ERRANDS (§2): 3 steps on shipped systems, sequential, one chain per keeper.
+ * Fourteen chains are wired (the eleven originals plus armorer, bounty and
+ * agent, whose counters were plated/carded but chainless until Dec 18 2026);
+ * editor, starter, bathkeeper, veteran, warden and lanista still have no
+ * errand-card surface, so their chains wait for one rather than paying out
+ * invisibly.
  * Rewards are the backstory beat + Laudes (1 per step, +2 on completion = 5
  * per chain, one-time) + a cosmetic flag. NEVER gold — the only gold faucets
  * remain duel/race rewards and sell-backs. Laudes ride the ONE shared counter
@@ -274,6 +279,54 @@ export const KEEPER_CHAINS: readonly KeeperErrandChain[] = [
     knownLine: 'Your name is in the new lists. Third page — rising.',
     trustedLine: 'First page soon, if the sand agrees. I have the ink ready.',
   },
+  {
+    // Missing-prep slice: the armorer's counter was plated and carded but
+    // had no chain, so Salvia could never be Trusted (e >= 1 unreachable).
+    role: 'armorer',
+    title: 'The Straps Remember',
+    steps: [
+      { id: 'armorer_first_fit', title: 'Stand still', objective: 'Buy a piece of armor from Salvia.', doneLine: 'Fitted by eye is a coffin fitted by guess. This was not by eye.' },
+      { id: 'armorer_second_fit', title: 'A second fitting', objective: 'Buy a second piece of armor from Salvia.', doneLine: 'Two of a kind and a purse to match. The straps remember you now.' },
+      { id: 'armorer_prove_fit', title: 'Prove the fit', objective: 'Win a duel.', doneLine: 'You came back standing in my work. That is the only review I read.' },
+    ],
+    backstory: 'She cut leather for a legion cohort until a quartermaster sold her straps as his own work; she left with her tools, her measure-book, and a rule that no piece leaves her rack unfitted to the body that will bleed in it.',
+    cosmeticName: 'the fitted-strap finish',
+    trustedPerk: 'The measure-book — your exact defence numbers before you commit. (No price is touched.)',
+    knownLine: 'Stand still. I know your measure now; the straps do the remembering.',
+    trustedLine: 'Come back standing, and I will keep fitting you. That is the whole arrangement.',
+  },
+  {
+    // Missing-prep slice: Scribonia heads the bounty board and her errand
+    // card rendered tier-only — no chain, Trusted unreachable.
+    role: 'bounty',
+    title: 'Paid to the Copper',
+    steps: [
+      { id: 'bounty_read_board', title: 'Read the board', objective: 'Open the Bounty Hall board and read the postings.', doneLine: 'Read twice, signed once. You may yet survive my paperwork.' },
+      { id: 'bounty_first_win', title: 'First name struck', objective: 'Win a duel.', doneLine: 'One name struck from the board. Paid to the copper, as always.' },
+      { id: 'bounty_three_wins', title: 'A reliable hand', objective: 'Win 3 duels in total.', doneLine: 'Three names. The board has started spelling yours correctly.' },
+    ],
+    backstory: 'She kept the pay-books for a mercenary company that dissolved owing everyone money; she collected what was owed name by name, kept the ledger, and now posts only contracts she can pay to the copper herself.',
+    cosmeticName: 'the ledger-seal mark',
+    trustedPerk: 'The margin notes — she names the next posting before it goes up. (No price is touched.)',
+    knownLine: 'Paid to the copper, as always. Your page in the ledger is current.',
+    trustedLine: 'I would post your name as the collector, not the collected. Do not make me regret the ink.',
+  },
+  {
+    // Missing-prep slice: Felix heads the Acta board; his plate had no
+    // errand card and no chain. Both land in this slice.
+    role: 'agent',
+    title: 'Ten Percent',
+    steps: [
+      { id: 'agent_first_visit', title: 'Hear the pitch', objective: 'Visit Cornelius Felix at the Bounty Hall.', doneLine: 'Contracts, notices, honest work for dishonest hours. You listened. Noted.' },
+      { id: 'agent_buy_talk', title: 'Buy a true thing', objective: 'Buy a rumour from Aelia Prisca (15g).', doneLine: 'You pay for talk before you need it. That is rarer than courage.' },
+      { id: 'agent_sell', title: 'Move something', objective: 'Sell an item through the market.', doneLine: 'Ten percent of whatever comes of it — and something came of it.' },
+    ],
+    backstory: 'He ran messages for three rival schools in the same season and sold each the same true rumour at three prices; when they compared notes he was already here, renting the corner of the hall nobody else wanted.',
+    cosmeticName: 'the agent\'s chalk initial',
+    trustedPerk: 'The early word — tomorrow\'s Acta deeds, named a day ahead. (No price is touched.)',
+    knownLine: 'I put your name in two conversations today. Both went well. Ten percent, as always.',
+    trustedLine: 'Your name sells itself now. I merely collect. Do not tell the others.',
+  },
 ];
 
 const CHAIN_BY_ROLE = new Map(KEEPER_CHAINS.map((c) => [c.role, c]));
@@ -474,6 +527,15 @@ function count(draft: Draft, role: string, key: string): number {
   return rec.c[key];
 }
 
+/** Count toward a chain step, capped at its threshold so a completed
+ * chain never rewrites the save again (identity-stable when done). */
+function countCapped(draft: Draft, role: string, key: string, cap: number): void {
+  const rec = recOf(draft, role);
+  rec.c = rec.c ?? {};
+  if (cleanCount(rec.c[key]) >= cap) return;
+  count(draft, role, key);
+}
+
 function currentStepId(draft: Draft, role: string): string | undefined {
   const chain = CHAIN_BY_ROLE.get(role);
   if (!chain) return undefined;
@@ -539,6 +601,53 @@ function syncShippedChains(profile: PlayerProfile, draft: Draft): void {
   }
 }
 
+
+/**
+ * Missing-prep chains (armorer / bounty / agent): their steps bind to
+ * counters the shipped event feed already produces, settled in order after
+ * every event — the Factor retro-credit idiom, so a deed done before its
+ * step opens still counts once the earlier steps close.
+ */
+const COUNTER_CHAIN_STEPS: ReadonlyArray<{
+  role: string;
+  steps: ReadonlyArray<{ id: string; counter: string; atLeast: number }>;
+}> = [
+  {
+    role: 'armorer',
+    steps: [
+      { id: 'armorer_first_fit', counter: 'armorBuys', atLeast: 1 },
+      { id: 'armorer_second_fit', counter: 'armorBuys', atLeast: 2 },
+      { id: 'armorer_prove_fit', counter: 'duelWins', atLeast: 1 },
+    ],
+  },
+  {
+    role: 'bounty',
+    steps: [
+      { id: 'bounty_read_board', counter: 'boardVisits', atLeast: 1 },
+      { id: 'bounty_first_win', counter: 'duelWins', atLeast: 1 },
+      { id: 'bounty_three_wins', counter: 'duelWins', atLeast: 3 },
+    ],
+  },
+  {
+    role: 'agent',
+    steps: [
+      { id: 'agent_first_visit', counter: 'agentVisits', atLeast: 1 },
+      { id: 'agent_buy_talk', counter: 'intelBuys', atLeast: 1 },
+      { id: 'agent_sell', counter: 'sells', atLeast: 1 },
+    ],
+  },
+];
+
+function settleCounterChains(draft: Draft): void {
+  for (const { role, steps } of COUNTER_CHAIN_STEPS) {
+    for (const step of steps) {
+      if (cleanCount(recOf(draft, role).c?.[step.counter]) >= step.atLeast) {
+        completeStep(draft, role, step.id);
+      }
+    }
+  }
+}
+
 /**
  * The one writer. Feed it a real event from a shipped handler; it returns a
  * new profile (same save, one write by the caller) or the SAME profile when
@@ -561,6 +670,8 @@ export function applyKeeperEvent(
       if (rec.lv !== day) {
         rec.lv = day;
         bump(draft, role, 'v');
+        if (role === 'bounty') countCapped(draft, 'bounty', 'boardVisits', 1);
+        if (role === 'agent') countCapped(draft, 'agent', 'agentVisits', 1);
       }
       break;
     }
@@ -616,6 +727,10 @@ export function applyKeeperEvent(
       }
       if (event.doctoreTestPassed) completeStep(draft, 'doctore', 'doctore_test');
       if (!event.won && event.lostToBoss) count(draft, 'host', 'bossLoss');
+      if (event.won) {
+        countCapped(draft, 'armorer', 'duelWins', 1);
+        countCapped(draft, 'bounty', 'duelWins', 3);
+      }
       if (event.won && recOf(draft, 'priest').mark === String(day)) {
         completeStep(draft, 'priest', 'priest_win_alms_day');
       }
@@ -682,6 +797,7 @@ export function applyKeeperEvent(
       const role = STOREFRONT_ROLE[event.shopId];
       if (!role) break;
       bump(draft, role, 'd');
+      if (role === 'armorer') countCapped(draft, 'armorer', 'armorBuys', 2);
       if (role === 'factor') {
         const buys = count(draft, 'factor', 'prestigeBuys');
         completeStep(draft, 'factor', 'factor_prestige1');
@@ -690,6 +806,7 @@ export function applyKeeperEvent(
       break;
     }
     case 'sell':
+      countCapped(draft, 'agent', 'sells', 1);
       if (event.tempered) {
         bump(draft, 'factor', 'd');
         completeStep(draft, 'factor', 'factor_sell_tempered');
@@ -700,9 +817,12 @@ export function applyKeeperEvent(
       break;
     case 'intelBuy':
       bump(draft, 'tavern', 'd');
+      countCapped(draft, 'agent', 'intelBuys', 1);
       completeStep(draft, 'tavern', 'tavern_true_thing', false);
       break;
   }
+
+  settleCounterChains(draft);
 
   if (!draft.changed) return profile;
   const next: PlayerProfile = {

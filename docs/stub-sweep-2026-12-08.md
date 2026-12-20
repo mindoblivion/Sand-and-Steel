@@ -21,3 +21,8 @@ no-op onClick, alert(). Result: **0 TODO/FIXME/XXX, 0 no-op handlers,
 
 Verdict: sweep clean except Deep Wounds (design call) and Walter's privacy
 values. Re-run on the freeze candidate per SHIP §5.
+
+Update Dec 18 2026 (missing-prep slice): Deep Wounds re-effected onto the
+live conditional-damage consumer (+6% vs opponents below 50% health, text
+rewritten to match; `unlock_technique` kind removed). No inert Fate card
+remains. Balance verdict is Walter's device/fun gate.

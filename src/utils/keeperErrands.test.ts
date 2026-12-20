@@ -116,8 +116,8 @@ describe('keeper familiarity — the model', () => {
 });
 
 describe('keeper errands — chains', () => {
-  test('nine new chains plus the two shipped ones, 3 steps each', () => {
-    expect(KEEPER_CHAINS.length).toBe(11);
+  test('twelve chains plus the two shipped ones, 3 steps each', () => {
+    expect(KEEPER_CHAINS.length).toBe(14);
     for (const chain of KEEPER_CHAINS) {
       expect(chain.steps.length).toBe(3);
       expect(chain.backstory.length).toBeGreaterThan(40);
@@ -125,6 +125,34 @@ describe('keeper errands — chains', () => {
     }
     expect(keeperChainFor('aelia_prisca')!.title).toBe('Quiet Dice');
     expect(keeperChainFor('dionysios_of_athens')!.title).toBe('The Name in the Stone');
+  });
+
+  test('Armorer, Bounty and Agent chains complete on shipped events', () => {
+    const duelWin = { kind: 'duel', won: true, injuredBefore: false, weaponTemper: 0 } as const;
+    let profile = legacyProfile();
+    // Armorer: two armor buys, then a duel win proves the fit.
+    profile = applyKeeperEvent(profile, { kind: 'storefrontBuy', shopId: 'armorer' });
+    expect(resolveKeeperState(profile, 'armorer')!.stepsDone).toEqual(['armorer_first_fit']);
+    profile = applyKeeperEvent(profile, { kind: 'storefrontBuy', shopId: 'armorer' });
+    profile = applyKeeperEvent(profile, duelWin);
+    expect(resolveKeeperState(profile, 'armorer')!.chainComplete).toBe(true);
+    // Bounty: read the board, then three duel wins (one already banked).
+    profile = applyKeeperEvent(profile, { kind: 'visit', keeperId: 'scribonia' });
+    profile = applyKeeperEvent(profile, duelWin);
+    profile = applyKeeperEvent(profile, duelWin);
+    expect(resolveKeeperState(profile, 'bounty')!.chainComplete).toBe(true);
+    // Agent: visit Felix, buy talk, sell something.
+    profile = applyKeeperEvent(profile, { kind: 'visit', keeperId: 'cornelius_felix' });
+    profile = applyKeeperEvent(profile, { kind: 'intelBuy' });
+    profile = applyKeeperEvent(profile, { kind: 'sell', tempered: false });
+    expect(resolveKeeperState(profile, 'agent')!.chainComplete).toBe(true);
+    // 3 chains x 5 Laudes, one-time; gold untouched; capped counters keep
+    // a completed chain identity-stable on further events.
+    expect(resolveLaudes(profile)).toBe(15);
+    expect(profile.gold).toBe(500);
+    const settled = applyKeeperEvent(profile, duelWin);
+    expect(resolveLaudes(settled)).toBe(15);
+    expect(resolveKeeperState(settled, 'bounty')!.counters.duelWins).toBe(3);
   });
 
   test('Medica chain: treat, 3 hurt duels, win hurt — 5 Laudes, cosmetic, no gold', () => {

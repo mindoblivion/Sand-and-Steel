@@ -92,7 +92,7 @@ describe('PHASE2-FATECON-1 — the Fate bonus helper', () => {
     expect(fateGoldRewardMultiplier(['brutal_force'])).toBe(1);
     expect(fateDodgeCost(['brutal_force'])).toBe(12);
     expect(fateCrowdHypeMultiplier(['brutal_force'])).toBe(1);
-    // Deep Wounds is unlock_technique — no system to extend, no bonus anywhere.
+    // Deep Wounds is conditional_damage_pct — no unconditional bonus anywhere.
     expect(fateGoldRewardMultiplier(['deep_wounds'])).toBe(1);
     expect(fateStaminaRegenMultiplier(['deep_wounds'])).toBe(1);
     expect(fateDamageMultiplier(['deep_wounds'])).toBe(1);
@@ -156,8 +156,8 @@ describe('PHASE2-FATECON-1 — the Fate bonus helper', () => {
     ]);
     // gold_flat was PHASE2-FATE's and stays named in the modal, not in this set.
     expect(FATECON1_LIVE_EFFECT_KINDS.has('gold_flat')).toBe(false);
-    // Only Deep Wounds stays out: no technique registry, no bleeding system.
-    expect(FATECON1_LIVE_EFFECT_KINDS.has('unlock_technique')).toBe(false);
+    // Deep Wounds rides conditional_damage_pct, so no catalogue kind is inert.
+    expect(FATECON1_LIVE_EFFECT_KINDS.has('conditional_damage_pct')).toBe(true);
   });
 });
 
@@ -248,6 +248,20 @@ describe('PHASE2-FATECON-2 — the Fate combat helpers', () => {
     expect(
       fateConditionalDamageMultiplier(all, { ...noConditions, defenderHealth: 0, defenderHealthMax: 100 }),
     ).toBe(1);
+    // Deep Wounds: +6% only against an enemy below 50% health (strictly
+    // below, never on a dead fighter); stacks with Executioner under 25%.
+    expect(
+      fateConditionalDamageMultiplier(['deep_wounds'], { ...noConditions, defenderHealth: 49, defenderHealthMax: 100 }),
+    ).toBeCloseTo(1.06, 10);
+    expect(
+      fateConditionalDamageMultiplier(['deep_wounds'], { ...noConditions, defenderHealth: 50, defenderHealthMax: 100 }),
+    ).toBe(1);
+    expect(
+      fateConditionalDamageMultiplier(['deep_wounds'], { ...noConditions, defenderHealth: 0, defenderHealthMax: 100 }),
+    ).toBe(1);
+    expect(
+      fateConditionalDamageMultiplier(['deep_wounds', 'executioner'], { ...noConditions, defenderHealth: 24, defenderHealthMax: 100 }),
+    ).toBeCloseTo(1.06 * 1.12, 10);
     // Blood of the Colossus: only while the player is below 30% health.
     expect(
       fateConditionalDamageMultiplier(all, { ...noConditions, attackerHealth: 29, attackerHealthMax: 100 }),

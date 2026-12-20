@@ -28,9 +28,8 @@ export type FateCardEffect =
   | { kind: 'gold_reward_pct'; value: number }
   | { kind: 'fame_reward_pct'; value: number }
   | { kind: 'crowd_hype_pct'; value: number }
-  | { kind: 'conditional_damage_pct'; condition: 'enemy_below_25_percent' | 'player_below_30_percent' | 'after_successful_dodge' | 'after_opponent_misses'; value: number }
+  | { kind: 'conditional_damage_pct'; condition: 'enemy_below_25_percent' | 'enemy_below_50_percent' | 'player_below_30_percent' | 'after_successful_dodge' | 'after_opponent_misses'; value: number }
   | { kind: 'weapon_mastery_pct'; weapon: 'sword_shield' | 'spear' | 'dual_blades' | 'mace'; value: number }
-  | { kind: 'unlock_technique'; techniqueId: string }
   | { kind: 'once_per_bout_survival' };
 
 export interface FateCard {
@@ -56,7 +55,7 @@ export const FATE_CARDS: readonly FateCard[] = [
   { id: 'fortunes_favour', name: "Fortune's Favour", category: 'wealth', rarity: 'common', tagline: 'A little gold changes a hard day.', description: 'Receive 50 gold immediately.', effect: { kind: 'gold_flat', value: 50 }, unlockLevel: 2, maxStacks: 1 },
   { id: 'blood_money', name: 'Blood Money', category: 'wealth', rarity: 'uncommon', tagline: 'A stronger rival, a richer purse.', description: 'Earn 6% more gold from arena victories.', effect: { kind: 'gold_reward_pct', value: 0.06 }, unlockLevel: 4, maxStacks: 3 },
   { id: 'showman', name: 'Showman', category: 'fame', rarity: 'uncommon', tagline: 'Give the crowd a moment worth retelling.', description: 'Crowd hype gained from combat actions increased by 8%.', effect: { kind: 'crowd_hype_pct', value: 0.08 }, unlockLevel: 4, maxStacks: 2 },
-  { id: 'deep_wounds', name: 'Deep Wounds', category: 'combat', rarity: 'uncommon', tagline: 'A wound can decide the next exchange.', description: 'A technique in training: not yet in effect. When bleeding reaches the arena, bleeding you inflict will last 1 additional turn.', effect: { kind: 'unlock_technique', techniqueId: 'deep_wounds' }, unlockLevel: 4, maxStacks: 1 },
+  { id: 'deep_wounds', name: 'Deep Wounds', category: 'combat', rarity: 'uncommon', tagline: 'A wound can decide the next exchange.', description: 'Deal 6% more damage to opponents below 50% health — a wound already opened decides the next exchange.', effect: { kind: 'conditional_damage_pct', condition: 'enemy_below_50_percent', value: 0.06 }, unlockLevel: 4, maxStacks: 1 },
   { id: 'opening_strike', name: 'Opening Strike', category: 'combat', rarity: 'rare', tagline: 'Punish a careless opponent.', description: 'Deal 8% more damage to an opponent immediately after they miss.', effect: { kind: 'conditional_damage_pct', condition: 'after_opponent_misses', value: 0.08 }, unlockLevel: 5, maxStacks: 2 },
   { id: 'evasive_instinct', name: 'Evasive Instinct', category: 'mobility', rarity: 'rare', tagline: 'Be somewhere else when the blade arrives.', description: 'Dodge distance increased by 8%.', effect: { kind: 'dodge_distance_pct', value: 0.08 }, unlockLevel: 5, maxStacks: 2 },
   { id: 'second_wind', name: 'Second Wind', category: 'survival', rarity: 'rare', tagline: 'Find strength when the lungs burn.', description: 'Stamina recovery increased by 8%.', effect: { kind: 'stamina_recovery_pct', value: 0.08 }, unlockLevel: 5, maxStacks: 2 },
