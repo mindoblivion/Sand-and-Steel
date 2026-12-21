@@ -234,10 +234,10 @@ describe('P6 §C — the temper row', () => {
 
 // ══════════════════════════════════════════════════════════════════════════
 describe('P6 §D — the Imperial Stable panel', () => {
-  test('the racing section mounts it under the teams and passes the two callbacks', () => {
+  test('the racing section mounts the stable under the teams and gates purchases while Circus is deferred', () => {
     expect(RACING_SECTION).toContain('<StablePanel');
-    expect(RACING_SECTION).toContain('onBuyQuality={onBuyStableQuality}');
-    expect(RACING_SECTION).toContain('onBuyConditioning={onBuyStableConditioning}');
+    expect(RACING_SECTION).toContain('onBuyQuality={RACING_DEFERRED ? undefined : onBuyStableQuality}');
+    expect(RACING_SECTION).toContain('onBuyConditioning={RACING_DEFERRED ? undefined : onBuyStableConditioning}');
     expect(RACING_SECTION.indexOf('{/* TEAMS */}')).toBeLessThan(
       RACING_SECTION.indexOf('<StablePanel')
     );
