@@ -474,7 +474,7 @@ describe('C-8.67C §B — the three cards, rendered from the real component', ()
     expect(markup).toContain('preferred setup for when the Circus opens');
     expect(markup).toContain('Personal best:');
     expect(markup).toContain('No recorded lap');
-    expect(markup).toContain('never changes your combat stats');
+    expect(markup).toContain('nothing here changes your combat stats');
   });
 
   test('an invalid stored selection falls back to Biga in the UI too', () => {
