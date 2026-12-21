@@ -123,3 +123,9 @@ hard-coded SHA from this document.
   signing secrets, Play Console steps and device acceptance remain
   owner gates; issue #329 (device acceptance) and #575 (low-end Android
   performance + Play policy) remain open.
+
+## CI repair — 2026-12-20
+
+The main push at `26499b1` exposed a TypeScript discriminated-union error in `ChariotWorkshopTab.tsx`: the purchase title expression combined `RACING_DEFERRED` with `purchase.ok`, so TypeScript could not prove `purchase.reason` existed in the final branch. The title condition is now ordered as deferred → successful purchase → rejected purchase, preserving the intended user-facing copy and narrowing the union correctly (commit `0ca0edb`).
+
+The same run's Bun suite exposed five stale racing UI assertions left over from the older combined Colosseum + Circus release scope. The current ratified release is Colosseum-only: racing purchases and stable purchases must remain closed, while already-owned team selection remains a saved preference. Updated the tests to assert that actual release contract and the stable callback gating (commits `2815b20`, `0a30cbf`). The 6,875 passing tests and five failures were observed in run `50697435928`; the updated suite has not yet been rerun. The typecheck correction has not yet been validated by a subsequent Environment gate. No device acceptance is claimed.
