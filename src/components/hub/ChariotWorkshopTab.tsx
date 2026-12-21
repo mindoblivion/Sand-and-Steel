@@ -266,7 +266,7 @@ export const ChariotWorkshopTab: React.FC<ChariotWorkshopTabProps> = ({
               title={
                 RACING_DEFERRED
                   ? RACING_DEFERRED_HEADLINE
-                  : !RACING_DEFERRED && purchase.ok
+                  : purchase.ok
                   ? `Buy for ${part.price} ${currency === 'fame' ? 'fame' : 'gold'}`
                   : describeChariotRejection(purchase.reason)
               }
