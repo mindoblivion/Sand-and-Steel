@@ -344,6 +344,7 @@ describe('C-8.67C §A — reachable from the Imperial Stable route, and nothing 
       "from '../../utils/raceState'",
       "from '../../utils/racingLeague'",
       "from '../../utils/racingProgression'",
+      "from '../../utils/releaseScope'",
       "from './StablePanel'",
       "from 'lucide-react'",
       "from 'react'",
@@ -411,12 +412,13 @@ describe('C-8.67C §B — the three cards, rendered from the real component', ()
     expect(triga).not.toContain('data-racing-action="select"');
   });
 
-  test('an affordable, still-locked Triga is buyable', () => {
+  test('an affordable, still-locked Triga remains visibly deferred and cannot be purchased in the Colosseum release', () => {
     const markup = markupFor(profileWithGold(2000));
     const triga = cardOf(markup, 'triga');
-    expect(textOf(triga)).toContain('Available for 750 gold');
+    expect(textOf(triga)).toContain('750 Gold');
     expect(controlTag(triga)).toContain('data-racing-action="buy"');
-    expect(controlTag(triga)).not.toContain('disabled');
+    expect(controlTag(triga)).toContain('disabled');
+    expect(controlTag(triga)).toContain('Circus racing is deferred in this release');
     expect(textOf(triga)).toContain('Buy (750)');
     // Quadra is still prerequisite-locked, and still unaffordable-proof.
     expect(controlTag(cardOf(markup, 'quadra'))).toContain('disabled');
@@ -440,7 +442,8 @@ describe('C-8.67C §B — the three cards, rendered from the real component', ()
     expect(textOf(quadra)).toContain('Locked');
     expect(textOf(quadra)).toContain('Available for 1500 gold');
     expect(controlTag(quadra)).toContain('data-racing-action="buy"');
-    expect(controlTag(quadra)).not.toContain('disabled');
+    expect(controlTag(quadra)).toContain('disabled');
+    expect(controlTag(quadra)).toContain('Circus racing is deferred in this release');
     expect(textOf(quadra)).toContain('Buy (1500)');
 
     // Biga is still selected — buying never selects.
@@ -467,8 +470,8 @@ describe('C-8.67C §B — the three cards, rendered from the real component', ()
   test('the section says a selection is a saved preference, not a race', () => {
     const markup = markupFor(profileWithGold(100));
     expect(markup).toContain('Racing Configuration');
-    expect(markup).toContain('does not start a race');
-    expect(markup).toContain('preferred setup for the playable Circus race');
+    expect(markup).toContain('Circus racing is deferred in this release');
+    expect(markup).toContain('preferred setup for when the Circus opens');
     expect(markup).toContain('Personal best:');
     expect(markup).toContain('No recorded lap');
     expect(markup).toContain('never changes your combat stats');
